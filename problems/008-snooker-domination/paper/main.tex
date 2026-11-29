@@ -1,0 +1,135 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Snooker domination on a ladder and on Kneser graphs},pdfauthor={PSOK contributors}}
+\newtheorem{theorem}{Theorem}
+\title{Snooker domination on a ladder and on Kneser graphs}
+\author{PSOK contributors}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+The $14$-vertex ladder $P_2\square P_7$ is a first-player win in the
+snooker domination game, contrary to the conjecture for even grids.
+Exactly four opening vertices win: either vertex on the second rung
+from either end. For every $m\ge6$ the first player wins on the Kneser
+graph $K(m,2)$ on the third move. The ladder result uses exhaustive
+subset search; the Kneser strategy has just two types of reply to handle.
+\end{abstract}
+
+\section{Introduction}
+In the game of Fiscus, Hurlbert, Myzelev and Pence~\cite[Section 1]{fhmp},
+players alternately select an unselected vertex of a finite graph. The
+player whose move makes the union of \emph{both} players' selections a
+dominating set wins immediately. A set dominates if its closed
+neighborhood is the entire vertex set. Selecting an already dominated
+vertex is legal; a move need not dominate any new vertex. At the initial
+position, $N$ denotes a first-player win and $P$ a second-player win.
+
+Section 5 of~\cite{fhmp} conjectures that every Cartesian grid
+$P_k\square P_m$ with $k,m>1$ and $km$ even is $P$ (Conjecture 24).
+It also asks for the outcome on $K(m,2)$ for $m\ge6$ (Problem 29);
+$K(5,2)$ is the Petersen graph, known to be $P$ by Theorem 22. We
+exhibit an even grid with outcome $N$ and give a uniform strategy for
+Problem 29. The latter adapts the replies in the proof of Theorem 4.3
+of Bre\v{s}ar et al.~\cite{bluff}, whose domination game has different
+move and victory conditions.
+
+\section{Main result}
+\begin{theorem}
+On the ladder with vertices $(r,c)$, $0\le r<2$, $0\le c<7$, and
+edges at Manhattan distance one, the winning first moves are exactly
+\[
+                (0,1),\quad(0,5),\quad(1,1),\quad(1,5).
+\]
+On the graph $K(m,2)$ of two-element subsets of $\{1,\ldots,m\}$, with
+adjacency given by disjointness, the first player can force victory on
+move three for every $m\ge6$.
+\end{theorem}
+
+\section{Proof}
+\paragraph{Ladder.}
+There is no ownership information to retain. At a nonterminal selected
+set $S$ write $D(S)$ for the union of its closed neighborhoods and let
+$W(S)$ mean that the player to move has a win. For every $v\notin S$ set
+$S_v=S\cup\{v\}$. A move to $S_v$ wins if $D(S_v)=V$, or, in the
+nonterminal case, if $W(S_v)$ is false. Take the disjunction of these
+tests over $v\in V\setminus S$, \emph{not} over $V\setminus D(S)$.
+Every choice is covered, and since each child has one fewer unused
+vertex, induction determines the true game value. Stopping at the first
+winning child is valid; reporting a loss requires ruling out every move.
+Caching by $S$ does not identify positions with different options.
+
+The finite computation in Section 4 applies this test to all fourteen
+first vertices separately. Its winning columns, in each row, are 1 and
+5 with zero-based numbering. This gives the four stated openings, and
+one suffices to contradict the conjecture.
+
+\paragraph{Kneser graphs.}
+Write $ij$ for the pair $\{i,j\}$ and open with $12$. Relabeling the
+ground set preserves both equality and adjacency. A different pair
+either misses $12$ or meets it in one point, so up to relabeling there
+are exactly two second moves.
+\begin{itemize}
+\item After $34$, the vertex $13$ is undominated: it is unselected and
+meets both selected pairs. Play $56$, possible since $m\ge6$. No pair
+can meet all three disjoint pairs $12,34,56$, so the selected set dominates.
+\item After $13$, the vertex $23$ is undominated. Play $23$. The three
+chosen pairs dominate themselves. Every other pair contains at most one
+of $1,2,3$ and is disjoint from at least one chosen pair, so it too is
+dominated.
+\end{itemize}
+The undominated witnesses exclude a win on the second move (hence also
+on the first by monotonicity). In the second case the triangle is on the
+ground set, not in the game graph. These two types of dominating triples occur in
+Ivan\v{c}o and Zelinka~\cite[Theorem 1]{iz}. Here the two cases cover
+all second moves without any requirement of new domination.
+
+\section{Computational verification}
+The ladder certificate is the opening list in \path{results/run_check.txt},
+recomputed rather than assumed by \path{check.py}. The checker builds
+closed neighborhoods from grid coordinates, unions them as sets and
+memoizes nonterminal values on immutable vertex sets. Its other four
+grids ($2\times5$, $2\times6$, $2\times8$, $3\times4$) give no winning
+opening. The separate bit-mask implementation in \path{src/main.rs}
+computes the same initial verdict on the ladder, not the full list of
+openings. The output in \path{results/run_open.txt} and
+\path{results/run_ladders.txt} covers all 23 unordered grid sizes
+$2\le k\le m$, $km\le30$ even. The other 22 are $P$.
+
+\newpage
+From the repository root run the following in a POSIX shell:
+\begin{verbatim}
+cd problems/008-snooker-domination
+python3 check.py
+cargo build --release
+sh controls.sh
+sh open_cases.sh
+target/release/snooker grid:2:14 grid:2:15 grid:3:10
+target/release/snooker sparse kneser:6:2 kneser:7:2 kneser:8:2 \
+    kneser:9:2 kneser:10:2 kneser:11:2
+\end{verbatim}
+The controls print 33 outcomes for comparison with known results;
+they are not automatic assertions. The last command checks the six
+Kneser instances in \path{results/run_kneser.txt}; the proof for
+unbounded $m$ does not rely on the search.
+
+\section{Remarks}
+The same ladder and its winning openings appear in the public record
+\emph{Solved conjectures}~\cite{record}; we do not claim priority. For
+the cycle products in Problem 25 of~\cite{fhmp} (all even side lengths
+equal to four), the computed outcomes are
+\[
+\begin{array}{c|l}
+ P & (3,4),(4,4),(4,5),(4,7)\\
+ N & (3,3),(3,5),(3,7),(5,5),(3,9),(3,3,3).
+\end{array}
+\]
+These are ten examples, not a criterion for arbitrary products. Nor does
+the ladder computation classify larger even grids. This result has not
+been peer reviewed.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

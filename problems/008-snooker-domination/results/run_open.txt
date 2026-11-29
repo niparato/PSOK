@@ -1,0 +1,36 @@
+== Conjecture 24
+grid:2:2 (4 vertices): P (second player wins) | 5 states, 0.0s
+grid:2:3 (6 vertices): P (second player wins) | 7 states, 0.0s
+grid:2:4 (8 vertices): P (second player wins) | 63 states, 0.0s
+grid:2:5 (10 vertices): P (second player wins) | 210 states, 0.0s
+grid:2:6 (12 vertices): P (second player wins) | 840 states, 0.0s
+grid:2:7 (14 vertices): N (first player wins) | 2010 states, 0.0s
+grid:2:8 (16 vertices): P (second player wins) | 10394 states, 0.0s
+grid:2:9 (18 vertices): P (second player wins) | 34157 states, 0.0s
+grid:2:10 (20 vertices): P (second player wins) | 123524 states, 0.0s
+grid:2:11 (22 vertices): P (second player wins) | 297300 states, 0.0s
+grid:2:12 (24 vertices): P (second player wins) | 1003832 states, 0.1s
+grid:2:13 (26 vertices): P (second player wins) | 3024606 states, 0.2s
+grid:3:4 (12 vertices): P (second player wins) | 783 states, 0.0s
+grid:3:6 (18 vertices): P (second player wins) | 65639 states, 0.0s
+grid:3:8 (24 vertices): P (second player wins) | 5437162 states, 0.3s
+grid:4:4 (16 vertices): P (second player wins) | 7055 states, 0.0s
+grid:4:5 (20 vertices): P (second player wins) | 230553 states, 0.0s
+grid:4:6 (24 vertices): P (second player wins) | 5427746 states, 0.3s
+grid:4:7 (28 vertices): P (second player wins) | 84889278 states, 8.0s
+grid:5:6 (30 vertices): P (second player wins) | 385065975 states, 44.5s
+== Problem 25
+torus:3:3 (9 vertices): N (first player wins) | 10 states, 0.0s
+torus:3:4 (12 vertices): P (second player wins) | 114 states, 0.0s
+torus:3:5 (15 vertices): N (first player wins) | 500 states, 0.0s
+torus:4:4 (16 vertices): P (second player wins) | 1171 states, 0.0s
+torus:3:7 (21 vertices): N (first player wins) | 11526 states, 0.0s
+torus:4:5 (20 vertices): P (second player wins) | 16542 states, 0.0s
+torus:5:5 (25 vertices): N (first player wins) | 198404 states, 0.0s
+torus:3:9 (27 vertices): N (first player wins) | 339508 states, 0.0s
+torus:4:7 (28 vertices): P (second player wins) | 1013863 states, 0.1s
+torus:3:3:3 (27 vertices): N (first player wins) | 329703 states, 0.0s
+== Problem 29
+kneser:6:2 (15 vertices): N (first player wins) | 16 states, 0.0s
+kneser:7:2 (21 vertices): N (first player wins) | 22 states, 0.0s
+kneser:8:2 (28 vertices): N (first player wins) | 29 states, 0.0s

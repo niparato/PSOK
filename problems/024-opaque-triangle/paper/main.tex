@@ -1,0 +1,443 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{pict2e}
+\usepackage{needspace}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A lower bound for measurable barriers of the equilateral triangle},pdfauthor={PSOK contributors}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\HH}{\mathcal H^1}
+\newcommand{\RR}{\mathbb R}
+\raggedbottom
+\title{A lower bound for measurable barriers of the equilateral triangle}
+\author{PSOK contributors}
+\date{}
+\ifdefined\XeTeXversion
+  \AtBeginDvi{\special{dvipdfmx:config z 0}}
+\fi
+\begin{document}
+\maketitle
+\begin{abstract}
+Every set measurable for one-dimensional Hausdorff measure that meets every
+line through a closed equilateral triangle of side one has length at least
+$7591/5060=1.500197628458498\ldots$. For a barrier of finite length the
+bound already holds for its countably rectifiable part. The additive gain of
+$1/5060$ over half the perimeter improves Izumi's $5\times10^{-13}$ for
+rectifiable barriers. The proof estimates the amount of barrier near opposite
+ends of each side whose projections must cross as the viewing direction turns.
+The final geometric and numerical inequalities have a rational certificate.
+\end{abstract}
+
+\section{Introduction}
+Let $T$ be a closed equilateral triangle of side one. An \emph{opaque set},
+or \emph{barrier}, for $T$ is a subset of the plane meeting every line
+that intersects $T$, including supporting lines. The barrier may be
+disconnected, unbounded, or partly outside $T$. In the classical formulation
+one asks for the least total length of a countable family of rectifiable
+curves whose union is a barrier. Jones's half-perimeter bound gives $3/2$
+for this problem \cite{jones,kawamura}. Kawamura, Moriyama, Otachi and Pach
+obtained a strict quantitative improvement for the square and a strict
+improvement for convex bodies other than triangles \cite{kawamura}. For
+the unit equilateral triangle, Izumi proved a lower bound of
+$3/2+5\times10^{-13}$ for unrestricted rectifiable barriers
+\cite[Theorem~1]{izumi}.
+
+We measure a set by its one-dimensional Hausdorff measure $\HH$,
+normalized to agree with Euclidean length on segments. The $\HH$-measure
+of a curve image is at most its parametrized length. Thus a lower bound
+in this model also bounds the sum of lengths in the classical formulation.
+We raise Izumi's additive term to $1/5060$. Our proof uses the projection
+method underlying the half-perimeter bound. A short barrier would have
+small projection overlap, yet it must place enough transverse length near
+the vertices to force overlap over three disjoint intervals of directions.
+The allocation at a vertex couples the inequalities for its two incident
+sides.
+
+\section{Main result}
+For an angle $\theta$, put $u_\theta=(\cos\theta,\sin\theta)$,
+$P_\theta x=x\cdot u_\theta$, and $I_\theta=P_\theta T$. Each
+$I_\theta$ is a closed interval. Write $|\cdot|$ for one-dimensional
+Lebesgue measure. Opacity is equivalent to $I_\theta\subset P_\theta E$
+for every $\theta$. A set is countably rectifiable if it is covered,
+apart from an $\HH$-null set, by countably many Lipschitz curve images.
+A purely unrectifiable set meets each such curve in an $\HH$-null set.
+
+\begin{theorem}\label{thm:main}
+If $E\subset\RR^2$ is $\HH$-measurable and opaque for $T$, then
+\[
+ \HH(E)\ \ge\ \frac32+\frac1{5060}=\frac{7591}{5060}.
+\]
+If $\HH(E)<\infty$ and $E=R\sqcup U$ is its measurable decomposition into
+a countably rectifiable part $R$ and a purely unrectifiable part $U$, then
+$\HH(R)\ge7591/5060$.
+\end{theorem}
+
+We use $p=3/2$ and $h=1/5060$ throughout. The strict inequality in the
+intermediate segment estimate below gives the stated weak inequality by
+approximation. No existence of a length-minimizing barrier is assumed.
+
+\section{Proof}
+\subsection{Reducing to segments}
+For a finite-length measurable set $A$, define its uncovered length by
+$f_A(\theta)=|I_\theta\setminus P_\theta A|$. It is lower semicontinuous.
+Indeed, take increasing compact $K_j\subset A$ with
+$\HH(A\setminus K_j)\to0$. Every projection of the residual set
+$A\setminus\bigcup_j K_j$ is null, so $P_\theta A$ is Lebesgue measurable.
+Also $0\le f_{K_j}-f_A\le\HH(A\setminus K_j)$ uniformly in $\theta$.
+For compact $K$, as $\theta\to\beta$, $P_\theta K$ lies in a shrinking
+neighborhood of $P_\beta K$ and $I_\theta$ converges in symmetric
+difference to $I_\beta$. By continuity of measure from above for the
+closed neighborhoods, $\liminf_{\theta\to\beta}f_K(\theta)\ge f_K(\beta)$.
+Uniform approximation proves the claim.
+
+For $E$ of finite length, the rectifiable decomposition and the Besicovitch
+projection theorem \cite[Proposition~4.5 and Theorem~4.13]{mattila} give
+$|P_\theta U|=0$ for almost every $\theta$. For those angles opacity
+implies $f_R(\theta)=0$. Nonnegativity and lower semicontinuity then
+give $f_R(\theta)=0$ for \emph{every} $\theta$. This conclusion is needed
+at individual angles in the estimates below.
+
+Fix $\varepsilon>0$. Up to a null set, cover $R$ by countably many
+compact simple regular $C^1$ arcs, using the $C^1$ characterization
+of rectifiability \cite[Section~5.1]{mattila}. Assign each point to its
+first arc. On each arc the arclength parametrization takes parameter
+measure to $\HH$. Cover the assigned parameter set by relatively open
+intervals with summable excess lengths totaling at most $\varepsilon/2$.
+Their closures give countably many compact arcs of total length at most
+$\HH(R)+\varepsilon/2$.
+
+A polygonal path can cover every projection of a compact arc with
+arbitrarily small excess length \cite[Lemma~4]{kawamura}. For a collinear
+arc join its extreme points. Otherwise its convex hull contains a disk
+of radius $r>0$. Dilate the arc by $1+\eta$ about the disk center. Each
+support value relative to that center increases by at least $\eta r$.
+Choose successive sample points on the dilated arc forming an
+$\eta r$-net with error strictly less than $\eta r$. Their convex hull
+contains the original arc by the supporting half-plane characterization.
+The polygonal path through the points has the same projections as its
+convex hull, by connectedness, and its length is at most the dilated
+arclength. Choose the excesses with sum at most $\varepsilon/2$.
+The resulting indexed family of segments $S$ satisfies
+\begin{equation}\label{eq:coverage}
+ |I_\theta\setminus P_\theta(\bigcup S)|=0\quad\text{for all }\theta,
+ \qquad L:=\sum_{s\in S}\ell_s\le\HH(R)+\varepsilon ,
+\end{equation}
+where $\ell_s$ denotes segment length. We now prove that every finite-length
+family satisfying the coverage condition in \eqref{eq:coverage} has $L>p+h$.
+
+\subsection{Allocating segment length to side directions}
+Take the vertices $(0,0)$, $V=(1,0)$ and $(1/2,\sqrt3/2)$, and the side
+directions $a_k=k\pi/3$, $k=0,1,2$, modulo $\pi$. For a segment $s$ of
+direction $\theta_s$, let $\phi_s\in[0,\pi/6]$ be its angular distance to
+the nearest side direction. Write $\ell_s(Z)=\HH(s\cap Z)$ on Borel sets
+$Z$. Introduce the number $X$ and the measure $q$ by
+\[
+ X=\sum_s\ell_s\cos\phi_s,\qquad
+ q(Z)=\frac1{\sqrt3}\sum_s\ell_s(Z)\sin\phi_s.
+\]
+A measure without an argument will also denote its total mass. Each
+side-direction width of $T$ is one. Since
+$\sum_k|\cos(\theta_s-a_k)|=2\cos\phi_s$, summing the three projection
+inequalities yields $p\le X\le L$. Put $\delta=L-p$ and suppose for a
+contradiction that $0\le\delta\le h$.
+
+In the $60$-degree sector enclosing the direction of an oriented segment,
+write its unit tangent as a nonnegative combination of the boundary unit
+vectors. The coefficients on the nearer and farther rays are respectively
+\[
+ \cos\phi_s-\sin\phi_s/\sqrt3,\qquad 2\sin\phi_s/\sqrt3 .
+\]
+Assign each coefficient times arclength on $s$ to its side direction at
+the original points of $s$. Summing gives three measures $A,B,C$ for
+$a_0,a_1,a_2$, respectively, with total mass $A+B+C=X+q=p+d$, say.
+For every unit vector $u$, the triangle inequality bounds projected
+length with multiplicity on $Z$ by
+$|u\cdot u_{a_0}|A(Z)+|u\cdot u_{a_1}|B(Z)+|u\cdot u_{a_2}|C(Z)$.
+In a strip perpendicular to $u$ this sum must cover the part of the
+triangle's projected interval belonging to the strip, by \eqref{eq:coverage}.
+
+For side axis $k$, the actual projected length with multiplicity is
+\[
+ M_k(Z)=\sum_s\ell_s(Z)|\cos(\theta_s-a_k)|.
+\]
+Denote the allocated upper bound by $\widehat M_k(Z)$ and put
+$F_k=\widehat M_k-M_k$.
+The two sector rays project with the same sign on either of their axes.
+On the third axis they project with opposite signs and absolute factors
+$1/2$, so the excess there equals the smaller coefficient per unit length.
+Thus $F_k$ are nonnegative measures and, with $q_k=F_k/2$,
+\begin{equation}\label{eq:balance}
+ \sum_k q_k=q,\qquad e_k:=M_k(\RR^2)-1\ge0,\qquad
+ \sum_k e_k=2(X-p)\le2\delta.
+\end{equation}
+The actual projection length lying outside the triangle's interval on
+axis $k$ is at most $e_k$, since the covered length inside is at least one.
+
+The vector sum of $(\ell_s\cos\phi_s,\ell_s\sin\phi_s)$ has norm at most
+$L$. Hence $X^2+3q^2\le L^2$. For $x\ge\sqrt3 L/2$ the function
+$x+\sqrt{(L^2-x^2)/3}$ decreases up to $x=L$.
+Here $p\ge\sqrt3(p+h)/2$, so replacing $X$ by $p$ bounds $d=X+q-p$.
+It bounds $q$ as well, giving
+\begin{equation}\label{eq:s}
+ 0\le q\le d\le s(h):=\sqrt{h(3+h)/3}.
+\end{equation}
+
+\subsection{Projection mass near the endpoints of a side}
+Orient a side $e$ horizontally with the third vertex above it. The
+interval of projection directions centered on its normal is
+$H_e=[\pi/3,2\pi/3]$ in these coordinates. Define
+\[
+ \rho_s=\min_{\theta\in H_e}|\cos(\theta_s-\theta)|,\qquad
+ Q_e(Z)=\sum_s\rho_s\ell_s(Z).
+\]
+If $\alpha\in[0,\pi/2]$ is the acute or right angle between $s$ and the
+horizontal, then $\rho_s=\max(0,\sin(\alpha-\pi/6))$. Its total
+coefficient assigned to $B,C$ is $v_s=2\sin\alpha/\sqrt3$, by projecting
+the oriented tangent and its two components vertically. On
+$[0,\pi/6]$ and $[\pi/6,\pi/3]$, direct expansion gives
+$\rho_s=v_s/2-\sin\phi_s/\sqrt3$. On $[\pi/3,\pi/2]$ the sign of the
+last term is positive, and all the excess in \eqref{eq:balance} is then on
+the horizontal axis. Consequently
+\begin{equation}\label{eq:Q}
+ Q_e(Z)\ge (B+C)(Z)/2-(q-q_0)(Z).
+\end{equation}
+
+\paragraph{The right endpoint.}
+Let $n=(-\sqrt3/2,1/2)$ and set
+\[
+ Y_1=\{0\le n\cdot((x,y)-V)\le\sqrt3\,t/2\},\qquad
+ X_1=Y_1\cap\{x\le1,\ y\ge(x-1)/\sqrt3\}.
+\]
+The parameters $0<t<1$ and $0<b<1$ used here and below are fixed in
+Section~\ref{sec:comp}. The projection interval of $T$ fills the strip
+$Y_1$ in direction $n$. The coefficients on $A,B,C$ in this direction
+are $\sqrt3/2,0,\sqrt3/2$, giving $(A+C)(Y_1)\ge t$.
+The removed half-planes $x>1$ and $y<(x-1)/\sqrt3$ project outside
+$T$ on axes $0$ and $2$, respectively. On each axis the projection
+factor on $A,C$ is at least $1/2$. The lost $A+C$ mass is therefore
+at most $2(e_0+e_2+F_0(X_1^c)+F_2(X_1^c))$. By \eqref{eq:balance},
+\[
+ (A+C)(X_1)\ge t-4\delta-4q(X_1^c).
+\]
+Reflection in the angle bisector at $v=V$ fixes $X_1$ and exchanges the
+two incident side directions $e,f$, hence their roles as $A,C$ in the
+calculation. Write $R_{v,e}=Q_e(X_1)$ for this vertex region.
+By \eqref{eq:Q}, $R_{v,e}\ge C(X_1)/2-q(X_1)$ and
+$R_{v,f}\ge A(X_1)/2-q(X_1)$. Adding the estimates gives
+\begin{equation}\label{eq:right}
+ R_{v,e}+R_{v,f}\ge t/2-2\delta-2q .
+\end{equation}
+The same inequality holds at each vertex by symmetry.
+
+\paragraph{The left endpoint.}
+Put $u=(1/2,\sqrt3/2)$,
+$Y_2=\{0\le u\cdot(x,y)\le b\}$ and
+$Z=X_2=Y_2\cap\{x\ge0,\ y\ge0\}$. Projection on $u$ gives
+$b\le A/2+(B+C)(Y_2)$, using the total mass $A$ and bounding both
+nonhorizontal coefficients by one. The loss of $B+C$ in $x<0$
+is at most $2e_0+2F_0(Z^c)$. Projection on the vertical inside
+$y\ge0$ must cover the altitude $\sqrt3/2$ with coefficient $\sqrt3/2$
+on $B,C$ and zero on $A$. The loss of $B+C$ in $y<0$ is therefore at
+most $B+C-1$. With $F=F_0(\RR^2)$ the two total mass identities give
+\[
+ A+(B+C)/2=1+e_0+F,\qquad A=1/2-d+2e_0+2F .
+\]
+Subtracting the two losses from the strip estimate and substituting $A$
+now yields
+\[
+ (B+C)(Z)\ge b-1/4-3d/2-e_0+F-2F_0(Z^c).
+\]
+Since $F/2-F_0(Z^c)=q_0(Z)-q_0(Z^c)$, the error after applying
+\eqref{eq:Q} is bounded using
+$q_0(Z^c)+(q-q_0)(Z)\le q$ and $e_0\le2\delta$. We obtain
+\begin{equation}\label{eq:left}
+ Q_e(X_2)\ge (b-1/4)/2-3d/4-\delta-q .
+\end{equation}
+This estimate holds with either endpoint chosen as the left one.
+
+\subsection{Overlap from reversal of projected order}
+In coordinates $(x,z)=(x,y/\sqrt3)$ the two regions have vertices
+\begin{equation}\label{eq:vertices}
+\begin{aligned}
+ X_1:\ & (1,0),\ (1,t),\ (1-3t/2,-t/2),\\
+ X_2:\ & (0,0),\ (2b,0),\ (0,2b/3).
+\end{aligned}
+\end{equation}
+The projections at the ends of $H_e$ are $(x+3z)/2$ and $(-x+3z)/2$.
+Both quantities $x\pm3z$ are at least $1-3t$ on $X_1$ and at most
+$2b$ on $X_2$. Thus the entire projected regions exchange order, with
+a gap of at least $G=(1-3t-2b)/2$ at both ends. For our parameter values
+$G>0$, and both regions lie in a common disk of diameter $D$ (see
+Section~\ref{sec:comp}). The common center is essential to the next estimate.
+
+\begin{figure}[ht]
+\centering
+\setlength{\unitlength}{0.88pt}
+\begin{picture}(207,185)(-8,-20)
+\linethickness{0.45pt}
+\polyline(0,0)(90,155.9)(180,0)(0,0)
+\linethickness{1.15pt}
+\polyline(0,0)(118.3,0)(0,68.3)(0,0)
+\polyline(180,0)(180,32.6)(151.8,-16.3)(180,0)
+\put(22,16){$X_2$}
+\linethickness{0.35pt}
+\polyline(177,13)(188,26)
+\put(191,26){$X_1$}
+\put(68,81){$T$}
+\put(182,-11){$V$}
+\end{picture}
+\caption{The endpoint regions for the horizontal side, in Euclidean
+coordinates. Both regions may use barrier length outside $T$.}
+\label{fig:regions}
+\end{figure}
+
+\Needspace{9\baselineskip}
+Write the excess projected length as
+$J(\theta)=\sum_s |P_\theta s|-|P_\theta(\bigcup S)|$.
+It is the integral of $(m-1)_+$ over the projection line, where $m$ is
+the multiplicity of the projected segments.
+\begin{lemma}\label{lem:cross}
+For $0<w<\min\{Q_e(X_1),Q_e(X_2),G\}$ one has
+$\int_{H_e}J(\theta)\,d\theta\ge w^2/D$.
+\end{lemma}
+\begin{proof}
+We use the interval separation argument of
+\cite[Section~6]{kawamura}. In each region choose finitely many segment
+portions whose sum of weights $\ell\rho_s$ exceeds $w$. For sufficiently
+large $N$, they supply $N$ subsegments of weight $u=w/N$ with pairwise
+disjoint relative interiors on each original segment, since cutting each
+portion loses less than $u$ in discarded remainder. The two regions
+are disjoint by the endpoint gap. Each selected subsegment projects to
+an interval of length at least $u$ throughout $H_e$. Keep its leftmost
+subinterval of length $u$.
+
+Measure projected coordinates relative to the disk center. Each left
+endpoint, being the minimum of two endpoint projections, is
+$D/2$-Lipschitz in $\theta$. Within each group, sort the left endpoints
+as $x_1\le\cdots\le x_N$. Order statistics preserve the Lipschitz bound.
+Define $y_1=x_1$ and $y_i=\max(x_i,y_{i-1}+u)$. These positions are
+again $D/2$-Lipschitz and $0\le y_i-x_i\le(i-1)u$. The new intervals
+have disjoint interiors within their group and cover its old union.
+Indeed, by induction the first $i$ new intervals cover
+$[x_i,y_i+u]$. When the $i$th interval is pushed, the preceding chain
+already covers $[x_i,y_i]$. The total length is constant and the union
+only grows, so the excess can only decrease under this change.
+
+For a pair from different groups let $g$ be the difference of its new
+positions. It is $D$-Lipschitz. The original gap exceeds $w=Nu$ and
+the shifts are at most $(N-1)u$. At one end of $H_e$ the difference is
+at least $u$ and at the other it is at most $-u$, in either order.
+Put $\psi(v)=(u-|v|)_+$ and $\Psi(x)=\int_0^x\psi(v)\,dv$. The
+absolute change in $\Psi(g)$ is $u^2$, while
+$|(\Psi\circ g)'|\le D\psi(g)$ almost everywhere. Thus the integrated
+pair overlap is at least $u^2/D$. The disjoint interiors within each
+group allow all $N^2$ pair overlaps to be added. Restoring the original
+intervals, extending them to the full subsegment projections, and adding
+the remaining portions can only increase the excess. Slices of a single
+segment have disjoint projected interiors when the projection is
+nondegenerate. Hence the total gives at least $N^2u^2/D=w^2/D$.
+\end{proof}
+
+\subsection{Combining the three sides}
+Take positive $a,c$ satisfying
+\begin{equation}\label{eq:params}
+ a\le t/4-h-s(h),\quad
+ c\le (b-1/4)/2-h-7s(h)/4,\quad c\le G .
+\end{equation}
+For each side $e$, let $m_e$ be the larger of the two incident values
+$R_{v,e}$, and choose a maximizing vertex as the right endpoint. For two
+sides $e,f$ use \eqref{eq:right} at their common vertex and \eqref{eq:s}
+to obtain $m_e+m_f\ge2a$. By \eqref{eq:left} the chosen left region
+has $Q_e(X_2)\ge c$. With $w_e=\min(c,m_e)$, Lemma~\ref{lem:cross}
+applied as $w\uparrow w_e$ gives $\int_{H_e}J\ge w_e^2/D$.
+The same conclusion for $w_e=0$ follows from $J\ge0$.
+
+Order the values as $m_1\le m_2\le m_3$. If $m_2\ge c$, then
+$\sum_e w_e^2\ge2c^2$. If $m_2<c$, then $w_1=m_1$, $w_2=m_2$ and
+$w_3\ge m_2$. We have $m_1+m_2\ge2a$ and $m_2\ge a$, so
+Cauchy--Schwarz gives $\sum_e w_e^2\ge(m_1+2m_2)^2/3\ge3a^2$.
+
+Modulo $\pi$, the three intervals $H_e$ have disjoint interiors.
+For each $\theta$, the three side projection lengths sum to twice
+$|I_\theta|$, since walking around the triangle traverses its projected
+interval twice. Integrating gives $\int_0^\pi |I_\theta|\,d\theta=3$,
+while $\int_0^\pi\sum_s |P_\theta s|\,d\theta=2L$ by Tonelli's theorem.
+Coverage in \eqref{eq:coverage} now implies
+\begin{equation}\label{eq:close}
+ 2D\delta\ \ge\ D\!\int_0^\pi J(\theta)\,d\theta
+ \ \ge\ \sum_e w_e^2\ \ge\ \min(3a^2,2c^2).
+\end{equation}
+The certificate below gives parameters satisfying \eqref{eq:params} and
+$\min(3a^2,2c^2)>2Dh$. This contradicts $\delta\le h$. Returning to
+\eqref{eq:coverage} and taking $\varepsilon\downarrow0$ proves
+Theorem~\ref{thm:main}.
+
+\section{Computational verification}\label{sec:comp}
+Use the following exact rational values, with finite decimals interpreted
+as written.
+\[
+\begin{aligned}
+ h&=1/5060, & t&=0.10451, & b&=0.32868, & D&=1.0696,\\
+ \bar s&=0.0140586, & a&=0.0118712, & c&=0.0145395. &&
+\end{aligned}
+\]
+The proposed disk center in $(x,z)$ coordinates is $(1/2,b/3)$.
+For each region the independent checker intersects all nonparallel
+boundary lines in pairs and retains exactly the points satisfying all
+its inequalities. In these coordinates the right region is given by
+$1-t\le x-z\le1$, $x\le1$, $x-3z\le1$, and the left by
+$0\le x+3z\le2b$, $x,z\ge0$. These bounded intersections give exactly
+the vertices in \eqref{eq:vertices}. Evaluating $x\pm3z$ there
+recovers the endpoint gap. The maximum of
+$(x-1/2)^2+3(z-b/3)^2$ at the six vertices is $1/4+b^2/3$.
+Convexity extends the disk containment to both triangles.
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\hline
+Test quantity & Exact value\\
+\hline
+$\bar s^2-h(3+h)/3$                & $13232865923/4800675000000000000$\\
+$D^2/4-(1/4+b^2/3)$             & $537/625000000$\\
+$t/4-h-\bar s-a$                & $181/2530000000$\\
+$(b-1/4)/2-h-7\bar s/4-c$       & $1627/5060000000$\\
+$G-c$                           & $31/2000000$\\
+$3a^2-2Dh$                      & $3704039/395312500000000$\\
+$2c^2-2Dh$                      & $13824973/506000000000000$\\
+\hline
+\end{tabular}
+\end{center}
+
+All seven margins are strictly positive. The first makes $\bar s$ an upper
+bound for $s(h)$. The next four certify the common diameter and
+\eqref{eq:params}, and the last two contradict \eqref{eq:close}.
+
+From the repository root, run
+\begin{verbatim}
+cd problems/024-opaque-triangle
+python3 check.py
+\end{verbatim}
+The checker needs only the Python standard library and uses rational
+arithmetic for the certificate. It also verifies the exact margin values
+against those tabulated above. The expected output is in
+\texttt{results/check.txt} under the problem directory. One run with
+Python~3.14 took about $0.03$ seconds of wall time, including interpreter
+startup. The subsequent tests printed for alternative parameter choices
+are ancillary. The numerical check is confined to the stated finite
+inequalities.
+
+\section{Remarks}
+Joining the three vertices to the centroid gives a connected barrier
+of length $\sqrt3$, since its projections are intervals containing the three
+vertex projections. Thus the infimum for measurable barriers lies between
+$7591/5060$ and $\sqrt3$. Neither the exact infimum nor the question of
+attainment follows from the argument. The rectifiable part of a measurable
+barrier covers almost every projected point in each direction, which
+suffices for the length estimate even if some individual lines miss it.
+The result presented here has not been peer reviewed.
+
+\raggedright
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

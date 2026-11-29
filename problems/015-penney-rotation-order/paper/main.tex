@@ -1,0 +1,78 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{The least advantage of rotation in Penney's game for permutations}
+\hypersetup{pdftitle={The least advantage of rotation in Penney's game for permutations},pdfauthor={PSOK contributors}}
+\author{PSOK contributors}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+In the permutation version of Penney's game the least excess win probability of a rotated response to a length-$k$ pattern is $1/(4(k+1))+O(k^{-2})$. In particular the advantage has order $1/k$ and its scaled limit is $1/4$. A uniform estimate for the time until either pattern first occurs reduces the leading term to an overlap count on just $k+1$ positions.
+\end{abstract}
+\section{Introduction}
+Draw an infinite sequence of independent observations from the same continuous distribution. A window of $k$ observations realizes the permutation of their ranks. For $U\in S_k$ let $T_U$ be the first ending time of a window realizing $U$. After the first player chooses $A=a_1\cdots a_k$, the second chooses $B=R(A)=a_k a_1\cdots a_{k-1}$ and wins if $T_B<T_A$. Roy Choudhury \cite{rc} proves this response favorable for all $k\ge3$. Corollary~6.3 there gives an excess over $1/2$ of at least $69345239/(12982643212(k+1))$ for $k\ge8$. Question~7.2 asks whether the worst advantage has order $1/k$. We find an upper bound of that order and identify the leading coefficient of the minimum.
+
+\section{Main result}
+\begin{theorem}
+Write $g(A)=\Pr(T_{R(A)}<T_A)-1/2$. Then
+\[
+ \min_{A\in S_k} g(A)=\frac{1}{4(k+1)}+O(k^{-2}).
+\]
+For $A=23\cdots k1$ and $k\ge3$ an explicit upper bound is
+\[
+ g(A)\le\frac{1}{2k}+\frac{6(k+3)}{k(k+2)(k-1)}+\frac{k+1}{2k}H_k,
+ \qquad H_k=\frac{8(k-1)}{k!-2(k-1)}.
+\]
+\end{theorem}
+The coefficient $1/2$ in the explicit upper bound is not the limiting coefficient of the minimum.
+
+\section{Proof}
+\paragraph{Signed overlaps.} Put $T=\min(T_A,T_B)$ and $F=\mathbb E T$. Nonoverlapping windows give independent chances $2/k!$ of a match, so $F$ is finite; the two distinct patterns cannot tie. By \cite[Proposition~3.4]{rc},
+\[
+ g(A)=\tfrac12 F D,\qquad D=\sum_{d\ge1}\frac{d_{k+d}}{(k+d)!}.
+\]
+Here $d_n$ is the signed cluster count ending in $A$ minus that ending in $B$. A cluster is a permutation covered by a chain of overlapping marked occurrences starting and ending at its boundaries; its weight is $(-1)$ to the number of marks. Single marks cancel in the difference.
+
+Let $N_d(U,V)$ count permutations realizing $U,V$ in their first and last windows, whose starts differ by $d$. At $d=1$ the coefficient is
+\[
+ d_{k+1}=N_1(A,A)+N_1(B,A)-N_1(A,B)-N_1(B,B).
+\]
+By the shift-one rotation counts of \cite[Lemma~4.2]{rc}, $1\le d_{k+1}\le3$. For $A=23\cdots k1$, $B=12\cdots k$, the four counts are $0,2,0,1$. The suffix of $A$ does not match either increasing prefix; from $B$ to $A$ only the order of the two unshared entries below the common minimum is free. Thus the smallest possible first coefficient is one for every $k\ge3$.
+
+For $2\le d<k$ the two end windows already overlap. Summing over marks on the $r$ actual occurrences strictly between them gives $(1-1)^r$; only permutations with no such occurrence survive, with positive sign. For either last type the result is between zero and $2\binom{2d}{d}$: there are two first types, and, once the common entries agree, at most $\binom{2d}{d}$ ways to interleave the two ordered sets of unshared entries \cite[Lemma~4.1]{rc}. The absolute difference has the same bound. Write $f_d=\binom{2d}{d}k!/(k+d)!$. For $d\ge2$, $f_{d+1}/f_d\le4/(k+3)$, so
+\[
+ \sum_{d=2}^{k-1} f_d\le \frac{6}{(k+1)(k+2)}\frac{k+3}{k-1}.
+\]
+For $d\ge k$ the absolute tail of $D$ is at most $H_k/k!$ by \cite[Lemma~3.3]{rc}. This partitions all shifts, giving uniformly
+\[
+ \left|k!D-\frac{d_{k+1}}{k+1}\right|\le2\sum_{d=2}^{k-1}f_d+H_k=O(k^{-2}).
+\]
+
+\paragraph{An explicit witness bound.} For monotone $B$, the David--Barton increasing-run avoidance formula gives
+\[
+ F\le\mathbb E T_B=\left[\sum_{j\ge1}\left(\frac{1}{(jk)!}-\frac{1}{(jk+1)!}\right)\right]^{-1}\le\frac{(k+1)!}{k}.
+\]
+Each denominator term is positive, so the first suffices for the inequality. Rotation wins with probability greater than $1/2$ by \cite[Theorem~1.3]{rc}, hence $D>0$ (not necessarily each coefficient). Multiplying the bounds for $F$ and $D$ with $d_{k+1}=1$ gives the explicit inequality.
+
+\paragraph{Time to either match.} For arbitrary $A$, let $I_j$ indicate a match of either type starting at observation $j+1$, and put $p=2/k!$. The event $T>j$ depends only on the first $j$ observations. Thus $H=\sum_{0\le j<T}I_j$ has expectation $pF$. It counts the first match, and every additional counted window overlaps that first one: its start index differs by at most $k-1$. Consequently
+\[
+ 0\le H-1\le\sum_{0\le j<T}\sum_{d=1}^{k-1} I_j I_{j+d} .
+\]
+The same independence gives $0\le pF-1\le F\sum_{d=1}^{k-1}\Pr(I_0 I_d=1)$. Each probability is the sum of four two-window counts divided by $(k+d)!$, hence their sum is at most $(4/k!)\sum_{d=1}^{k-1} f_d=O(1/(k!k))$, since $f_1=2/(k+1)$. Rearranging yields $F/k!=1/2+O(1/k)$ uniformly. Substitution gives $g(A)=d_{k+1}/(4(k+1))+O(k^{-2})$, with an error independent of $A$. Taking the minimum and using the shift-one witness proves the theorem. No enumeration of $S_k$ or simulation is needed for the limit.
+
+\section{Computational verification}
+The numerical certificate for the explicit upper estimate consists of the shift-one count $1$, the finite sum over every $2\le d<k$, and the analytic tail bound $H_k$. The checker \texttt{bound.py} retains that finite sum rather than its geometric majorant. For $F$ it takes the reciprocal of the first six positive denominator terms for $\mathbb E T_B$, still an upper bound. It computes with rational arithmetic and rounds only for display. From the problem directory run
+\begin{verbatim}
+python3 bound.py 30
+\end{verbatim}
+The table in \path{results/run_bound.txt} covers every $k=3,\ldots,30$. At $k=8$ and $30$ the scaled upper estimates are $1.3606$ and $0.7086$; the last column bounds the single-pattern waiting time divided by $k!$, not $F/k!$. A seeded simulation of 200,000 trials at each of $k=3,4$ compares single-pattern mean waits $7.901,30.063$ with six-term upper estimates $7.924,29.980$. This checks the scale of that formula, not the race probability. The uniform conclusion rests on the overlap bounds, not on a search for extremizers within this table.
+
+\section{Remarks}
+The leading coefficient of the minimum does not identify which pattern minimizes at each finite $k$. The distributional argument uses independent, identically distributed continuous observations; ties or dependence would change the overlap probabilities. This result has not been peer reviewed.
+\raggedright
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

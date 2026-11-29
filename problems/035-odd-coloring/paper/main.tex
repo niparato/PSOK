@@ -1,0 +1,420 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amssymb}
+\usepackage[hidelinks,pdfauthor={PSOK contributors},
+            pdftitle={Odd four-coloring of sparse graphs without induced five-cycles},
+            pdfcreator={},pdfproducer={}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\mad}{\operatorname{mad}}
+\newcommand{\setm}{\setminus}
+\title[Odd four-coloring without induced five-cycles]{Odd four-coloring of sparse graphs\\ without induced five-cycles}
+\author[PSOK contributors]{PSOK \lowercase{contributors}}
+\date{}
+\begin{document}
+\begin{abstract}
+We prove that a finite simple graph with no induced five-cycle admits an
+odd four-coloring whenever its maximum average degree is at most \(32/13\).
+The sufficient bound increases by \(2/117\) from the \(22/9\) consequence of
+Wang and Yang's classification. The improvement comes from excluding a
+pair of adjacent degree-four vertices with prescribed incident paths.
+A second charge transfer then leaves only three possible branch types at
+equality. Orienting cycles of paths yields a coloring in this last case.
+A graph on 13 vertices and 16 edges of girth six attains the new density bound.
+\end{abstract}
+\maketitle
+\section{Introduction}
+
+Let \(G\) be a finite simple graph and let \(N_G(v)\) denote the open
+neighborhood of \(v\). An \emph{odd \(c\)-coloring} is a proper map
+\(\varphi:V(G)\to\{1,\dots,c\}\) such that every vertex of positive degree
+has some color occurring an odd number of times on \(N_G(v)\). Write
+\(\chi_o(G)\) for the least such \(c\). In particular, at a vertex of
+degree two this condition requires its neighbors to have different colors.
+For a graph with at least one vertex, put
+\[
+ \mad(G)=\max_{\substack{H\subseteq G\\|V(H)|>0}}
+                    \frac{2|E(H)|}{|V(H)|}.
+\]
+The maximum can be taken over induced subgraphs, since inserting the
+remaining edges on a fixed vertex set can only increase its average degree.
+
+The cycle \(C_5\) has \(\mad(C_5)=2\) and \(\chi_o(C_5)=5\), since every
+pair of its vertices lies at distance at most two. Cho, Choi, Kwon and
+Park proved that excluding induced five-cycles gives
+\(\chi_o(G)\le4\) for \(\mad(G)<22/9\) \cite[\S5]{cho}. Wang and Yang
+classified the exceptions to odd four-colorability for
+\(\mad(G)\le22/9\). Each exception has a connected component consisting
+of one or more blocks, all isomorphic to \(C_5\)
+\cite[Theorem 1.5]{wang}. A chord of a cycle is in the same block as the
+cycle. Hence every five-cycle block is induced, and the classification
+includes the endpoint \(22/9\) on the class considered here.
+
+We raise this sufficient bound to \(32/13\), including equality. We use
+the thread restrictions of Cho et al.\ as a starting point, giving
+extension arguments that allow several threads to end at the same vertex.
+The additional reduction concerns two adjacent vertices of the only
+degree-four type carrying seven internal vertices. Their separation
+permits a unit of charge to cross a direct edge. The equality argument
+uses oriented cycles of threads, a device also used in \cite[\S3.1]{wang}.
+
+\section{Main result}
+
+\begin{theorem}\label{thm:main}
+Let \(G\) be a finite simple graph with at least one vertex. If no set of
+five vertices induces a \(C_5\) and \(\mad(G)\le 32/13\), then
+\(\chi_o(G)\le4\).
+\end{theorem}
+
+The empty graph admits the empty coloring. The difference in the two
+sufficient bounds is \(32/13-22/9=2/117\). The following example shows
+that the added density range contains graphs satisfying the induced-cycle
+hypothesis.
+
+\begin{proposition}\label{prop:example}
+Let \(Q\) consist of two vertices joined by five internally disjoint
+paths of lengths \(3,3,3,3,4\), where length counts edges. Then \(Q\)
+has girth six and \(\mad(Q)=32/13\).
+\end{proposition}
+\begin{proof}
+A cycle uses two entire paths. The whole graph has 13 vertices and 16
+edges. In any subgraph of average degree greater than two, iteratively
+deleting vertices of degree zero or one preserves or increases the
+average. The resulting nonempty subgraph is a union of \(m\ge2\) whole
+paths, since an internal vertex of degree two forces both incident edges.
+Writing \(L\) for the total length, its average is \(2L/(L-m+2)\).
+For \(m\le4\), this is at most \(3m/(m+1)\le12/5\), by \(L\ge3m\).
+For \(m=5\) it is \(32/13\).
+\end{proof}
+
+\section{Proof of Theorem \ref{thm:main}}
+
+Choose a counterexample \(G\) of minimum order. Both hypotheses are
+hereditary under vertex deletion, so every proper induced subgraph has
+an odd coloring with palette \(P=\{1,2,3,4\}\). Coloring components
+separately shows that \(G\) is connected.
+
+\subsection{Extending across a path}
+For a colored neighborhood let \(O(v)\subseteq P\) be its set of colors
+with odd multiplicity. In restoring deleted vertices, this set changes
+by symmetric difference with the odd-multiplicity colors among the
+new neighbors. At a surviving nonisolated boundary vertex \(b\), choose
+a single \(F_b\in O(b)\) and avoid \(F_b\) on \emph{all} its new
+neighbors. At a surviving isolated vertex one may change its own color
+freely and create a witness by using a color on exactly one new neighbor.
+A vertex of odd degree has a witness automatically. Given all but one
+of the neighbor colors of a vertex, at most one choice for the last
+color destroys every witness, since that choice would have to be the
+sole element of the current odd set.
+
+A vertex of degree at least three is a \emph{branch vertex}. An
+\(i\)-\emph{thread} has two branch ends and \(i\) internal vertices, all
+of degree two. A direct edge between branch vertices is a \(0\)-thread.
+To color a path with internal degree two, it suffices to distinguish
+colors at path distances one and two. We record the choices needed
+later. Let \(A,B\) be the colors at the first and last ends, respectively,
+and let \(F\ne B\) be protected at the last end. In each word below,
+letters between \(A\) and \(B\) are the internal colors.
+\begin{itemize}
+\item For \(AxB\), require \(A\ne B\) and choose
+\(x\notin\{A,B,F\}\).
+\item For \(AxyB\), choose \(y\notin\{A,B,F\}\), then
+\(x\notin\{A,B,y\}\). One can instead prescribe any
+\(y\notin\{A,B\}\). Under the ordinary avoidance rule, at least two
+choices of \(x\) are available if \(A\in\{B,F\}\). For \(A=B\), fix
+\(y\notin\{A,F\}\). For \(A=F\ne B\), use the two colors outside
+\(\{A,B\}\) in either order.
+\item For \(AxyzB\), any \(z\ne B\) can be prescribed. Take \(x=B\)
+if \(A\ne B\) and \(x\notin\{A,z\}\) otherwise, then
+\(y\notin\{A,B,x,z\}\). The latter set has size at most three. In
+particular \(z\) can avoid \(F\). Moreover, if \(A\ne F\), every
+\(x\ne A\) can be realized while avoiding \(F\) at \(z\). For \(A\ne B\)
+choose \(z=A\), and for \(A=B\) choose \(z\notin\{B,F,x\}\).
+In either case \(y\) exists by the same count.
+\end{itemize}
+
+\subsection{Initial reductions}
+To restore a deleted leaf, avoid its neighbor's color. Also avoid a
+witness color there if one exists. If its neighbor became isolated, the
+restored leaf supplies a witness. Thus \(\delta(G)\ge2\), since a
+single vertex is colorable. If all degrees are two, then \(G=C_m\).
+For \(m=3,4\) or \(m\ge6\) write \(m=3a+4b\) with
+\(a,b\ge0\). Concatenate \(a\) copies of the word \(123\) and \(b\)
+copies of \(1234\) cyclically. All pairs at distance one or two differ,
+also across joins. The remaining cycle length is forbidden, so \(G\)
+has a branch vertex.
+
+A cycle of length three or four with only one branch vertex \(u\) is
+reducible. Delete the other vertices. At least one neighbor of \(u\)
+remains. Put the two colors outside its own color and its protected
+witness on its two cycle neighbors. In a four-cycle put the fourth color
+on the opposite vertex.
+
+A component induced by degree-two vertices is a path, since a cycle
+component would be all of \(G\). Suppose such a path contains four
+consecutive vertices \(p_1,\ldots,p_4\) with outside neighbors \(u,w\)
+at its two ends. If \(u=w\), these five vertices induce a forbidden
+cycle. Otherwise delete the four vertices and denote the endpoint colors
+and protected witnesses by \((A,F),(B,J)\). Each endpoint has a remaining
+neighbor. If a color \(c\) lies outside the two forbidden pairs, give
+both \(p_1,p_4\) color \(c\), then avoid \(A,c\) at \(p_2\) and
+\(c,B,\varphi(p_2)\) at \(p_3\). Otherwise the two pairs are disjoint.
+Give \(p_1,p_4\) colors \(B,A\), respectively, and give \(p_2,p_3\)
+the other two colors, one on each vertex.
+This restores an odd coloring in either case.
+
+A chain returning to its own branch end with one internal vertex violates
+simplicity. Returns with two or three internal vertices are the short
+cycles just excluded, and longer returns contain four consecutive
+degree-two vertices. Thus the edges of \(G\) partition into maximal
+threads with distinct ends and at most three internal vertices.
+Parallel threads between two branch vertices are allowed.
+
+No branch vertex \(u\) of odd degree is incident with a 2- or 3-thread.
+Otherwise delete the first two internal vertices \(p,q\) on the thread
+\(upqw\ldots\). The vertex \(w\) is distinct from \(u\) and retains a
+neighbor. Color \(q\) outside the colors of \(u,w\) and the witness at
+\(w\), then color \(p\) outside the colors of \(u,w,q\). The odd degree
+of \(u\) gives its witness. A degree-three vertex must moreover be incident
+with a direct edge. Otherwise all three threads are 1-threads. Delete
+the center and all three internal vertices, and give the center a color
+outside the colors of the outer ends. At each internal vertex avoid the
+two end colors and the chosen witness at the outer end, if it has one.
+An isolated outer end after deletion must receive all three threads,
+since its original degree is at least three. Its original degree is
+then odd, as is the center's.
+
+\subsection{Restrictions at a single branch vertex}
+Let \(n_i\) count incident \(i\)-threads at \(v\), and put
+\(d=\sum_{i=0}^3n_i\) and \(s=\sum_{i=0}^3 i n_i\).
+
+\begin{lemma}\label{lem:one}
+Each of the following two systems is impossible.
+\[
+ \textup{(a)}\quad n_3>0,\quad 2n_0+n_1\le2,
+ \qquad
+ \textup{(b)}\quad n_0=n_3=0,\quad n_2>0,\quad n_1\le1.
+\]
+\end{lemma}
+\begin{proof}
+Choose one distinguished thread, of type 3 in (a) and type 2 in (b).
+Delete \(v\) and the internal vertices of all its threads. Call the
+resulting colored graph \(H\), and group the threads by their actual
+outer ends in \(H\). At each nonisolated outer end \(b\), retain its
+color \(B_b\) and choose a witness \(F_b\) to be avoided on all restored
+neighbors, including \(v\) if directly adjacent.
+
+First choose the center color \(A\). For (a), forbid \(B_b,F_b\) for
+each nonisolated direct end and \(B_b\) for each nonisolated 1-thread
+end. At a nonisolated distinguished end also forbid \(F_b\). At most
+\(2n_0+n_1+1\le3\) colors are forbidden. For (b), avoid the color of
+any nonisolated 1-thread end. If the distinguished end is nonisolated,
+choose \(A\) from its pair \(\{B_b,F_b\}\), of which at most one color
+has been forbidden.
+
+It remains to arrange a witness for each outer end isolated in \(H\).
+At each such end use its witness on exactly one restored neighbor and
+avoid it on all the others. The following choices also retain the
+necessary freedom on the distinguished thread.
+\begin{itemize}
+\item If a direct edge reaches \(b\), recolor it with \(B_b\ne A\) and
+let the center be its unique neighbor of color \(A\). Simplicity allows
+only one direct edge to \(b\). A direct edge and the distinguished
+3-thread going to the same end would induce a five-cycle.
+\item If \(b\) is the distinguished end in (a), choose \(B_b\ne A\).
+Use the word \(AxyAB_b\) on this thread, witnessing color \(A\) at
+\(b\). Every \(x\ne A\) is possible.
+\item If \(b\) is the distinguished end in (b), choose \(B_b=A\).
+A 1-thread to this same end would combine with the distinguished
+2-thread to induce a five-cycle, since \(n_0=0\). Prescribe any
+\(y\ne A\) as the witness on the distinguished word \(AxyB_b\).
+Two choices remain for \(x\).
+\item At every other isolated end choose \(B_b\ne A\). At least three
+threads reach it, of which at most two are 1-threads. On one 2- or
+3-thread prescribe the last internal color outside \(\{A,B_b\}\) as
+a witness. The prescribed-color extensions above apply.
+\end{itemize}
+Isolated ends may be recolored independently, since they have no neighbors
+in \(H\). Complete every thread except the distinguished one using its
+ordinary or prescribed-color extension. On the distinguished thread
+the first internal color still has at least two choices, by the path
+rules for a nonisolated end and the explicit choices for an isolated
+end. At most one choice spoils the odd condition at \(v\).
+\end{proof}
+
+For even \(d\ge4\) we obtain \(s\le3d-5\). Indeed, if \(n_3>0\),
+then \(2n_0+n_1\ge3\) and
+\[
+ 3d-s=3n_0+2n_1+n_2\ge5.
+\]
+The left side is at least six for \(n_0=0\) or \(n_0\ge2\), and equals
+five only for \(n_0=n_1=1,n_2=0\). If \(n_3=0\), then \(s\le2d-2\)
+whenever \(n_0>0\), or when \(n_2>0\) and \(n_0=0\), since in that
+case \(n_1\ge2\) by (b). The remaining possibility has \(s=d\). All
+these bounds are at most \(3d-6\). In particular the only degree-four
+type with \(s=7\), listed by internal vertex counts, is \((0,1,3,3)\).
+Write \(T\) for the set of these vertices.
+
+\subsection{Adjacent degree-four vertices}
+\begin{lemma}\label{lem:pair}
+No direct edge joins two vertices of \(T\).
+\end{lemma}
+\begin{proof}
+Suppose \(u,v\in T\) are adjacent. A 3-thread from \(u\) to \(v\),
+together with \(uv\), would induce \(C_5\), because every internal
+vertex has degree two. A 1-thread from \(u\) to \(v\) may occur, in
+which case it is the only 1-thread incident with either center and makes
+a triangle with \(uv\).
+
+Delete both centers and the internal vertices of their incident threads.
+There are four outward threads if the triangle is shared and six
+otherwise. Color the remaining graph \(H\) and, for each nonisolated outer
+end \(b\) choose a witness \(F_b\) to avoid. An outer end isolated in
+\(H\) receives at least three outward threads, including a 3-thread
+because there are at most two outward 1-threads. The exclusion of long
+threads at odd-degree vertices then gives original degree at least four.
+Thus at most one outer end is isolated, since there are at most six
+outward threads. If there is such an end \(b\), choose \(F_b\ne B_b\),
+where \(B_b\) is its color, and fix \(F_b\) on the last internal vertex
+of exactly one 3-thread reaching \(b\). Avoid \(F_b\) on all its other
+new neighbors.
+
+At each center reserve one 3-thread on which no last color is fixed.
+This is possible since each has two 3-threads and at most one thread
+overall received a prescription. For the color of each center exclude
+the color of its outward 1-thread end if present and the witness color
+at its reserved end. Each list then has size at least two, so choose
+distinct colors for \(u\) and \(v\). Color the shared triangle's third
+vertex, if present, outside both center colors. Use the ordinary rule
+on any outward 1-thread. Complete all unreserved 3-threads, honoring
+the fixed color if present.
+
+Each center now has three colored neighbors. On its reserved 3-thread
+its color differs from the protected outer witness. Every first internal
+color distinct from the center's own color is therefore possible. Choose
+one preserving a witness at the center and complete the thread. The
+two choices can be made independently even if their outer ends agree,
+since every thread then obeys the same witness rule at that end.
+This gives an odd coloring of \(G\), a contradiction.
+\end{proof}
+
+\subsection{Discharging and equality}
+Give vertex \(v\) initial charge \(13d(v)\). Each branch vertex sends
+three units to \emph{each} internal vertex of every incident thread.
+Each vertex of \(T\) also receives one unit from its unique direct
+neighbor, which lies outside \(T\) by Lemma~\ref{lem:pair}. A branch
+vertex outside \(T\) sends this extra unit to each of its \(q\) direct
+neighbors in \(T\), where \(0\le q\le n_0\). Its final charge is
+\(13d-3s-q\).
+
+\begin{center}
+\begin{tabular}{lll}
+Vertex type & Lower bound on charge & Equality at \(32\)\\
+\hline
+Degree two & \(26+3+3=32\) & always\\
+In \(T\) & \(52-21+1=32\) & always\\
+Degree three & \(36-2s\ge32\) & \((0,1,1),\ q=1\)\\
+Degree four outside \(T\) & \(52-3s-q\ge32\) & \((0,0,3,3),\ q=2\)\\
+Odd \(d\ge5\) & \(9d\ge45\) & never\\
+Even \(d\ge6\) & \(3d+15\ge33\) & never
+\end{tabular}
+\end{center}
+
+For degree three, all threads have at most one internal vertex and
+at least one is direct, so \(s\le2\) and \(q\le3-s\). For degree four
+outside \(T\), \(s\le6\). If \(s\le5\), even \(q=4\) leaves charge
+at least 33. If \(s=6\), at least two threads have internal vertices,
+so \(q\le2\). Equality requires two direct edges to \(T\) and two
+3-threads. The final two rows use \(q\le d\), with \(s\le d\) for odd
+\(d\) and \(s\le3d-5\) for even \(d\). Charge is conserved, and the
+total initial charge satisfies
+\[
+ 13\sum_v d(v)\le32|V(G)|.
+\]
+All final charges must therefore equal 32.
+
+Write \(U\) and \(W\) for the branch types \((0,1,1)\) and
+\((0,0,3,3)\), respectively. All direct edges of \(U\) and \(W\) lead
+to \(T\), and each \(T\) has one direct edge. There are no 2-threads.
+First form a simple graph on the branch vertices by making the ends
+of each 0- or 1-thread adjacent. It has maximum degree at most three.
+Greedily color it with four colors, then give each 1-thread's internal
+vertex a color different from both ends. Every vertex in \(U\) now
+has a witness by odd degree.
+
+Make a second, loopless multigraph on \(T\cup W\), with an edge for each
+3-thread. Every vertex has degree two, so its components are cycles,
+including cycles consisting of two parallel edges. Orient each cyclically.
+On an oriented thread write the color word as \(AxyzB\). On \emph{all}
+such threads first choose the color of \(z\). Take \(z=A\) if \(A\ne B\), and
+choose any \(z\ne A\) if \(A=B\). Each degree-four vertex has the
+neighbors on its two short threads and the last internal vertex of its
+incoming thread fixed. Its only uncolored neighbor is \(x\) on its
+outgoing thread.
+
+If \(A\ne B\), use any \(x\ne A\) and \(y\notin\{A,B,x\}\).
+If \(A=B\), use any \(x\notin\{A,z\}\) and \(y\notin\{A,z,x\}\).
+In both cases the tail has at least two choices of \(x\), so it can keep
+a witness. All distance-one and distance-two constraints on the path
+hold. The head sees only \(z\), which has already been fixed, hence
+the choices on different threads are independent. The resulting odd
+four-coloring contradicts the choice of \(G\), proving the theorem.
+
+\section{Computational verification}
+
+The proof gives explicit extensions and integer inequalities throughout.
+The independent script \texttt{check.py} reconstructs the finite path
+tables from the definition by enumerating words over four colors and
+rejecting repetitions at offsets one and two. It checks the protected
+and prescribed end colors, the choices available to the center, all
+16 neighborhood parity vectors, and all three-color neighbor lists
+at a tail in the equality construction (repetitions allowed).
+
+For Lemma~\ref{lem:pair}, the checker partitions the labeled outward
+threads according to equality of their outer ends. With six threads
+there are 203 partitions. With the shared triangle there are 15.
+For each partition it checks that at most one end could become isolated
+and that any permitted prescription leaves a free 3-thread at each
+center. The boundary color restrictions are verified independently over
+the four-color palette. For the charge table, the script encodes
+\(n_0,n_1,n_2,n_3,q\) as nonnegative integers subject to the proved
+structural restrictions. It tests for violations of each lower bound
+and of the exact equality classification using integer linear arithmetic
+with parity. Each violation is unsatisfiable, with no upper bound on
+\(d\). Finally the script searches all \(2^{13}-1=8191\) nonempty vertex
+subsets of \(Q\), computes the maximum using exact rational arithmetic,
+and tests whether any five vertices induce a cycle. The four recorded
+success lines are in \texttt{results/run\_check.txt}.
+
+Starting in the problem directory (the parent of \texttt{paper/}), run
+the following commands with Python 3.10 or later, with assertions
+enabled.
+\begin{verbatim}
+python3 -m venv .venv
+.venv/bin/python -m pip install z3-solver
+.venv/bin/python check.py
+\end{verbatim}
+With Python 3.14.7 and solver version 5.4.1 the check took
+0.15 seconds of wall time and reproduced the recorded output.
+Peak resident memory was approximately 63 MiB. The timing excludes
+installation.
+
+\section{Remarks}
+
+Theorem~\ref{thm:main} is a preprint result awaiting peer review.
+The optimal density bound without induced five-cycles remains open.
+For comparison, subdividing every edge of \(K_5\) once gives a bipartite
+graph with maximum average degree \(8/3\) \cite{wang}. Each subdivision
+vertex requires its two original neighbors to receive different colors.
+The five original vertices therefore require five colors. At the lower
+end, Proposition~\ref{prop:example} witnesses the strict enlargement
+of the density range, while admitting an odd four-coloring.
+
+For planar graphs, Anderson et al.\ give a four-color guarantee at
+girth ten \cite{anderson}. The planar girth-ten edge bound gives only
+\(\mad(G)<5/2\), which is above \(32/13\). The improvement here applies
+to the maximum-average-degree condition for general graphs.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

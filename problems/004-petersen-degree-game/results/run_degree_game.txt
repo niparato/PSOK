@@ -1,0 +1,6 @@
+K4 (Breaker, Obs. 9): BREAKER wins | 6 edges, 80 states
+K3,3 (Breaker, Obs. 9): BREAKER wins | 9 edges, 1974 states
+Wagner M4 (Breaker, Obs. 9): BREAKER wins | 12 edges, 32612 states
+Q3 (Breaker, Lemma 6): BREAKER wins | 12 edges, 55365 states
+Moebius M5 (Maker, Obs. 10): MAKER wins | 15 edges, 214302 states
+Petersen (conjectured Maker): MAKER wins | 15 edges, 105074 states

@@ -1,0 +1,165 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Acyclic edge coloring at maximum average degree seven halves},
+  pdfauthor={PSOK contributors}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\,#1}}
+\DeclareMathOperator{\mad}{mad}
+\newcommand{\ac}{\chi'_a}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title[Acyclic edge coloring at density seven halves]{Acyclic edge coloring at maximum average degree seven halves}
+\author{PSOK contributors}
+\date{}
+\raggedbottom
+\begin{document}
+\begin{abstract}
+Every finite simple graph with maximum average degree at most $7/2$ and maximum degree $\Delta\ge14$ has acyclic chromatic index $\Delta$. For maximum average degree strictly below $7/2$, a previous discharging bound gives the sufficient threshold $80$. We fix a palette and show that equality in our discharging argument forces a one-subdivision of a loopless $14$-regular multigraph. An explicit $14$-coloring handles this boundary case. A separate arithmetic verification covers $122$ classes of degree constraints with no upper bound on $\Delta$.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+An \emph{acyclic edge coloring} of a finite simple undirected graph $G$ is a proper edge coloring in which each cycle uses at least three colors. Equivalently, the union of each pair of color classes is a linear forest. Write $\ac(G)$ for the minimum number of colors in such a coloring and $\Delta(G)$ for the maximum degree. The edges incident with a vertex of maximum degree require distinct colors, so $\ac(G)\ge\Delta(G)$. We ask when equality holds under a bound on the maximum average degree
+\[
+ \mad(G)=\max_{\substack{F\subseteq G\\ |V(F)|>0}}\frac{2|E(F)|}{|V(F)|}.
+\]
+An edgeless graph is trivially colorable. The graphs in the argument below have at least one edge.
+
+For every $\varepsilon>0$, Cohen, Havet and M\"uller proved that $\mad(G)\le4-\varepsilon$ suffices for equality when the maximum degree is sufficiently large \cite[Theorem~1.5]{cohen}. Basavaraju et al.\ \cite{basavaraju} proved the strict-density version with a fixed palette. Theorem~15 of their manuscript gives $D$ colors for $\mad(G)<10/3$, $\Delta(G)\le D$ and $D\ge19$. At density $7/2$ the comparison comes from Theorem~17 and the proof of Lemma~24 in the \href{https://ir.cwi.nl/pub/18580/18580.pdf}{same manuscript}. With $\varepsilon=1/2$ the splitting degree is $\lceil 8/\varepsilon-2\rceil=14$, and their degree threshold for $\mad(G)<7/2$ is
+\[
+ \left\lceil 4\left(12+\frac{9}{2}+
+ \sum_{j=4}^{13}\left(\frac12+\frac{7}{2j}\right)
+ -\frac34\cdot13+\frac72\right)\right\rceil=80 .
+\]
+We give $14$ as a sufficient threshold and include the boundary $\mad(G)=7/2$. The comparison is with the stated sufficient conditions. The least threshold at this density is not determined here.
+
+\section{Main result}
+
+\begin{theorem}\label{thm:main}
+Let $D\ge14$ be an integer. If $G$ is a finite simple undirected graph with $\Delta(G)\le D$ and $\mad(G)\le7/2$, its edges admit an acyclic coloring from the common palette $\{1,\dots,D\}$. In particular, if $\Delta(G)\ge14$ and $\mad(G)\le7/2$, then $\ac(G)=\Delta(G)$.
+\end{theorem}
+
+The fixed palette matters when a deletion lowers the maximum degree. At the endpoint of the density range, a natural example is obtained by subdividing each edge of a loopless $14$-regular multigraph once. For any subgraph with $s$ original vertices, $t$ subdivision vertices and $m$ edges, one has $14s\ge m$ and $2t\ge m$. Hence $s+t\ge4m/7$. The whole subdivision attains equality, so its maximum average degree is exactly $7/2$. We will see why this particular structure appears in the proof.
+
+\section{Proof}
+\subsection{Two restrictions in a minimal counterexample}
+Fix $D$ as in Theorem~\ref{thm:main}. If $G$ were a counterexample, it would contain a subgraph $H$ minimal under deletion with $\ac(H)>D$. Each proper subgraph of $H$ admits an acyclic $D$-coloring. Combining the colorings of components shows that $H$ is connected. An isolated vertex can be deleted, and a leaf edge can be colored with a color missing at its other endpoint. Thus $\delta(H)\ge2$. We write $d(v)$ for degree in $H$.
+
+The next reductions adapt the neighborhood and two-neighbor arguments of Hud\'ak et al.\ \cite[\S2]{hudak}, where planarity and girth restrictions occur in the theorem. We give the proofs for simple graphs of arbitrary girth. A \emph{two-neighbor} of $v$ means a neighbor of $v$ having degree two.
+
+\begin{lemma}\label{lem:sum}
+For every vertex $v$ of $H$,
+\begin{equation}\label{eq:sum}
+ \sum_{u\in N(v)}(d(u)-1)\ge D.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Suppose the sum is at most $D-1$. Color $H-v$ and order $N(v)=\{u_1,\ldots,u_s\}$. Color $vu_i$ in turn, avoiding earlier colors at $v$ and all colors occurring in $H-v$ at $u_i,\ldots,u_s$. At most $i-1+\sum_{j=i}^s(d(u_j)-1)\le D-1$ colors are forbidden, since $d(u_j)\ge2$. This gives a proper extension. A bichromatic cycle using $vu_i$ and $vu_j$ with $i<j$ would require the color of $vu_i$ on an old edge at $u_j$, contrary to its choice.
+\end{proof}
+
+\begin{lemma}\label{lem:count}
+Consider a path $vxw$ of $H$ with $d(x)=2$. Write $d=d(v)$, $k=d(w)$, and let $n$ be the total number of two-neighbors of $v$. Then
+\begin{equation}\label{eq:count}
+ d+k\ge D+2,\qquad n\le
+ \begin{cases} d+k-D-1,& d<D,\\ k,& d=D.\end{cases}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Apply \eqref{eq:sum} at $x$ for the degree sum. If $d=k=D$, the other assertion is immediate. Otherwise color $H-x$, and let $P$ and $Q$ be the colors missing at $v$ and $w$, respectively. They have sizes $D-d+1$ and $D-k+1$, at least one of which is at least two. If $t\in P\cap Q$ and $|P|\ge2$, use $t$ on $xw$ and any other member of $P$ on $vx$. A new bichromatic cycle would require an old edge of color $t$ at $v$. Interchange $v,w$ if $|Q|\ge2$. Thus $P,Q$ are disjoint.
+
+For each $a\in P$, $b\in Q$, assigning $a$ to $vx$ and $b$ to $xw$ gives a proper coloring. It fails to be acyclic exactly when $v$ and $w$ lie in the same $\{a,b\}$-component of $H-x$. Both vertices have degree one in this two-color forest. Thus for each $(a,b)$ there is a whole path component from $v$ to $w$, beginning with $b$ and ending with $a$.
+
+If $d<D$, the first edge of this path, for fixed $b$, goes to a vertex $y_b\ne w$, since $w$ lacks $b$. At $y_b$ there must be an outgoing edge of color $a$ for every $a\in P$. Hence $d(y_b)\ge1+|P|\ge3$. Distinct $b$ give distinct neighbors by simplicity, so $n\le d-|Q|=d+k-D-1$.
+
+It remains to consider $d=D$, $k<D$. Write $P=\{a\}$. If $n\ge k+1$, among the $n-1$ two-neighbors other than $x$, at most $k-2$ have their edge to $v$ colored outside $Q$ (there are $k-1$ such colors, one of which is $a$). Choose two others, $y,z$, with $vy,vz$ of distinct colors $b,c\in Q$. Neither is $w$. The forced paths for $(a,b)$ and $(a,c)$ imply that the other edge at each of $y,z$ is colored $a$.
+
+Interchange $b,c$ on $vy,vz$ simultaneously. The coloring remains proper. Any newly bichromatic cycle would contain a changed edge and at its degree-two end the adjacent $a$-edge. The color pair would therefore be $\{a,b\}$ or $\{a,c\}$. In either pair $v$ has degree one, which excludes such a cycle. Before the interchange, $z$ had degree one in the $\{a,b\}$-forest. It was distinct from both endpoints of the component from $v$ to $w$ and lay outside it. Deleting $vy$ isolates $v$ from the component containing $w$. Adding $vz$ then leaves $v$ and $w$ disconnected. We may now add $vx$ in color $a$ and $xw$ in color $b$. Only a cycle of colors $a,b$ could be created, and it would require the missing connection. This contradiction proves the bound. The component argument uses no assumption that different paths through two-neighbors have distinct remote endpoints.
+\end{proof}
+
+\subsection{Charge transfers}
+Give each vertex initial charge $d(v)$ and denote its final charge by $f(v)$. Define the nondecreasing function
+\begin{equation}\label{eq:A}
+ A(p)=\begin{cases}
+  0,&p=2,3,\\
+  1-7/(2p),&4\le p\le6,\\
+  1-3/(p-1),&7\le p\le12,\\
+  3/4,&p\ge13 .
+ \end{cases}
+\end{equation}
+For a vertex of degree two with neighbor degrees $p<q$, the $p$-vertex sends it $A(p)$ and the $q$-vertex sends it $3/2-A(p)$. When $p=q$ each sends $3/4$. A vertex of degree three takes $1/2$ from one neighbor of degree at least seven if available. Otherwise it takes $1/4$ from each of two neighbors of degree six. Such a pair exists in the latter case, since \eqref{eq:sum} requires a neighbor-degree sum of at least $D+3\ge17$, whereas $6+5+5=16$. No other transfers occur. A sender of degree two or three pays zero to any two-neighbor because the remote endpoint has degree at least $D+2-3$ by \eqref{eq:count}. Thus each vertex of degree two or three finishes with $7/2$.
+
+Now let $d=d(v)\ge4$. If $4\le d\le6$, every path from $v$ through a two-neighbor ends at a vertex of degree at least $D+2-d>d$, so $v$ sends $A(d)$ on such an edge. It pays zero on each other edge for $d=4,5$, and at most $1/4<A(6)$ for $d=6$. Hence
+\[
+ f(v)\ge d-dA(d)=7/2 .
+\]
+For $d\ge7$, a neighbor of degree other than two receives at most $1/2$. Write $n$ for the number of two-neighbors. If $n=0$, then $f(v)\ge d/2\ge7/2$. Otherwise let $k$ be the minimum degree of a remote endpoint across those $n$ neighbors. Inequality \eqref{eq:count} bounds the \emph{total} $n$ using this single minimum.
+
+\emph{Case $d<D$ and $k>d$.} The payment to each two-neighbor is $A(d)\ge1/2$. Since $k\le D$, we have $n\le d-1$, giving
+\[
+ f(v)\ge d-(d-1)A(d)-1/2
+ =\begin{cases}7/2,&7\le d\le12,\\(d+1)/4,&d\ge13.\end{cases}
+\]
+
+\emph{Case $d<D$ and $k=d$.} Each two-neighbor receives at most $3/4$ from $v$. Now $n\le2d-D-1$, so $f(v)\ge d/2-n/4\ge (D+1)/4>7/2$.
+
+\emph{Case $d<D$ and $k<d$.} Monotonicity of $A$ and the bound $A\le3/4$ show that a two-neighbor costs at most $3/2-A(k)$. Consequently
+\begin{equation}\label{eq:basic}
+ f(v)\ge d/2-n(1-A(k)),\qquad 1\le n\le d+k-D-1.
+\end{equation}
+If $k\le3$, the degree sum in \eqref{eq:count} forces $k=3$, $d=D-1$ and $n=1$, so $f(v)\ge (D-1)/2-1>7/2$. If $k\ge13$, then $d\ge14$, $n\le d-1$ and $f(v)\ge(d+1)/4>7/2$. For $4\le k\le12$ one has $1-A(k)\le3/(k-1)$. Since $k-1\le d-2$,
+\[
+ \frac{n}{k-1}\le 1-\frac{D-d}{k-1}\le 1-\frac{D-d}{d-2}.
+\]
+Substitution in \eqref{eq:basic} yields
+\begin{equation}\label{eq:quad}
+ f(v)-\frac72\ge\frac{d-7}{2}-3\,\frac{2d-D-2}{d-2}
+ =\frac{(d-10)(d-11)+6(D-14)}{2(d-2)}\ge0 .
+\end{equation}
+The last inequality uses integrality of $d$.
+
+\emph{Case $d=D$.} Again $v$ spends at most $3/2-A(k)$ on a two-neighbor, and \eqref{eq:count} gives $n\le k$. Hence $f(v)\ge D/2-n(1-A(k))$. For $k\le3$ the quantity $k(1-A(k))$ is at most $3$. For $4\le k\le6$ it equals $7/2$, and for $7\le k\le12$ it equals $3k/(k-1)\le7/2$. Thus $f(v)\ge D/2-7/2$ when $k\le12$. For $k\ge13$ the bound is $f(v)\ge D/2-n/4\ge D/4$. Both bounds are at least $7/2$.
+
+The transfers preserve the total charge, so the average degree of $H$ is at least $7/2$. Since $\mad(H)\le7/2$, we must have $f(v)=7/2$ at \emph{every} vertex.
+
+\subsection{Equality}
+Put $h=\Delta(H)$. Wang and Sheng \cite[Theorem~1]{wangsheng} proved $\ac(F)\le\Delta(F)+2$ for $\mad(F)<4$. As $\mad(H)\le7/2$, we have $D<\ac(H)\le h+2$, leaving only $h\in\{D-1,D\}$. If $h=D-1$, take a vertex of degree $d=h\ge13$. With $n=0$ its charge is strictly above $7/2$. With $n>0$ we have $k\le d$. The bound for $k=d$ is strict, as are both outer ranges $k\le3$ and $k\ge13$ when $k<d$. For $4\le k\le12$, the numerator in \eqref{eq:quad} is positive for $d\ge13$. Thus $h=D$. At a vertex of degree $D$, the bounds $D/2$ for $n=0$ and $D/2-7/2$ or $D/4$ for $n>0$ are all strict when $D\ge15$. It follows that $D=14$.
+
+At any vertex $v$ of degree $14$ equality requires $n>0$ and $n(1-A(k))\ge7/2$, with $n\le k$. The ranges $k\le3$ and $8\le k\le12$ are impossible. For $4\le k\le7$ we need $n=k$. For $k\ge13$ we need $n=14\le k$, hence $k=14$. Consider a remote endpoint $w$ of minimum degree $k\in\{4,5,6,7\}$. If $k\le6$, Lemma~\ref{lem:count} at $w$ gives at most $k-1$ two-neighbors, even when the opposite endpoint has degree $14$. At least one neighbor therefore costs strictly less than $A(k)$, while each costs at most $A(k)$. This forces $f(w)>7/2$. If $k=7$, every remote endpoint through a two-neighbor of $w$ has degree at least $9$. Each such neighbor costs $A(7)=1/2$. Some neighbor of $w$ has degree at least four, for otherwise the two-neighbor already present gives a sum at most $1+6\cdot2<14$ in \eqref{eq:sum}. The neighbor of degree at least four costs zero. Hence $f(w)\ge7-6/2>7/2$.
+
+We conclude that every degree-$14$ vertex has $14$ two-neighbors, each with another degree-$14$ neighbor. These vertices and their neighbors form a nonempty union of components, which by connectivity exhausts $H$. The vertices of degree at least three now form an independent set. Since $\Delta(H)=14\ge3$, Wang and Zhang's theorem \cite[Theorem~5.1 in the author version]{wangzhang} directly gives $\ac(H)=14$. This contradiction proves Theorem~\ref{thm:main}.
+
+\subsection{An explicit coloring of the equality case}
+Suppressing all two-vertices in $H$ gives a loopless $14$-regular multigraph $M$. Simplicity of $H$ ensures distinct endpoints, while different subdivision vertices may give parallel edges. Orient an Euler circuit of $M$ so each vertex has seven incoming and seven outgoing edges. Split each vertex into an outgoing and an incoming copy in a bipartite multigraph, and join the appropriate copies for each arc. The result is $7$-regular and its edges decompose into seven perfect matchings. In $M$ these give directed cycle factors $F_1,\ldots,F_7$, allowing cycles of length two.
+
+Use disjoint color sets $\{X_1,\ldots,X_7\}$ and $\{Y_1,\ldots,Y_7\}$. On each arc of $F_i$, give its tail half-edge color $X_i$. To color the head half-edges, consider the incidences $(w,i)$ of vertices with factors. On each directed cycle of $F_i$ choose two distinct vertices and group their incidences as a pair. Give each remaining incidence its own singleton group. Form a bipartite graph with vertices $w$ on the left, groups on the right, and an edge from $w$ to the group of $(w,i)$ for every incidence. The left degree is seven and the right degree at most two. Properly edge-color this graph with $Y_1,\ldots,Y_7$. Transfer the color on $(w,i)$ to the head half-edge of the $F_i$ arc entering $w$. Both bipartite decompositions used here follow from Hall's theorem. Add isolated vertices to equalize the part sizes, pair missing degrees by parallel edges to make the graph regular, and repeatedly remove a perfect matching. A positive regular bipartite graph satisfies Hall's condition by counting edges incident with any subset of one part.
+
+The coloring is proper at each original vertex and at each subdivision vertex. A bichromatic cycle must use $X_i$ and $Y_j$ for some fixed $i,j$. Suppressing its middle vertices gives a cycle contained in $F_i$, hence an entire component of that factor. Its two selected vertices received different head colors at their common group. This excludes the purported cycle, including the case of a pair of parallel edges in $M$.
+
+\section{Computational verification}
+The certificate consists of the rational rates in \eqref{eq:A}, the endpoint restrictions \eqref{eq:count}, and the five candidate equality pairs
+\[
+ (n,k)\in\{(4,4),(5,5),(6,6),(7,7),(14,14)\}
+\]
+at $d=D=14$. The preceding proof establishes all the required inequalities analytically. The independent script \texttt{check.py} tests them by setting up linear constraints on the integers $D,d,k,n$. It splits the degrees into singletons through $12$ and a single interval $[13,\infty)$. Splitting further by the ordering of $d,k$ makes every transfer rate a rational constant. For $n>0$, the resulting $122$ cases cover the feasible domain. A solver checks that the union of cases admitting a charge below $7/2$ is empty. Separate queries check strictness at the actual maximum and exclude every other equality pair. The script also treats $n=0$ and the low-degree recipients. There is no numerical cutoff on $D$.
+
+For the local interchange in Lemma~\ref{lem:count}, fix a pair of colors and remove the displayed local edges. Outside paths can be contracted to connections between exposed edge ends, or can terminate away from the changed edges. Partial pairings of these ends suffice because a proper two-color component has maximum degree two. The script examines the ten pairs drawn from $a,b,c$ and two representative other colors. It retains only acyclic initial configurations with the required forced connections. Across these cases, $91$ admissible boundary pairings pass the forest tests after interchange and restoration. Finally it constructs the $104$-vertex, $181$-edge graph in the next section, checks properness and detects cycles independently in each of its $78$ two-color subgraphs by merging connected components.
+
+From the repository root, use Python 3.10 or later. The final command compares the output with the archived transcript.
+\begin{verbatim}
+cd problems/033-acyclic-edge-coloring
+python3 -m venv .venv
+.venv/bin/python -m pip install z3-solver
+.venv/bin/python check.py | diff -u results/run_check.txt -
+\end{verbatim}
+A single-process run took $0.34$ seconds wall time with about $60$ MiB peak resident memory (Python 3.14.7, \texttt{z3-solver} 5.4.1.0). The five output lines agreed with \texttt{results/run\_check.txt}. Timing excludes environment setup.
+
+\section{Remarks}
+Theorem~\ref{thm:main} applies, for example, to $K_{3,4}$ with $D-4$ leaves added at a degree-four vertex for $D\ge14$. Its maximum average degree is $24/7$, between $10/3$ and $7/2$. Indeed, removing vertices of degree at most one from a subgraph of average degree greater than two cannot decrease its average degree. In the remaining bipartite graph the average degree is at most $2st/(s+t)$ for part sizes $s\le3,t\le4$. The expression is increasing in each argument and $K_{3,4}$ attains its maximum.
+
+There is a concrete obstruction to using just the two structural inequalities at $D=13$. In $K_{14}$ leave one edge intact and subdivide each of the other $90$ edges once, obtaining a graph $J$. At the two original endpoints of the intact edge the sum in \eqref{eq:sum} is $24$. At all other original vertices it is $13$, and at each two-vertex it is $24$. Every path with a middle two-vertex has both endpoints of degree $13$, so \eqref{eq:count} also holds. Yet $\mad(J)<7/2$. It suffices to consider subgraphs of minimum degree at least two. With $s$ original vertices, $t$ subdivision vertices and $r\in\{0,1\}$ intact edges, there are $2t+r$ edges and $t+r\le\binom{s}{2}$. Since $2\le s\le14$ gives $s(15-s)>6$, we have $t+4r\le\binom{s}{2}+3<7s$, as required.
+
+In fact $\ac(J)=13$. Label the original vertices $\infty,0,\ldots,12$, taking $\infty0$ as the intact edge. Color it $0$. On a subdivided edge $ij$ between finite vertices use $j$ on the $i$ side and $i$ on the $j$ side. Between $i\ne0$ and $\infty$ use $i$ at $i$ and $\pi(i)$ at $\infty$, where $\pi=(1\,2\,\cdots\,12)$. This is proper. Every cycle using the intact edge is odd. A bichromatic cycle avoiding it, with colors $a,b$, could use only the single finite-to-finite path $ab$. Its projection would therefore have to be the triangle $\infty,a,b$, with $\pi(a)=b$ and $\pi(b)=a$. The permutation has no two-cycle. Thus $J$ limits the present proof, and the question whether maximum degree $13$ suffices at density $7/2$ remains open here. This manuscript has not been peer reviewed.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

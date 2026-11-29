@@ -1,0 +1,99 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\raggedbottom
+\hypersetup{pdftitle={Completion at chance nodes in unbounded expectiminimax},pdfauthor={PSOK contributors}}
+\title{Completion at chance nodes in unbounded expectiminimax}
+\author{PSOK contributors}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+A chance node with one proved loss need not be a losing lottery. The printed resolution test
+of unbounded expectiminimax freezes a draw in preference to a move of value $1/2$ after five
+iterations. Waiting for all outcomes at chance nodes and choosing by completion mark and value
+at the resolved root gives an optimal decision in at most $|S|+|E|$ iterations on a finite
+acyclic game graph with terminal utilities in $\{-1,0,1\}$.
+\end{abstract}
+
+\section{Introduction}
+In Algorithm~1 of Cohen-Solal and Cazenave \cite{uem}, a search repeatedly descends from the
+root rather than fixing a depth in advance. Can it eventually recommend an optimal decision,
+irrespective of the initial heuristic? At a terminal, $V^*$ is its utility to MAX; at a
+decision it is the maximum or minimum of the successor values, and at a chance node it is
+their probability-weighted mean. The deterministic completion theorem for UBFM and Descent
+\cite[Theorem~7]{complete} does not cover that last backup. We show why the printed resolution
+branch fails and give a sufficient replacement. On revisits we read the set of candidates as
+the \emph{actions} whose resolution flags are zero, as in the prose of \cite[Sec.~3.1]{uem},
+not a set of Boolean values.
+
+\section{Main result}
+Let $(S,E)$ be a finite DAG with a decision root and nonempty action lists at nonterminals.
+Assume exact arithmetic, utilities $-1,0,1$, and strictly positive outcome probabilities
+summing to one at each lottery. On expansion, an edge to a terminal of utility $u$ gets
+$(c,v,r)=(u,u,1)$; any other edge gets $(0,h,0)$ for an arbitrary estimate $h$. The visit
+count starts at one. On revisit the search descends along one unresolved edge if possible,
+stores the returned triple there and increments its count. Decisions back up the lexicographic
+extremum of $(c,v)$; chance backs up $(\operatorname{trunc}(\sum p c),\sum p v)$, truncating
+toward zero. A node resolves when all edges resolve; MAX may also resolve at $c=1$ on a child,
+and MIN at $c=-1$.
+
+\begin{theorem}
+If chance uses MIN's additional resolution test, the recommended move can remain suboptimal
+forever on a tree. Without that additional test, the root resolves within $|S|+|E|$
+iterations. At that time \texttt{best\_action}, which orders all root actions by $(c,v)$
+before breaking ties by visits, is optimal.
+\end{theorem}
+
+\section{Proof}
+At a MAX root let move $a$ enter a lottery (estimate $-9/10$): probability $1/4$ gives an
+immediate loss and $3/4$ enters a forced MAX win in one move (estimate $-1$). Move $b$ enters
+a chain of three forced MAX moves ending in a draw; its estimates are all zero. Expansion of
+the root is followed by three expansions down $b$, since its estimate strictly exceeds that of
+$a$. Now $b$ has triple $(0,0,1)$ and four visits. On iteration five the lottery sees marks
+$-1,0$ and values $-1,-1$. Its backed-up mark is zero, but the printed test resolves it with
+value $-1$. Both root edges are frozen; $b$ is chosen although $V^*(a)=1/2$. With the
+correction the unresolved outcome is expanded on iteration six and $a$ returns $(0,1/2,1)$
+with three visits. Choosing by visits before value (\texttt{safe\_action}) still returns $b$.
+
+For the corrected rule, induct on target height for every stored edge triple. An unresolved
+edge has mark zero. A resolved one has the exact value and mark zero except at an endpoint
+$\pm1$, where the mark equals that endpoint. Initialization satisfies these assertions. An
+unresolved MAX backup has some unresolved child and no mark $1$, hence maximum mark zero; MIN
+is dual. At unresolved chance, positive mass on a zero mark puts the mean mark strictly
+between the endpoints. At all-resolved decisions the marks order endpoints correctly and the
+values order everything else. Early resolution uses a proved extremal child, which no other
+value can improve on. At resolved chance all values are exact, and their mean hits an endpoint
+precisely when all values, hence all marks, equal it. This proves the induction, even for a
+triple retained at a different incoming edge of the same state.
+
+Each descent before resolution ends: edges lead strictly down the DAG. It either expands a new
+state or stops at an expanded state with no unresolved child. In the latter case the last
+incoming edge changes from unresolved to resolved (the root itself would already have returned
+resolution). Neither a first expansion nor that flag change can be charged twice. This proves
+the iteration bound without a fairness assumption. At the solved root either all values are
+exact or the first comparison selects a proved extremal move.
+
+\section{Computational verification}
+The two-branch tree above is the certificate of failure. From the problem directory run
+\begin{verbatim}
+python3 uem.py
+\end{verbatim}
+The script compares recommendations with a separate recursion over every child, using rational
+arithmetic. A regression checks the stored mark and value of a resolved lottery worth
+$1-2^{-54}$ against a sure win. In \path{results/run_uem.txt}, on 2,000 generated trees of
+depth at most six, printed and corrected rules respectively make 140 and zero suboptimal best
+decisions; the corresponding safe counts are 796 and 875. The recursion is exhaustive within
+each tested tree, not over games. The general guarantee is the induction above.
+
+\section{Remarks}
+This tests a printed predicate, not the authors' experimental software. Ordering by value
+alone is not sufficient at early resolution: an unresolved heuristic may exceed a proved win.
+Neither cycles nor general real terminal payoffs are covered. This manuscript has not been
+peer reviewed.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

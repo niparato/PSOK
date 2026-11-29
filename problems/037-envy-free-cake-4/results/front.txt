@@ -1,0 +1,3 @@
+SMT: common gain-admissible round exists; cumulative envy infeasible; fifth residue bounded by each first-four largest trim.
+{'rank profiles modulo 24 piece relabelings': 576, 'CORE outcomes': 3168, 'CORRECTION outcomes': 5952, 'complete CORE outcomes': 304, 'four-recipient patterns after optional correction': 102}
+PASS: original noncutter envy-free, cutter keeps a whole, corrected noncutter receives >= all former others, least partial changes owner, two final cutter dominations (complete early exit allowed).

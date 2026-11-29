@@ -1,0 +1,6 @@
+kneser:6:2 (15 vertices): N (first player wins) | 16 states, 0.0s
+kneser:7:2 (21 vertices): N (first player wins) | 22 states, 0.0s
+kneser:8:2 (28 vertices): N (first player wins) | 29 states, 0.0s
+kneser:9:2 (36 vertices): N (first player wins) | 37 states, 0.0s
+kneser:10:2 (45 vertices): N (first player wins) | 46 states, 0.0s
+kneser:11:2 (55 vertices): N (first player wins) | 56 states, 0.0s

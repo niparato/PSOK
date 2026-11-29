@@ -1,0 +1,466 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,booktabs,pict2e}
+\usepackage[hidelinks,pdfproducer={},pdfcreator={},pdfauthor={PSOK contributors},pdftitle={Covering the unit disk with 45 or 57 congruent disks}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\DD}{\mathbb D}
+\title[Congruent disk coverings]{Covering the unit disk with 45 or 57 congruent disks}
+\DeclareRobustCommand{\authorname}{PSOK contributors}
+\author{\authorname}
+\date{}
+\begin{document}
+\begin{abstract}
+Let \(r(n)\) be the least common radius of \(n\) closed disks covering the
+closed unit disk. We prove \(r(45)\le0.175675624315663134838443\) and
+\(r(57)\le0.155328568064343211212451\) by giving rational centers and
+testing whole rectangles with integer arithmetic. We also prove
+\(r(45)\ge0.171120001\). An area inequality for clipped Voronoi cells
+leaves three possible boundary-arc counts at this radius. In each case,
+an estimate for the distance between the centers of adjacent boundary
+cells yields a strict area deficit. The same general area inequality gives
+\(r(57)>0.151115615647101\).
+\end{abstract}
+\maketitle
+\section{Introduction}
+Write \(\DD=\{x\in\mathbb R^2:\|x\|\le1\}\), with Euclidean norm. The radius
+of an \(n\)-point configuration \(p=(p_1,\dots,p_n)\) is
+\[
+       \max_{x\in\DD}\min_{1\le i\le n}\|x-p_i\|.
+\]
+Its minimum over all centers is \(r(n)\). Projecting centers onto \(\DD\)
+does not increase distances to points of \(\DD\), so continuity on
+\(\DD^n\) gives attainment. Equivalently, \(1/r(n)\) is the largest
+radius coverable by \(n\) unit disks. In the latter normalization
+Fejes T\'oth found the exact value \(1+2\cos(2\pi/(n-1))\) for
+\(n=8,9,10\) \cite{ft}. We use the unit target normalization throughout.
+
+For our numerical comparison we use the October 2026 frozen edition of
+\href{https://minmaxarena.com/data/editions/2026-10/circles-cover-disc.json}{MinMax Arena, \emph{Equal discs covering a disc}, P87}
+and the \texttt{answer.radius} field. It gives \(0.175675625\) for 45
+disks and \(0.155455925\) for 57. The new upper bounds improve these
+particular constructions. In the 45-disk case the change is smaller than
+one unit in the last published decimal, so we also compare the underlying
+center sets directly.
+
+For lower bounds we use the area decomposition in the
+\href{https://github.com/cjt42554-crypto/disk100-covering-certificates/blob/67ebf1c5776f72a7b7786a8655eed5463429ae55/certified_bounds_11323/working/disk100_certification_20261004/original/disk100_continued_proof/PROOF.md}{100-disk certificate, \S2, equation (1)}
+and its \href{https://github.com/cjt42554-crypto/disk100-covering-certificates/blob/67ebf1c5776f72a7b7786a8655eed5463429ae55/certified_bounds_11323/working/COUPLED_BOUNDARY_LOSS_PROOF.md}{supplement on adjacent boundary arcs}
+(revision \texttt{67ebf1c}). Applying the general inequality with \(n=45\)
+already excludes the radius \(0.1709627633873856\). The supplement charges a boundary switch for losses on both adjacent
+arcs. We apply that method to the three surviving arc counts for 45 disks.
+Here triangles with two marked sides can be treated by an area bound
+without any further restriction on the combinatorial type.
+
+\section{Main result}
+\begin{theorem}\label{th:main}
+With centers anywhere in \(\mathbb R^2\), the optimal common radii satisfy
+\begin{align*}
+ 0.171120001 &\le r(45)\le0.175675624315663134838443,\\
+ 0.151115615647101 &< r(57)\le0.155328568064343211212451 .
+\end{align*}
+The right endpoints are exact terminating decimals. The rational center
+sets in \texttt{results/centers45.csv} and \texttt{results/centers57.csv},
+respectively, cover the entire closed unit disk at the indicated radii.
+\end{theorem}
+
+\begin{figure}[ht]
+\centering\setlength{\unitlength}{21mm}
+\begin{tabular}{@{}c@{\quad}c@{}}
+\begin{picture}(2.36,2.36)(-1.18,-1.18)
+\linethickness{0.22pt}
+\put(-0.00250,-0.00170){\circle{0.35135}}
+\put(0.28515,-0.11948){\circle{0.35135}}
+\put(0.08478,-0.31020){\circle{0.35135}}
+\put(0.02870,0.31134){\circle{0.35135}}
+\put(-0.17786,-0.26721){\circle{0.35135}}
+\put(-0.23243,0.21498){\circle{0.35135}}
+\put(-0.32003,-0.04099){\circle{0.35135}}
+\put(0.37598,-0.42493){\circle{0.35135}}
+\put(0.26580,0.16396){\circle{0.35135}}
+\put(-0.08764,-0.57572){\circle{0.35135}}
+\put(0.57653,-0.26598){\circle{0.35135}}
+\put(0.17880,-0.61609){\circle{0.35135}}
+\put(-0.21122,0.52388){\circle{0.35135}}
+\put(-0.49595,-0.30557){\circle{0.35135}}
+\put(-0.54803,0.18150){\circle{0.35135}}
+\put(-0.35125,-0.53214){\circle{0.35135}}
+\put(-0.46858,0.43414){\circle{0.35135}}
+\put(-0.63619,-0.07354){\circle{0.35135}}
+\put(0.55356,0.01350){\circle{0.35135}}
+\put(0.24589,0.49874){\circle{0.35135}}
+\put(0.84588,-0.12844){\circle{0.35135}}
+\put(0.68512,0.57153){\circle{0.35135}}
+\put(0.49022,0.73988){\circle{0.35135}}
+\put(0.27910,0.81006){\circle{0.35135}}
+\put(-0.22668,0.85338){\circle{0.35135}}
+\put(-0.43061,0.75079){\circle{0.35135}}
+\put(-0.68241,0.64608){\circle{0.35135}}
+\put(-0.78910,0.38410){\circle{0.35135}}
+\put(-0.85865,0.16280){\circle{0.35135}}
+\put(-0.93420,-0.10716){\circle{0.35135}}
+\put(-0.80045,-0.35511){\circle{0.35135}}
+\put(-0.67910,-0.55191){\circle{0.35135}}
+\put(-0.51849,-0.77984){\circle{0.35135}}
+\put(-0.24513,-0.84202){\circle{0.35135}}
+\put(-0.01232,-0.87817){\circle{0.35135}}
+\put(0.27103,-0.90140){\circle{0.35135}}
+\put(0.47916,-0.72212){\circle{0.35135}}
+\put(0.65205,-0.58351){\circle{0.35135}}
+\put(0.85203,-0.38910){\circle{0.35135}}
+\put(0.87768,0.08446){\circle{0.35135}}
+\put(0.59047,0.24012){\circle{0.35135}}
+\put(0.00916,0.63906){\circle{0.35135}}
+\put(0.83889,0.34613){\circle{0.35135}}
+\put(0.04788,0.94039){\circle{0.35135}}
+\put(0.43007,0.42233){\circle{0.35135}}
+\linethickness{0.9pt}
+\put(0,0){\circle{2}}
+\end{picture}
+&
+\begin{picture}(2.36,2.36)(-1.18,-1.18)
+\linethickness{0.22pt}
+\put(-0.15102,-0.01175){\circle{0.31066}}
+\put(0.14476,-0.00390){\circle{0.31066}}
+\put(0.01422,0.19371){\circle{0.31066}}
+\put(0.02860,-0.20746){\circle{0.31066}}
+\put(-0.23807,0.25632){\circle{0.31066}}
+\put(-0.20754,-0.29274){\circle{0.31066}}
+\put(-0.38872,-0.15575){\circle{0.31066}}
+\put(0.30839,0.20592){\circle{0.31066}}
+\put(0.32548,-0.19562){\circle{0.31066}}
+\put(-0.08100,0.43767){\circle{0.31066}}
+\put(-0.04605,-0.45506){\circle{0.31066}}
+\put(0.44004,0.01231){\circle{0.31066}}
+\put(0.18948,0.40168){\circle{0.31066}}
+\put(0.22392,-0.39551){\circle{0.31066}}
+\put(-0.40396,0.09602){\circle{0.31066}}
+\put(-0.35190,0.51287){\circle{0.31066}}
+\put(-0.27742,-0.58329){\circle{0.31066}}
+\put(-0.64186,-0.04528){\circle{0.31066}}
+\put(0.59900,0.23305){\circle{0.31066}}
+\put(0.60504,-0.21764){\circle{0.31066}}
+\put(0.48065,0.42116){\circle{0.31066}}
+\put(0.50509,-0.42190){\circle{0.31066}}
+\put(0.07932,0.64786){\circle{0.31066}}
+\put(0.13804,-0.64109){\circle{0.31066}}
+\put(-0.18401,0.69290){\circle{0.31066}}
+\put(-0.08100,-0.74016){\circle{0.31066}}
+\put(0.71264,0.00584){\circle{0.31066}}
+\put(-0.49454,0.36879){\circle{0.31066}}
+\put(-0.43824,-0.44412){\circle{0.31066}}
+\put(-0.66021,0.20390){\circle{0.31066}}
+\put(-0.61993,-0.30103){\circle{0.31066}}
+\put(0.34680,0.61913){\circle{0.31066}}
+\put(0.37450,-0.62764){\circle{0.31066}}
+\put(0.85849,0.25466){\circle{0.31066}}
+\put(0.77154,0.45249){\circle{0.31066}}
+\put(0.64188,0.62893){\circle{0.31066}}
+\put(0.47290,0.82638){\circle{0.31066}}
+\put(0.21975,0.86606){\circle{0.31066}}
+\put(0.00496,0.89750){\circle{0.31066}}
+\put(-0.26166,0.93526){\circle{0.31066}}
+\put(-0.46090,0.76151){\circle{0.31066}}
+\put(-0.61590,0.63424){\circle{0.31066}}
+\put(-0.74137,0.48414){\circle{0.31066}}
+\put(-0.90360,0.29521){\circle{0.31066}}
+\put(-0.89466,0.03856){\circle{0.31066}}
+\put(-0.87316,-0.17222){\circle{0.31066}}
+\put(-0.84632,-0.41986){\circle{0.31066}}
+\put(-0.66544,-0.59159){\circle{0.31066}}
+\put(-0.51017,-0.73350){\circle{0.31066}}
+\put(-0.31441,-0.86722){\circle{0.31066}}
+\put(-0.05251,-0.95529){\circle{0.31066}}
+\put(0.19354,-0.87307){\circle{0.31066}}
+\put(0.44649,-0.83814){\circle{0.31066}}
+\put(0.65385,-0.65710){\circle{0.31066}}
+\put(0.78284,-0.44699){\circle{0.31066}}
+\put(0.86942,-0.23688){\circle{0.31066}}
+\put(0.95978,0.01303){\circle{0.31066}}
+\linethickness{0.9pt}
+\put(0,0){\circle{2}}
+\end{picture}
+\\[-2pt]
+\(n=45\)&\(n=57\)
+\end{tabular}
+\caption{The certified configurations. The heavy circle is the target boundary. The proof uses the full rational coordinates.}
+\end{figure}
+
+\section{Proof}
+\subsection{Verifying the constructions}
+Divide each pair of listed integers by \(10^{12}\) to obtain a center. Start with
+the closed square \([-1,1]^2\). For an interval \(I=[u,v]\) and a
+coordinate \(a\), define
+\(\delta(a,I)=\max(0,u-a,a-v)\) and
+\(M(a,I)=\max(|u-a|,|v-a|)\).
+On a rectangle \(I\times J\) the minimum and maximum squared distances to
+\((a,b)\) are respectively
+\(\delta(a,I)^2+\delta(b,J)^2\) and \(M(a,I)^2+M(b,J)^2\).
+Discard the rectangle if its minimum squared distance to zero exceeds one.
+Accept it if its maximum squared distance to some center is at most the
+squared construction radius. Otherwise bisect its longer side and repeat,
+dropping any center whose minimum distance already exceeds the radius.
+Closed children share the cutting line. Thus all of \(\DD\) is accounted
+for when the procedure terminates. The integer test in
+Section~\ref{sec:verify} certifies termination for the two files.
+
+For comparison, subtract \((1,1)\) from the archived centers so the target
+is centered at zero. For a point \(q=(u,v)/10^{12}\), let \(m\) be its
+squared distance to the nearest archived center. Direct integer comparison
+with every archived coordinate gives
+\begin{center}\small
+\begin{tabular}{@{}rrrl@{}}
+\toprule \(n\)&\(u\)&\(v\)&\(10^{24}m\)\\\midrule
+45&$-470441358130$&$-131756519652$&30861925105043295126004\\
+57&$-256572067537$&199898107070&24166544541221876163269\\\bottomrule
+\end{tabular}
+\end{center}
+Both points satisfy \(u^2+v^2\le10^{24}\). The corresponding distances
+exceed \(0.175675624670\) and \(0.155455924750\), respectively. Thus the
+radii certified here are too small for the old coordinates themselves.
+
+\subsection{Boundary cells and area}
+Take a cover at radius \(r\) and enlarge the radius to \(R>r\), with
+\(R<0.23\). We first arrange strict coverage and general position.
+For a center \(p\) of norm greater than \(\sqrt{1-R^2}\), replace it by
+\(\lambda p\), where \(\lambda=(1-R^2)/\|p\|^2\). The identity
+\[
+ \|x-\lambda p\|^2-R^2
+ =\lambda(\|x-p\|^2-R^2)+(1-\lambda)(\|x\|^2-1)
+\]
+preserves strict coverage on \(\DD\). Compactness gives uniform slack.
+Perturb inside the open disk of radius \(\sqrt{1-R^2}\), avoiding coincident
+centers, collinear triples, cocircular quadruples and triple circumcenters
+on \(\partial\DD\). Each excluded condition is a proper algebraic set.
+
+Intersect each closed Voronoi cell with \(\DD\). The resulting cell is
+convex, contains its center in its interior, and lies in that center's
+radius-\(R\) disk. The arc of \(\partial\DD\) covered by a disk with center
+of norm \(d>0\) has half-angle at most \(\arcsin R\), since at an endpoint
+\(\cos t=(1+d^2-R^2)/(2d)\ge\sqrt{1-R^2}\).
+A cell occupies at most one boundary arc. Indeed if another center wins
+between two arcs of this cell, within its short covered arc, the bisector
+of the two centers crosses the circle twice there. Both crossing points
+are within \(R\) of the first center. But the bisector passes through the
+midpoint of the centers, at norm less than \(\sqrt{1-R^2}\), so its chord
+has length greater than \(2R\), a contradiction. General position excludes
+tangencies and triple switches at the boundary. If \(b\) is the number of
+boundary arcs, then \(3\le b\le n-1\). Each arc is shorter than a
+semicircle and a cell containing the origin has diameter at most \(2R<1\).
+
+The subdivision, with its outside face, is a connected trivalent plane
+graph. Euler's formula gives \(2n-2\) vertices, \(b\) on \(\partial\DD\).
+The edge leading inward from a boundary switch ends at an interior vertex,
+since a boundary-to-boundary edge would again contain a chord longer than
+\(2R\). At each interior vertex form the triangle of its three incident
+centers. Its circumradius is at most \(R\). For each switch, mark the side
+of the corresponding interior triangle joining the two centers at that
+switch. No side of a given triangle is marked twice, as the common edge
+of two cells is a single segment and cannot join two switches.
+
+Here is the area accounting behind the marks. Fan each cell from its center,
+using the straight chord for a boundary arc and adding the circular
+segment. For an internal edge with endpoints \(v,w\) and centers \(p,q\),
+the oriented triangle areas satisfy
+\[
+ [p,v,w]+[q,w,v]=[v,q,p]+[w,p,q].
+\]
+At each interior vertex the terms on the right add to the oriented area
+of its center triangle. At a switch they leave one triangle with the
+marked side as base. Its absolute area is bounded by
+\(J_R(\ell)=(\ell/2)\sqrt{R^2-\ell^2/4}\) for a base of length \(\ell\).
+Thus we have \(2n-2-b\) center triangles and \(b\) attachments in total,
+in addition to the boundary chord and segment contributions.
+
+Put \(A=3\sqrt3/4\) and \(\kappa=461134488/10^9\). After scaling by \(R\),
+the total absolute area of a center triangle with \(q\) attached triangles
+has the upper bounds
+\[
+\begin{array}{c|cccc}
+ q&0&1&2&3\\ \hline
+ \text{area}/R^2 & A&
+ \sqrt{(207+33\sqrt{33})/128}&
+ \max(2,\tfrac12\sqrt{9+6\sqrt3})&2A .
+\end{array}
+\]
+Each bound is at most \(A+q\kappa\). For \(q=0\) use the maximal area
+of an inscribed triangle, \(A\). For \(q=1\), a marked side of length
+\(2x\) gives center-triangle height at most \(1+\sqrt{1-x^2}\). Adding
+the attachment gives \(x(1+2\sqrt{1-x^2})\), whose maximum by differentiation
+is the entry in the table. For \(q=2\), let \(u,v,w\) be the squared
+half-side lengths, \(u,v\) marked, \(t=u+v\), and \(S\) the center area.
+Heron's formula and the circumradius constraint give
+\[
+   S^2=4uv-(t-w)^2,\qquad 4uvw\le S^2 .
+\]
+It follows that \((t-w)^2\le t^2(1-w)\), hence \(w\le2t-t^2\).
+Concavity of \(\sqrt{x(1-x)}\) bounds both attachments together by
+\(\sqrt{2t-t^2}\). For \(t\le1\), use \(S\le t\). For \(1\le t\le2\)
+substitute \(w\le2t-t^2\le t\) to obtain \(S\le t\sqrt{2t-t^2}\). Maximizing \((1+t)\sqrt{2t-t^2}\) gives the stated radical. For \(q=3\)
+write \(s=u+v+w\). Heron's formula yields \(S\le s/\sqrt3\) and concavity
+bounds the three attachments by \(\sqrt{3s-s^2}\). Maximizing their sum
+gives \(2A\).
+
+\subsection{The contribution of a boundary arc}
+For half-angle \(t\), set \(s=\sin t,\ c=\cos t,\ h=\sqrt{R^2-s^2}\) and
+\(a=c-h\). In coordinates with the horizontal axis bisecting the arc,
+its endpoints are \((c,\pm s)\). Write the center as \((a+x,y)\).
+The two distance constraints imply
+\[
+       2hx\ge x^2+y^2+2s|y|,\qquad x\ge0,\qquad
+       \|(x,y)\|\le Rx/s .
+\]
+The last estimate uses \(|y|\le hx/s\) when \(s>0\). If \(h=0\), both
+displacements vanish. The boundary chord triangle and its circular segment
+contribute exactly \(G(t)-sx\), where \(G(t)=t-sa\).
+The function \(G\) is concave on \([0,\arcsin R]\). Indeed, for
+\(H(\theta)=G(\theta/2)\) and \(z=\sin(\theta/2)\), differentiation gives
+\[
+ H''(\theta)=z\sqrt{1-z^2}-
+ \frac{z[R^4+3R^2-(2+6R^2)z^2+4z^4]}{4(R^2-z^2)^{3/2}} .
+\]
+The bracket decreases with \(z^2\in[0,R^2]\) to \(R^2(1-R^2)\), so on
+the interior \(H''\le z[1-(1-R^2)/(4R)]<0\) for our range of \(R\).
+Continuity handles the endpoints. Since \(\sum_i t_i=\pi\), Jensen's
+inequality and the area bounds give
+\(\pi\le[(2n-2-b)A+b\kappa]R^2+bG(\pi/b)\).
+Let \(R\downarrow r\) along a subsequence with constant \(b\).
+Writing \(s_b=\sin(\pi/b),\ c_b=\cos(\pi/b)\), we obtain
+\begin{equation}\label{eq:area}
+ s_b\le r,\qquad
+ \left[\left(\frac{2n-2}{b}-1\right)A+\kappa\right]r^2
+ +s_b\sqrt{r^2-s_b^2}-s_bc_b\ge0 .
+\end{equation}
+At \(n=57,r=0.151115615647101\), this excludes every integer \(3\le b\le56\),
+so attainment and monotonicity of covering imply strict inequality in
+Theorem~\ref{th:main}. At \(n=45,R=0.171120001\), the arc condition
+excludes 16 counts and the area condition excludes 23 more.
+
+\subsection{The three remaining boundary counts}
+Suppose \(r(45)<R=0.171120001\), and normalize a strict cover as above.
+For \(b=21,22,23\), choose the pair \((d,\epsilon)\) in
+Table~\ref{tab:loss}. Let \(T(t)\) be the tangent to \(G\) at \(d\), and
+write \(J(t)=T(t)-G(t)\). The loss on arc \(i\) relative to this tangent
+is \(L_i=J(t_i)+s_i x_i\), with \(s_i=\sin t_i\).
+Assign half of \(L_i\) to each of its two switches. Then
+\(\sum_i T(t_i)=bT(\pi/b)\) accounts for the boundary terms, provided
+we subtract these assigned losses from the marked triangles.
+We claim the adjusted bound per triangle is
+\([A+q(\kappa-\epsilon)]R^2\). For \(q=0,2,3\) it follows already from
+the preceding radical bounds. For \(q=1\) let \(Rz\) be the marked side.
+The normalized area before the deduction is at most
+\[
+ f(z)=z/2+z\sqrt{1-z^2/4},\qquad 0\le z\le2 .
+\]
+Since \(f\le A+\kappa\), a total loss \(L_i+L_j\ge2\epsilon R^2\)
+on the adjacent arcs suffices.
+
+\begin{table}[ht]
+\caption{Parameters, accepted angle rectangles and certified lower bounds
+for the area deficit.}\label{tab:loss}
+\centering
+\begin{tabular}{@{}rccrr@{}}
+\toprule \(b\)&\(d\)&\(\epsilon\)&rectangles&deficit exceeds\\ \midrule
+21&0.146&0.002527&40&\(7.45\cdot10^{-7}\)\\
+22&0.1415&0.009582&550&\(6.74\cdot10^{-7}\)\\
+23&0.1335&0.008241&16&\(7.53\cdot10^{-7}\)\\\bottomrule
+\end{tabular}
+\end{table}
+The convex nonnegative \(J\) vanishes at \(d\) and exceeds
+\(2\epsilon R^2\) at \(0.100\) and \(0.1695\). Thus only angles in this
+window require a finer estimate. On a box \([l,u]\times[m,v]\) take
+\(j\) to be a lower bound on \(J(t_i)+J(t_j)\). For each factor use zero
+if the interval contains \(d\), or the value at the nearest endpoint,
+rounded down and bounded below by zero. If \(j\ge2\epsilon R^2\) we are
+done. Otherwise set \(W=2\epsilon R^2-j\) and \(w=s_ix_i+s_jx_j\).
+It remains to consider \(0\le w\le W\).
+
+The radial reference centers at distances \(a(t_i),a(t_j)\) subtend an
+angle \(t_i+t_j\). Since \(a(t)\) increases, in axes bisecting the two
+directions their absolute coordinate differences are bounded by
+\[
+ D_x=\max(0,a(u)-a(m),a(v)-a(l)),\quad
+ D_y=(a(u)+a(v))\sin((u+v)/2).
+\]
+Here the first bound uses the common cosine factor, at most one.
+By the displacement estimate and the triangle inequality,
+\[
+ z\le B+w/\sigma^2,\qquad
+ B=\sqrt{D_x^2+D_y^2}/R,\quad \sigma=\min(\sin l,\sin m)>0 .
+\]
+Set \(Z=B+W/\sigma^2,\ F=A+\kappa-\epsilon+j/(2R^2)\).
+If \(Z\le8/5\) and \(f(Z)\le F\), the adjusted bound follows because
+\(f\) increases on \([0,8/5]\). Otherwise take any upper tangent
+\(e+m_0 z\) of \(f\) with positive slope. Indeed for
+\(h_z=\sqrt{1-z^2/4}\), the derivative
+\(f'(z)=1/2+2h_z-1/h_z\) decreases, and is positive at \(8/5\).
+It suffices to bound
+\[
+     e+m_0(B+w/\sigma^2)-w/(2R^2)\le F
+\]
+at \(w=0,W\), since the expression is affine. This subtracts the radial
+part of the loss even when the two centers move farther apart. The checker
+tries tangents at \(1.25,1.26,\ldots,1.60\), dividing unresolved angle
+boxes into four closed children. Every leaf satisfies one of the three
+inequalities above. Adding the adjusted bounds would force
+\[
+  \pi\le (88-b)AR^2+b(\kappa-\epsilon)R^2+bT(\pi/b).
+\]
+In each remaining case the right side is less than \(\pi\) by the
+amount certified in Table~\ref{tab:loss}. This contradicts the strict
+cover and proves \(r(45)\ge R\).
+
+\section{Computational verification}\label{sec:verify}
+The upper certificates consist of the two integer center lists and the
+two rational radii. The independent checker \texttt{upper.py} reads
+these lists and constructs the subdivision directly. It uses the common
+denominator \(10^{24}2^{112}\), checking exact divisibility at every
+bisection. Intermediate distances are integer squares. The checks
+terminate with the following counts.
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule \(n\)&bisections&covered leaves&exterior leaves&maximum depth\\\midrule
+45&13,090&11,398&1,693&163\\
+57&15,358&13,646&1,713&160\\\bottomrule
+\end{tabular}
+\end{center}
+For the lower bound, \texttt{lower.py} rebuilds the exclusion for each
+boundary count. It uses rational angle-box endpoints and 192-bit Arb ball
+arithmetic \cite{arb} for constants, trigonometric functions, radicals and
+comparisons. In particular, it uses
+\(G'(t)=2s^2+c(R^2-2s^2)/h\) at each tangency \(d\). All inequalities must
+be certified by interval separation or an exact non-strict bound. The
+three files \texttt{results/angle-boxes-}\(b\)\texttt{.jsonl} list the
+four rational endpoints and the successful test for each leaf.
+The recorded depths are 6, 9 and 3 for \(b=21,22,23\).
+
+From the problem directory, run
+\begin{verbatim}
+python3 upper.py
+python3 -m venv .venv
+.venv/bin/python -m pip install python-flint==0.9.0
+.venv/bin/python lower.py
+\end{verbatim}
+The two runs took approximately 0.27 and 0.09 seconds, respectively,
+excluding environment setup. The logs in \path{results/} are
+\path{upper-results.jsonl} and \path{lower-results.jsonl}. Both matched the replay.
+The second command sequence also regenerates the three angle-box files.
+For the earlier 45-disk comparison, the same basic inequality can be
+checked separately from this directory with
+\begin{verbatim}
+.venv/bin/python - <<'PYTHON'
+from lower import basic, ball
+r = ball('0.1709627633873856')
+assert all(basic(45, b, r) for b in range(3, 45))
+PYTHON
+\end{verbatim}
+
+\section{Remarks}
+Both optimal radii remain undetermined. The upper proofs certify these
+specific configurations. The lower proof permits freely chosen centers
+and imposes no symmetry on the boundary arcs. Its first inequality loses
+information when it bounds the area of each attachment separately. The
+adjacent-arc estimate recovers part of that loss in three cases. These
+results have not undergone peer review.
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

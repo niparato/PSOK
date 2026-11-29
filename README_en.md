@@ -1,0 +1,92 @@
+<div align="center">
+
+# PSOK
+
+### Problem Solved Over a Kebab
+
+[![Rust](https://img.shields.io/badge/Rust-solvers-000000?style=flat&logo=rust&logoColor=white)](#reproducing)
+[![Python](https://img.shields.io/badge/Python-3.12-3776AB?style=flat&logo=python&logoColor=white)](#reproducing)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green?style=flat)](LICENSE)
+
+**Open questions from recent papers, settled by exact computation and short proofs**
+
+[日本語](README.md)
+
+---
+
+</div>
+
+> [!NOTE]
+> The results and paper drafts here were produced with AI assistance and checked by AI systems only. They have not been peer reviewed by people. If you find an error, please open an issue.
+
+## Overview
+
+Questions stated as open, or as conjectures, in papers, articles and newsgroup posts (mostly papers from 2025–2026), chosen so that they can be settled by exact computation or a short proof. The topics are game solving and search algorithms, game theory, backgammon, combinatorial games, pursuit games on graphs, fair division and voting, enumeration, reinforcement learning and optimizers for machine learning, and efficient computation (fewer multiplications). Every result comes with the section of the source, a program that reproduces it, and the known values used as controls. The per-problem pages are in Japanese; the table below summarises them.
+
+## Results
+
+| No. | Question | Source | Answer |
+|---|---|---|---|
+| [001](problems/001-unbounded-expectiminimax/) | Is Unbounded Expectiminimax with completion complete? | arXiv:2611.24486 | The printed rule fails. Waiting for all outcomes at chance nodes and using `best_action` at the resolved root gives completeness on finite DAGs with terminal payoffs in {−1, 0, 1}, positive outcome probabilities and exact arithmetic (proof) |
+| [002](problems/002-hex-lambda-5/) | λ(5): the shortest winning chain the first player can force on 5×5 Hex | Campbell 2004, arXiv:2607.28138 | λ(5) = 6; Theorem A of the paper (λ(5) = 7) and Campbell's conjecture are false |
+| [003](problems/003-hex-strip-height-5/) | δ(5×∞): first-player moves needed on the height-5 Hex strip | arXiv:2607.28138 | δ(5×∞) = 6 |
+| [004](problems/004-petersen-degree-game/) | Is the 1-degree game on the Petersen graph a Maker win? | arXiv:2608.11007 | Yes, as conjectured; decided at Maker's 6th move |
+| [005](problems/005-sneaky-active-cops/) | Sneaky-active cop number of products of cycles | arXiv:2603.13192 | For two cycles of lengths at least 3, if either length is odd, 2 cops are needed when the lengths are coprime and 3 otherwise. If both are even, 4 cops are needed for gcd 2 or 4 and 6 otherwise |
+| [006](problems/006-firefighting-binary-trees/) | Firefighter number of the complete binary trees B5, B6 (3 or 4 in the paper) | arXiv:2505.11082 | Depths 5–7 need 4 firefighters, 8–9 need 5, 10–11 need 6, 12–13 need 7, and 15 needs 8. Depths 14 and 16 need 7 or 8 and 8 or 9, respectively, but the pair (7, 9) is impossible |
+| [007](problems/007-stotting-connectivity/) | Is there a natural Maker-win game that stotting Maker loses? | arXiv:2605.29851 | Yes: the connectivity game on every graph made of exactly two edge-disjoint spanning trees is a stotting Breaker win (proof) |
+| [008](problems/008-snooker-domination/) | Snooker domination game, Conjecture 24 and Problem 29 | arXiv:2504.03448 | Conjecture 24 is false (the 2×7 ladder is a first-player win); Problem 29: always a first-player win for m ≥ 6 (proof) |
+| [009](problems/009-truncated-product-t6/) | R(T6): fewest multiplications for f·g mod x⁶ over GF(2) (13 or 14 in the paper) | arXiv:2603.07280 | 14 (a lemma, 136 normalised SAT instances, DRAT-checked) |
+| [010](problems/010-hex-delta-6/) | δ(6): first-player moves needed to win on 6×6 Hex (conjectured 9) | Campbell 2004, arXiv:2607.28138 | δ(6) = 10; the conjecture δ(6) = 9 is false |
+| [011](problems/011-temporal-ef1-chores/) | Three agents, chores in a fixed order: fewest chores for TEF1 nonexistence and for unbounded optimal factors | arXiv:2611.25892 | 9 in both cases; with at most 8 chores a TEF1 allocation always exists (exact SMT over the reals) |
+| [012](problems/012-nash-core-utility/) | Are voter utilities the same in every fractional Nash core solution? (conjecture) | arXiv:2609.00486 | Yes (proof) |
+| [013](problems/013-backgammon-parking-motzkin/) | Backgammon parking: can the number of preference lists with outcome 1 2 ⋯ k n ⋯ (k+1) be written with Motzkin numbers? (Question 5.2) | arXiv:2611.29890 | Yes: Σ_j c(k−1, j) T(n−j, k−j), an integer combination of M_{n−k+1}, …, M_{n+k} (proof) |
+| [014](problems/014-backgammon-most-plays/) | Backgammon: is 2,226 (Zare) the most distinct legal plays for one roll? (2002 conjecture) | rec.games.backgammon 2002, RGB archive #867 | The overall maximum is 2,226. Over positions reachable from the standard opening, the maxima for doubles 1-1 through 6-6 are 2,226, 2,138, 2,052, 1,965, 1,869 and 1,761, respectively |
+| [015](problems/015-penney-rotation-order/) | Penney's game for permutations: is min_A P(T_R(A) < T_A) − 1/2 of order 1/k? (Question 7.2) | arXiv:2611.28063 | The minimum rotation advantage is 1/(4(k+1)) + O(1/k²), so multiplying it by k gives a limit of 1/4 (proof) |
+| [016](problems/016-nontransitive-dice-cycles/) | n-sided dice with faces in [n]: is n = 6 the largest n whose longest cycle with uniform minimal advantage has length exactly n? (Conjecture 1) | arXiv:2610.40321 | Yes: for every n ≥ 7 there is a longer cycle (an explicit family of length 3⌊n/2⌋ plus the paper's cycles; proof) |
+| [017](problems/017-policy-iteration-27/) | Is there a 3-state, 3-action MDP on which policy iteration can visit all 27 policies (first step towards Hamiltonian PI paths with k ≥ 3 actions)? | arXiv:2211.15602 | Yes: an explicit MDP on which single-switch PI visits all 27 policies (search and exact check) |
+| [018](problems/018-preference-graph-4-cycle/) | Does every strongly connected two-player preference graph contain a 4-cycle (Conjecture 4.11)? | arXiv:2502.03546 | No: a 4×5 game is a counterexample. Counterexamples exist exactly when the smaller strategy set has 3 strategies and the larger at least 8, 4 and at least 5, or at least 5, with or without ties (SAT and proof) |
+| [019](problems/019-signsgd-affine-variance/) | Are there more counterexamples where SignSGD diverges with the affine-variance constant D1 in (n, 2n²) (Remark 5)? | arXiv:2608.16760 | Yes: almost-sure divergence is possible in one dimension for n ≥ 3 and D1 > n²/p, where p = ⌈n/2⌉ − 1, and in two dimensions for even n ≥ 4 and D1 > 2n. At the one-dimensional boundary D1 = n²/p, the probability that the mean gradient magnitude tends to infinity is zero if D0 = 0, but for every D0 > 0 there is an example where it tends to infinity almost surely |
+| [020](problems/020-greedy-fictitious-play-rps/) | In greedy fictitious play on Rock-Paper-Scissors with memory tie-breaking (pick a best response different from the previous one), are the step sizes 2/3, 1/2, 1/3, ... with 1/T convergence (conjecture in Section 5)? | arXiv:2606.12149 | The greedy step sizes are η₁ = 2/3 and η_t = 1/t for t ≥ 2, with duality gap 2/(3T) after T rounds. The constrained version agrees through round T under the same tie-breaking rule when 0 < δ ≤ min{2/3, 1/T} |
+| [021](problems/021-beggar-my-neighbour-collisions/) | Beggar-My-Neighbour: explicit examples of merging trajectories that terminate (collisions) and of loops entered through a single transient history (Section 13)? | arXiv:2602.23406 | Yes: two colliding deals in the standard (52, 4) game, a collision in every (4m, 1) setting (proof), and a (12, 1) loop reached by exactly one deal (exhaustive check) |
+| [022](problems/022-equilibrium-second-labeling/) | Dual cyclic d×n games: for n ≥ d ≥ 6, is μ, up to symmetry, the unique labeling with the second-largest number of equilibria (secondary conjecture, Section 5.4)? | arXiv:2609.24878 | No: at 6×6, μ and ν are inequivalent and tie for second with a score of 60 (59 ordinary equilibria). At 2×4, maximizing labelings are not unique even up to rotations and reflections on both sides, contradicting the uniqueness claim in Conjecture 1 |
+| [023](problems/023-hex-lambda-6/) | λ(6): shortest winning chain the first player can force on 6×6 Hex (conjectured 9) | Campbell 2004 Conj. 19, arXiv:2607.28138 | λ(6) = 8; the conjecture λ(6) = 9 is false |
+| [024](problems/024-opaque-triangle/) | How long must an opaque set for a unit equilateral triangle be? | Izumi, arXiv:1509.03846 | The lower bound rises from 3/2 + 5×10⁻¹³ to 3/2 + 1/5060 and holds for measurable barriers (proof) |
+| [025](problems/025-strong-edge-coloring/) | What girth guarantees a strong edge coloring with 5 colors for planar graphs of maximum degree at most 3? | DeOrsey et al., Theorem 8(2) | Girth at least 28 suffices, improving the previous threshold of 30 (proof) |
+| [026](problems/026-prophet-secretary/) | What fraction of the prophet’s expected reward can an online rule guarantee on every instance? | arXiv:2304.04024, Shmalo 2026 | Less than 0.722635487238961 (a finite prophet secretary instance with 128 distinct intermediate rewards) |
+| [027](problems/027-list-update/) | How large must the randomized competitive ratio be for list update on 5 items under the partial cost model? | Ambühl 2002, Section 2.5 | At least 3/2 + 16/5751 (all 120 initial permutations checked, with the lower bound proved by repeating the phase) |
+| [028](problems/028-heilbronn-disk/) | For 17 points in a disk of area 1, how large can the smallest triangle area be? | Lystad v1.2, Stead’s published configurations | A 17-point configuration attains 0.016997071658583579724…, up from about 0.01696954567 for the transformed earlier coordinates (all 680 triples checked) |
+| [029](problems/029-random-edge-matching/) | What fraction of a maximum matching can be found online in an unweighted bipartite graph whose edges arrive in uniformly random order? | arXiv:2611.13571 | At least 0.56146804856… in expectation if arrival times are observed or the number of edges is known |
+| [030](problems/030-square-packing/) | How small a square can hold 4,829 unit squares? | Karimi, Zenodo 24519059 | The upper bound drops from 69.88243528 to below 69.87930796051681 (explicit packing, all pairs checked) |
+| [031](problems/031-two-distance-coloring/) | What maximum average degree guarantees that the square of a graph of maximum degree at most 4 is 6-list-colorable? | Cranston–Erman–Škrekovski, Lemma 2.2 | Maximum average degree at most 42/17 suffices, improving the previous condition of strictly less than 22/9 (proof) |
+| [032](problems/032-line-matching/) | How large must the randomized competitive ratio be for online matching on the line in the worst case over server placements? | Peserico–Scquizzato 2023, Theorem 2.3 | At least (2/5)√log₂(n+1) for every n ≥ 1, with an asymptotic lower-bound coefficient greater than 0.6236 |
+| [033](problems/033-acyclic-edge-coloring/) | For graphs of maximum average degree at most 7/2, how large must the maximum degree Δ be to guarantee an acyclic edge coloring with Δ colors? | Basavaraju et al., Theorem 17 and Lemma 24, Cohen–Havet–Müller, Theorem 1.5 | Δ ≥ 14 suffices. The earlier formula gives Δ ≥ 80 for maximum average degree strictly less than 7/2 (proof) |
+| [034](problems/034-disk-covering/) | What radius is needed to cover the unit disk with 57 or 45 congruent disks? | MinMax Arena, inequality (1) from the earlier 100-disk proof | For 57 disks, r ≤ 0.155328568064343211212451. For 45 disks, 0.171120001 ≤ r ≤ 0.175675624315663134838443 (explicit coverings and an area bound) |
+| [035](problems/035-odd-coloring/) | What maximum average degree guarantees an odd 4-coloring for graphs with no induced 5-cycle? | Wang–Yang, Theorem 1.5 | The sufficient bound rises from 22/9 to 32/13, with equality allowed in both cases (proof) |
+| [036](problems/036-slab-escape-path/) | How long must a path be to reach the boundary of a unit-thickness slab in three dimensions, regardless of starting position or orientation? | Ghomi 2018, proof of Theorem 1.1 | The lower bound rises from 3.7670429787… to strictly above 3.8031044 (proof and interval arithmetic) |
+| [037](problems/037-envy-free-cake-4/) | How many physical cuts and queries suffice in the worst case to divide an entire cake envy-free among four agents? | Amanatidis et al., published version, p. 92, Theorem 1 | At most 33 physical cuts and 151 queries (54 Cut and 97 Eval), compared with 38 cuts and 171 queries for the previous protocol (proof) |
+| [038](problems/038-facility-location-circle-5/) | What approximation ratio for total distance can a strategyproof-in-expectation mechanism achieve for one facility and five agents on a circle? | Farjoun–Meir, arXiv:2510.17435, Theorem 4 | An explicit mechanism improves the upper bound from 7−4√2 to 1.245834317867…, and every strategyproof-in-expectation mechanism has ratio at least 27/26 (proof) |
+
+Numbers follow the order of publication; only questions that were solved or refuted by a counterexample are listed (partial results for small cases are left out).
+
+## Verification
+
+- Every solver first reproduces values proved in the source paper.
+- Each answer is recomputed by a second program that shares no code with the first (usually a different language or design).
+- Solvers that prune or use symmetry are rerun with those features switched off.
+
+Answers settled by proof have the proof on their page.
+
+## Reproducing
+
+Rust (cargo) and Python 3 are needed. Run the commands in the "再現" section of a page from that page's folder, after `cargo build --release` for Rust programs.
+
+```bash
+git clone https://github.com/niparato/PSOK.git
+cd PSOK/problems/008-snooker-domination
+cargo build --release
+sh controls.sh
+```
+
+## License
+
+MIT License ([LICENSE](LICENSE)).

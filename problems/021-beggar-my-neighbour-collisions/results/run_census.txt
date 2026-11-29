@@ -1,0 +1,77 @@
+(8,1): 70 deals, 178 reachable states, 19 merge points (19 with a terminating future), 6 deals lying on another trajectory
+  shortest collision (two balanced deals, trajectories until the end):
+    [1C11]/[CC1C]A -> [C111C]/[C1C]A -> END
+    [CC11]/[1C1C]A -> [11]/[C1CC1C]B -> [C111C]/[C1C]A -> END
+    common state [C111C]/[C1C]A
+  loops reached: 0
+(12,1): 495 deals, 1489 reachable states, 187 merge points (163 with a terminating future), 28 deals lying on another trajectory
+  shortest collision (two balanced deals, trajectories until the end):
+    [1CCC11]/[CCCC1C]A -> [CCC111C]/[CCC1C]A -> END
+    [CCCC11]/[C1CC1C]A -> [C11]/[CC1CCCC1C]B -> [CCC111C]/[CCC1C]A -> END
+    common state [CCC111C]/[CCC1C]A
+  loops reached: 4
+  loop 2 tricks: 1 deals (0 start on it), 1 entry points, branching False
+    non-branching entry: deal [1CC1CC]/[C1CC1C]A
+  loop 8 tricks: 7 deals (1 start on it), 4 entry points, branching True
+  loop 16 tricks: 15 deals (2 start on it), 9 entry points, branching True
+  loop 18 tricks: 15 deals (2 start on it), 10 entry points, branching True
+(16,1): 1820 deals, 5728 reachable states, 691 merge points (691 with a terminating future), 66 deals lying on another trajectory
+  shortest collision (two balanced deals, trajectories until the end):
+    [1CCCCC11]/[CCCCCC1C]A -> [CCCCC111C]/[CCCCC1C]A -> END
+    [CCCCCC11]/[CC1CCC1C]A -> [CC11]/[CCC1CCCCCC1C]B -> [CCCCC111C]/[CCCCC1C]A -> END
+    common state [CCCCC111C]/[CCCCC1C]A
+  loops reached: 0
+(20,1): 4845 deals, 15443 reachable states, 1695 merge points (1695 with a terminating future), 120 deals lying on another trajectory
+  shortest collision (two balanced deals, trajectories until the end):
+    [1CCCCCCC11]/[CCCCCCCC1C]A -> [CCCCCCC111C]/[CCCCCCC1C]A -> END
+    [CCCCCCCC11]/[CCC1CCCC1C]A -> [CCC11]/[CCCC1CCCCCCCC1C]B -> [CCCCCCC111C]/[CCCCCCC1C]A -> END
+    common state [CCCCCCC111C]/[CCCCCCC1C]A
+  loops reached: 0
+(24,1): 10626 deals, 33916 reachable states, 3389 merge points (3197 with a terminating future), 190 deals lying on another trajectory
+  shortest collision (two balanced deals, trajectories until the end):
+    [1CCCCCCCCC11]/[CCCCCCCCCC1C]A -> [CCCCCCCCC111C]/[CCCCCCCCC1C]A -> END
+    [CCCCCCCCCC11]/[CCCC1CCCCC1C]A -> [CCCC11]/[CCCCC1CCCCCCCCCC1C]B -> [CCCCCCCCC111C]/[CCCCCCCCC1C]A -> END
+    common state [CCCCCCCCC111C]/[CCCCCCCCC1C]A
+  loops reached: 17
+  loop 8 tricks: 2 deals (0 start on it), 2 entry points, branching False
+    separate entries at 2 distinct points, no merging before the loop:
+      deal [CCCCCCCC1CCC]/[C1CCCC1CCC1C]A enters after 3 tricks at [CCCC1C]/[C1CCCC1CCCCCCCCC1C]A
+      deal [CCC1CCCCCCCC]/[C1CCC1CCCC1C]A enters after 2 tricks at [CCCCCCCCC1C]/[C1CCCC1CCCC1C]A
+  loop 8 tricks: 2 deals (0 start on it), 2 entry points, branching False
+    separate entries at 2 distinct points, no merging before the loop:
+      deal [CC1CCCC1CCC1]/[CCCCCCCC1CCC]A enters after 3 tricks at [C1CCCC1CCCCCCCCC1C]/[CCCC1C]B
+      deal [CC1CCC1CCCC1]/[CCC1CCCCCCCC]A enters after 2 tricks at [C1CCCC1CCCC1C]/[CCCCCCCCC1C]B
+  loop 8 tricks: 3 deals (0 start on it), 2 entry points, branching True
+  loop 8 tricks: 3 deals (0 start on it), 2 entry points, branching True
+  loop 11 tricks: 6 deals (0 start on it), 3 entry points, branching True
+  loop 11 tricks: 6 deals (0 start on it), 3 entry points, branching True
+  loop 8 tricks: 9 deals (0 start on it), 6 entry points, branching True
+  loop 16 tricks: 19 deals (0 start on it), 8 entry points, branching True
+  loop 43 tricks: 23 deals (0 start on it), 10 entry points, branching True
+  loop 43 tricks: 23 deals (0 start on it), 9 entry points, branching True
+  loop 24 tricks: 30 deals (1 start on it), 13 entry points, branching True
+  loop 24 tricks: 30 deals (0 start on it), 12 entry points, branching True
+  loop 26 tricks: 49 deals (2 start on it), 16 entry points, branching True
+  loop 24 tricks: 49 deals (2 start on it), 16 entry points, branching True
+  loop 26 tricks: 49 deals (2 start on it), 16 entry points, branching True
+  loop 54 tricks: 53 deals (0 start on it), 26 entry points, branching True
+  loop 90 tricks: 99 deals (0 start on it), 46 entry points, branching True
+(28,1): 20475 deals, 65167 reachable states, 5947 merge points (5928 with a terminating future), 276 deals lying on another trajectory
+  shortest collision (two balanced deals, trajectories until the end):
+    [1CCCCCCCCCCC11]/[CCCCCCCCCCCC1C]A -> [CCCCCCCCCCC111C]/[CCCCCCCCCCC1C]A -> END
+    [CCCCCCCCCCCC11]/[CCCCC1CCCCCC1C]A -> [CCCCC11]/[CCCCCC1CCCCCCCCCCCC1C]B -> [CCCCCCCCCCC111C]/[CCCCCCCCCCC1C]A -> END
+    common state [CCCCCCCCCCC111C]/[CCCCCCCCCCC1C]A
+  loops reached: 1
+  loop 30 tricks: 39 deals (0 start on it), 19 entry points, branching True
+(32,1): 35960 deals, 113984 reachable states, 9561 merge points (9561 with a terminating future), 378 deals lying on another trajectory
+  shortest collision (two balanced deals, trajectories until the end):
+    [1CCCCCCCCCCCCC11]/[CCCCCCCCCCCCCC1C]A -> [CCCCCCCCCCCCC111C]/[CCCCCCCCCCCCC1C]A -> END
+    [CCCCCCCCCCCCCC11]/[CCCCCC1CCCCCCC1C]A -> [CCCCCC11]/[CCCCCCC1CCCCCCCCCCCCCC1C]B -> [CCCCCCCCCCCCC111C]/[CCCCCCCCCCCCC1C]A -> END
+    common state [CCCCCCCCCCCCC111C]/[CCCCCCCCCCCCC1C]A
+  loops reached: 0
+(16,2): 900900 deals, 2706368 reachable states, 363149 merge points (363149 with a terminating future), 34256 deals lying on another trajectory
+  shortest collision (two balanced deals, trajectories until the end):
+    [C11CC2CC]/[121CCC22]A -> [C2CC]/[CCC22C11211C]B -> END
+    [211CC2CC]/[C121CCC2]A -> [C2CC]/[CCC22C11211C]B -> END
+    common state [C2CC]/[CCC22C11211C]B
+  loops reached: 0

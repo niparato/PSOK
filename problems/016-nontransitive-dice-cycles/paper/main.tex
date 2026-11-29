@@ -1,0 +1,104 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\raggedbottom
+\hypersetup{pdftitle={Long cycles of dice with minimal winning advantage},pdfauthor={PSOK contributors}}
+\title{Long cycles of dice with minimal winning advantage}
+\author{PSOK contributors}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every $n\ge7$ there is a simple directed cycle of more than $n$ distinct $n$-sided dice in
+which each die beats its successor in exactly $\lfloor n^2/2\rfloor+1$ ordered rolls. Three
+families give length $3\lfloor n/2\rfloor$ for odd $n\ge9$ and even $n\ge14$. Published cycles
+of length $n+1$ cover the four remaining sizes. Consequently six is the largest $n$ for which
+the longest cycle has length exactly $n$.
+\end{abstract}
+
+\section{Introduction}
+In Easlick's graph $G_n$ \cite{easlick}, a die is a multiset of $n$ labels from
+$[n]=\{1,\ldots,n\}$, each face equally likely. For independent rolls let $W(X,Y)$ count the
+ordered pairs of faces with $X$ strictly larger; ties contribute nothing. An edge $X\to Y$
+requires \emph{equality} to $T_n=\lfloor n^2/2\rfloor+1$, not just a majority. Theorem~4 of
+\cite{easlick} finds no cycles for $n=3,4,5$ and maximum length six for $n=6$. Six examples
+for $7\le n\le12$ support Conjecture~1 that six is the last size where the maximum equals $n$.
+We give a uniform construction for all sufficiently large sizes of each parity.
+
+\section{Main result}
+\begin{theorem}
+For $k=\lfloor n/2\rfloor$, if $n$ is odd and at least nine or even and at least fourteen,
+$G_n$ contains three disjoint sets $A,B,C$ of $k$ vertices each, with every edge from $A$ to
+$B$, from $B$ to $C$, and from $C$ to $A$. In particular $G_n$ has a simple cycle longer than
+$n$ for every $n\ge7$, using the finite certificates for $n=7,8,10,12$ in the exceptional
+cases.
+\end{theorem}
+
+\section{Proof}
+The table gives face multiplicities for three base dice. From row $A_0$ obtain $A_t$ by moving
+$t$ faces from label 3 to 4; in $B_0$ move $t$ from 7 to 8 and in $C_0$ move $t$ from 5 to 6.
+In every case $0\le t<k$.
+\[
+\begin{array}{cc|rrrrrrrrr}
+n & &1&2&3&4&5&6&7&8&9\\\hline
+2k+1&A_0&0&1&2k-1&0&0&0&1&0&0\\
+ &B_0&0&k+1&0&0&1&0&k-1&0&0\\
+ &C_0&2&k-3&1&0&k+1&0&0&0&0\\\hline
+2k&A_0&0&1&2k-3&0&0&0&0&0&2\\
+ &B_0&k-2&1&0&0&2&0&k-1&0&0\\
+ &C_0&3&k-7&3&0&k+1&0&0&0&0
+\end{array}
+\]
+The entries sum to $n$ in each row and remain nonnegative after the moves since $k\ge4$ in the
+odd case and $k\ge7$ in the even case. The labels used are at most $n$. Within each family the
+destination label has multiplicity $t$. In the odd case the number of ones distinguishes $C$
+and the total on 3 and 4 distinguishes $A$ from $B$; in the even case the numbers of ones are
+all different.
+
+Writing $c_X(a)$ for multiplicities gives $W(X,Y)=\sum_{a>b}c_X(a)c_Y(b)$. For odd $n$ the
+counts for the three base edges in cyclic order are
+\[
+(2k-1)(k+1)+(k+2),\quad 2(k+1)+k+(k-1)(2k+1),\quad 1+(k+1)2k,
+\]
+all $2k^2+2k+1$. For even $n$ they are
+\[
+(k-2)+(2k-3)(k-1)+4k,\quad 3+2(k-1)+2k(k-1),\quad 3+(k+1)(2k-2),
+\]
+all $2k^2+1$. These are precisely the targets $T_n$.
+
+Moving one face $u\to u+1$ in the winner changes $W$ by $c_Y(u)$; in the opponent it changes
+$W$ by $-c_X(u+1)$. For $A\to B$ the two relevant multiplicities are those of 3 in $B$ and 8
+in $A$, both zero even after any moves. For $B\to C$ they are 7 in $C$ and 6 in $B$; for $C\to
+A$, 5 in $A$ and 4 in $C$. These too are zero. Thus the three edge counts hold independently
+of both indices. Follow $A_t,B_t,C_t$ in order for increasing $t$, then return to $A_0$. All
+$3k>n$ vertices are distinct. For $7,8,10,12$ use the explicit lists of length $n+1$ in
+\cite[Examplemmas~1 and~2]{easlick}, verified below. Together with the cited maximum at six
+this proves the conjecture.
+
+\section{Computational verification}
+In \path{check_dice.py}, \texttt{PAPER} is the finite certificate: six lists of dice for
+$n=7,\ldots,12$. The checker tests list length, number of faces, integer labels in $[n]$, and
+distinctness after sorting. It compares every one of the $n^2$ ordered face pairs on each
+successive edge, including the edge back to the start. The target counts in order of size are
+$25,33,41,51,61,73$. These checks exhaust the data needed to establish each witnessed cycle,
+without searching other dice.
+
+From the problem directory run
+\begin{verbatim}
+python3 check_dice.py 60
+\end{verbatim}
+Compare \path{results/run_check.txt}. Besides the lists, this tests all $3k^2$ ordered
+cross-family pairs and the displayed cycle for every applicable odd size through 59 and even
+size through 60. It does not certify larger sizes by extrapolation; cancellation in the face
+counts does that.
+
+\section{Remarks}
+These cycles need not be induced. The result is a lower bound on maximum length for $n\ge7$,
+not a computation of those maxima or a claim of priority. This manuscript has not been peer
+reviewed.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

@@ -1,0 +1,4 @@
+C3 box C3: cops win with 2: False, 3: True
+C3 box C4: cops win with 1: False, 2: True
+C3 box C5: cops win with 1: False, 2: True
+C4 box C4: cops win with 3: False, 4: True

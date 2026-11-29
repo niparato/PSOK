@@ -1,0 +1,1 @@
+242 strategy entries verified: centre wins within 8, all simple paths at first connection have at most 6 cells

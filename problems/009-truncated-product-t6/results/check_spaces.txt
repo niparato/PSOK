@@ -1,0 +1,2 @@
+R(T4) > 7; R(T5') > 8
+136 parents: 112 excluded, 24 pass (equal units or difference x)

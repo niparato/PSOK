@@ -1,0 +1,56 @@
+n=7: paper cycle of length 8: ok
+n=8: paper cycle of length 9: ok
+n=9: paper cycle of length 10: ok
+n=10: paper cycle of length 11: ok
+n=11: paper cycle of length 12: ok
+n=12: paper cycle of length 13: ok
+n=9: families k=4, all 3k^2 cross pairs at T_n: True, cycle length 12 (> n: True), cycle ok: True
+n=11: families k=5, all 3k^2 cross pairs at T_n: True, cycle length 15 (> n: True), cycle ok: True
+n=13: families k=6, all 3k^2 cross pairs at T_n: True, cycle length 18 (> n: True), cycle ok: True
+n=14: families k=7, all 3k^2 cross pairs at T_n: True, cycle length 21 (> n: True), cycle ok: True
+n=15: families k=7, all 3k^2 cross pairs at T_n: True, cycle length 21 (> n: True), cycle ok: True
+n=16: families k=8, all 3k^2 cross pairs at T_n: True, cycle length 24 (> n: True), cycle ok: True
+n=17: families k=8, all 3k^2 cross pairs at T_n: True, cycle length 24 (> n: True), cycle ok: True
+n=18: families k=9, all 3k^2 cross pairs at T_n: True, cycle length 27 (> n: True), cycle ok: True
+n=19: families k=9, all 3k^2 cross pairs at T_n: True, cycle length 27 (> n: True), cycle ok: True
+n=20: families k=10, all 3k^2 cross pairs at T_n: True, cycle length 30 (> n: True), cycle ok: True
+n=21: families k=10, all 3k^2 cross pairs at T_n: True, cycle length 30 (> n: True), cycle ok: True
+n=22: families k=11, all 3k^2 cross pairs at T_n: True, cycle length 33 (> n: True), cycle ok: True
+n=23: families k=11, all 3k^2 cross pairs at T_n: True, cycle length 33 (> n: True), cycle ok: True
+n=24: families k=12, all 3k^2 cross pairs at T_n: True, cycle length 36 (> n: True), cycle ok: True
+n=25: families k=12, all 3k^2 cross pairs at T_n: True, cycle length 36 (> n: True), cycle ok: True
+n=26: families k=13, all 3k^2 cross pairs at T_n: True, cycle length 39 (> n: True), cycle ok: True
+n=27: families k=13, all 3k^2 cross pairs at T_n: True, cycle length 39 (> n: True), cycle ok: True
+n=28: families k=14, all 3k^2 cross pairs at T_n: True, cycle length 42 (> n: True), cycle ok: True
+n=29: families k=14, all 3k^2 cross pairs at T_n: True, cycle length 42 (> n: True), cycle ok: True
+n=30: families k=15, all 3k^2 cross pairs at T_n: True, cycle length 45 (> n: True), cycle ok: True
+n=31: families k=15, all 3k^2 cross pairs at T_n: True, cycle length 45 (> n: True), cycle ok: True
+n=32: families k=16, all 3k^2 cross pairs at T_n: True, cycle length 48 (> n: True), cycle ok: True
+n=33: families k=16, all 3k^2 cross pairs at T_n: True, cycle length 48 (> n: True), cycle ok: True
+n=34: families k=17, all 3k^2 cross pairs at T_n: True, cycle length 51 (> n: True), cycle ok: True
+n=35: families k=17, all 3k^2 cross pairs at T_n: True, cycle length 51 (> n: True), cycle ok: True
+n=36: families k=18, all 3k^2 cross pairs at T_n: True, cycle length 54 (> n: True), cycle ok: True
+n=37: families k=18, all 3k^2 cross pairs at T_n: True, cycle length 54 (> n: True), cycle ok: True
+n=38: families k=19, all 3k^2 cross pairs at T_n: True, cycle length 57 (> n: True), cycle ok: True
+n=39: families k=19, all 3k^2 cross pairs at T_n: True, cycle length 57 (> n: True), cycle ok: True
+n=40: families k=20, all 3k^2 cross pairs at T_n: True, cycle length 60 (> n: True), cycle ok: True
+n=41: families k=20, all 3k^2 cross pairs at T_n: True, cycle length 60 (> n: True), cycle ok: True
+n=42: families k=21, all 3k^2 cross pairs at T_n: True, cycle length 63 (> n: True), cycle ok: True
+n=43: families k=21, all 3k^2 cross pairs at T_n: True, cycle length 63 (> n: True), cycle ok: True
+n=44: families k=22, all 3k^2 cross pairs at T_n: True, cycle length 66 (> n: True), cycle ok: True
+n=45: families k=22, all 3k^2 cross pairs at T_n: True, cycle length 66 (> n: True), cycle ok: True
+n=46: families k=23, all 3k^2 cross pairs at T_n: True, cycle length 69 (> n: True), cycle ok: True
+n=47: families k=23, all 3k^2 cross pairs at T_n: True, cycle length 69 (> n: True), cycle ok: True
+n=48: families k=24, all 3k^2 cross pairs at T_n: True, cycle length 72 (> n: True), cycle ok: True
+n=49: families k=24, all 3k^2 cross pairs at T_n: True, cycle length 72 (> n: True), cycle ok: True
+n=50: families k=25, all 3k^2 cross pairs at T_n: True, cycle length 75 (> n: True), cycle ok: True
+n=51: families k=25, all 3k^2 cross pairs at T_n: True, cycle length 75 (> n: True), cycle ok: True
+n=52: families k=26, all 3k^2 cross pairs at T_n: True, cycle length 78 (> n: True), cycle ok: True
+n=53: families k=26, all 3k^2 cross pairs at T_n: True, cycle length 78 (> n: True), cycle ok: True
+n=54: families k=27, all 3k^2 cross pairs at T_n: True, cycle length 81 (> n: True), cycle ok: True
+n=55: families k=27, all 3k^2 cross pairs at T_n: True, cycle length 81 (> n: True), cycle ok: True
+n=56: families k=28, all 3k^2 cross pairs at T_n: True, cycle length 84 (> n: True), cycle ok: True
+n=57: families k=28, all 3k^2 cross pairs at T_n: True, cycle length 84 (> n: True), cycle ok: True
+n=58: families k=29, all 3k^2 cross pairs at T_n: True, cycle length 87 (> n: True), cycle ok: True
+n=59: families k=29, all 3k^2 cross pairs at T_n: True, cycle length 87 (> n: True), cycle ok: True
+n=60: families k=30, all 3k^2 cross pairs at T_n: True, cycle length 90 (> n: True), cycle ok: True

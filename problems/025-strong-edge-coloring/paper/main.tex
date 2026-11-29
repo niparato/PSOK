@@ -1,0 +1,497 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.06in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Strong edge-coloring of subcubic planar graphs of girth at least 28},
+ pdfauthor={PSOK contributors}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\DeclareMathOperator{\mad}{mad}
+\newcommand{\tp}[1]{\mathsf{#1}}
+\newcommand{\Nt}{N_P}
+\title{Strong edge-coloring of subcubic planar graphs\\ of girth at least 28}
+\author{PSOK contributors}
+\date{}
+
+\ifdefined\XeTeXversion
+  \AtBeginDvi{\special{dvipdfmx:config z 0}}
+\fi
+\begin{document}
+\maketitle
+\begin{abstract}
+Every finite simple subcubic graph of girth at least \(21\) and maximum
+average degree less than \(28/13\) admits a locally injective homomorphism
+to the Petersen graph. Such a map gives a strong edge-coloring with five
+colors. In particular, the sufficient girth bound of \(30\) in the planar
+theorem of DeOrsey et al.\ decreases to \(28\). Five colors can be
+necessary at girth \(28\). The proof enumerates extensions along
+subdivided edges using the \(30\) directed edges of the Petersen graph.
+A discharging argument bounds the number of degree-two vertices in a
+minimal obstruction by \(11/2\) times the number of degree-three vertices.
+\end{abstract}
+
+\section{Introduction}
+
+In a strong edge-coloring of a graph \(G\), distinct edges at distance
+at most two in the line graph \(L(G)\) receive distinct colors.
+Equivalently, each color class is an induced matching. Following
+DeOrsey et al.~\cite{deorsey}, write \(\chi'_s(G)\) for the least
+number of colors in a strong edge-coloring. All graphs in the statements
+below are finite, simple and undirected. A graph is \emph{subcubic} if
+its maximum degree is at most three. The girth is the length of a
+shortest cycle and is infinite for a forest.
+
+DeOrsey et al.~\cite[Theorem~8]{deorsey} proved that five colors suffice
+for a subcubic graph of maximum average degree less than \(15/7\)
+excluding three specified pendant-edge configurations on cycles of
+lengths \(3,4,7\). They deduced a planar girth bound of \(30\).
+Each exclusion holds automatically at girth at least \(21\). Under this
+girth hypothesis our density threshold increases by
+\(28/13-15/7=1/91\). The planar application includes graphs of girth
+\(28\) and \(29\).
+
+The target of our homomorphism is the Petersen graph. For cubic graphs
+the relation between strong five-edge-colorings and covers of the
+Petersen graph belongs to the Kneser graph characterization of
+Lu\v{z}ar et al.~\cite{luzar}. In a graph with vertices of degree two,
+a locally injective map permits two choices for the next step along a
+path once its first edge is fixed. Keeping track of the two ends of a
+path will let us join several such extensions at a vertex of degree three.
+
+\section{Main result}
+
+Set
+\[
+ \mad(G)=\max_{\substack{H\subseteq G\\|V(H)|>0}}
+              \frac{2|E(H)|}{|V(H)|},
+ \qquad \mad(\varnothing)=0 .
+\]
+Let \(P\) have as vertices the two-element subsets of
+\([5]=\{1,2,3,4,5\}\). Two subsets are adjacent in \(P\) when they
+are disjoint. A homomorphism \(f:G\to P\) maps endpoints of every edge
+to adjacent vertices. It is \emph{locally injective} if \(f\) is
+injective on the neighbor set of each vertex of \(G\).
+
+\begin{theorem}\label{thm:main}
+If \(G\) is subcubic, has girth at least \(21\), and satisfies
+\(\mad(G)<28/13\), then \(G\) admits a locally injective homomorphism
+to \(P\) and \(\chi'_s(G)\le5\).
+\end{theorem}
+
+\begin{corollary}\label{cor:planar}
+Every subcubic planar graph of girth at least \(28\) has a strong
+edge-coloring with five colors. The maximum of \(\chi'_s\) over this
+class is exactly five.
+\end{corollary}
+
+To recover a coloring, assign to \(uv\) the unique element of
+\([5]\setminus(f(u)\cup f(v))\). The three neighbors of \(f(u)\)
+are the three pairs in its three-element complement. Distinct
+neighbor images at \(u\) therefore give distinct colors. For two
+edges separated by \(uv\), the color at the \(u\)-side belongs to
+\(f(v)\) and the color at the \(v\)-side belongs to \(f(u)\).
+These sets are disjoint. It remains to construct the homomorphism.
+
+\section{Proof}
+
+\subsection{Boundary data on paths and stars}
+
+Let \(D\) be the set of \(30\) directed edges of \(P\), called arcs.
+For a path with \(t\) internal vertices, prescribe at either end
+the arc pointing from that end along the path. Given a prescription
+\(e\) at one end, let \(U_t(e)\) consist of the possible prescriptions
+at the opposite end. Local injectivity along the path is precisely the
+condition that its image walk never immediately reverses an edge. Thus
+\begin{equation}\label{eq:walk}
+ U_0(x,y)=\{(y,x)\},\qquad
+ U_{t+1}(x,y)=\bigcup_{z\in\Nt(y)\setminus\{x\}}U_t(y,z).
+\end{equation}
+For \(S\subseteq D\), put \(U_t(S)=\bigcup_{e\in S}U_t(e)\).
+Reversal of a walk gives \(h\in U_t(e)\) if and only if \(e\in U_t(h)\).
+Permutations of \([5]\) act transitively on \(D\), so \(w_t=|U_t(e)|\)
+is independent of \(e\). For \(t=0,\ldots,8\) the widths are
+\begin{equation}\label{eq:width}
+ (w_0,\ldots,w_8)=(1,2,4,8,14,23,28,29,30).
+\end{equation}
+
+Suppose two arms of a star have \(p,q\) internal vertices, with arcs
+\(e,f\) fixed at their far ends. Let \(C_{pq}(e,f)\) be the set of
+possible arcs on the third arm at the center. Explicitly, it contains
+\((x,c)\) when the neighbors of \(x\) admit an ordering \(a,b,c\)
+such that \((x,a)\in U_p(e)\) and \((x,b)\in U_q(f)\). Define
+\begin{equation}\label{eq:minimum}
+ m_r(p,q)=\min_{e,f\in D}|U_r(C_{pq}(e,f))|,
+ \qquad a(p,q)=m_0(p,q).
+\end{equation}
+Since \(U_0\) reverses arcs bijectively, \(a(p,q)\) is also the minimum
+size of \(C_{pq}(e,f)\). Each minimum is nondecreasing in \(p,q\)
+separately. Indeed, after the first prescribed step on a lengthened
+arm, one can fix any next step except its reversal, obtaining a boundary
+prescription for the shorter arm.
+
+\begin{table}[ht]
+\centering
+\caption{Minimum number \(a(p,q)\) of available arcs on the third arm.}
+\label{tab:a}
+\begin{tabular}{c@{\qquad}rrrrrrrr}
+\toprule
+\(p\backslash q\)&0&1&2&3&4&5&6&7\\
+\midrule
+0&0&0&0&0&0&0&0&1\\
+1& &0&0&0&0&0&2&3\\
+2& & &0&0&0&4&6&7\\
+3& & & &0&4&8&12&12\\
+4& & & & &5&15&21&21\\
+5& & & & & &18&26&26\\
+6& & & & & & &27&28\\
+7& & & & & & & &28\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+We will use the following counting test at a common center. If \(D_i\)
+is the set of arcs permitted on arm \(i\), there is a compatible
+choice for all three arms whenever
+\begin{equation}\label{eq:union}
+ \sum_{i=1}^3|D\setminus D_i|<30.
+\end{equation}
+There are \(10\cdot 3!=60\) ordered triples of arcs at a common
+tail, all three arcs distinct. Forbidding one arc in a specified
+position rules out exactly two triples. The strict inequality leaves
+at least one triple.
+
+\subsection{Reductions in a minimal obstruction}
+
+Suppose that a smallest graph \(H\), by number of vertices, satisfies
+the hypotheses of Theorem~\ref{thm:main} and admits no such map.
+The hypotheses pass to subgraphs. Maps of distinct components combine,
+and a deleted leaf can be restored by choosing an unused neighbor of
+its parent's image in the cubic graph \(P\). An isolated vertex has an
+arbitrary image. Hence \(H\) is connected and has minimum degree two.
+
+When deleting a configuration, first map the remaining induced subgraph
+\(H_0\) by minimality. At each boundary vertex \(v\) reserve distinct
+unused neighbors of its image for all deleted incidences at \(v\). This
+is possible because there are \(3-d_{H_0}(v)\) unused neighbors and
+\(d_H(v)-d_{H_0}(v)\) deleted incidences. The reservations prescribe
+arcs at all exterior ends simultaneously, including ends of
+unsubdivided edges. An extension for arbitrary such prescriptions
+respects local injectivity even if several arms have the same exterior
+endpoint.
+
+Eight consecutive degree-two vertices on a path could now be removed
+and restored using \(w_8=30\). Girth at least \(21\) keeps the ends of
+this nine-edge path distinct. A component that is a cycle also contains
+such a path. Suppressing all degree-two vertices thus gives a cubic
+graph \(K\). Its edges represent paths, called chains, with
+\(0\le t\le7\) internal vertices. A loop or parallel pair in \(K\)
+would yield a cycle of length at most \(8\) or \(16\), respectively,
+in \(H\), so \(K\) is simple. A vertex of \(K\) will be called a
+branch vertex.
+
+All later reductions delete a tree of branch vertices together with
+the internal vertices of every incident chain. We justify the tree
+description here to allow the arc choices on its arms to be made
+independently. The tree has a center and selected adjacent branches at
+distance at most five in \(H\). The only two-step branch follows a
+\(0\)-arm and then a \(4\)-arm, for a total distance of six. Distinct
+children use distinct incidences, and the second step does not reverse
+the first. Any identification of internal branch vertices would map
+the tree path between them to a nonbacktracking closed walk of length
+at most \(6+6=12\), hence produce a cycle in \(H\) of length at most
+\(12\). An extra chain between two distinct internal branch vertices
+would similarly complete a cycle of length at most \(6+6+8=20\).
+Girth at least \(21\) excludes both possibilities. Exterior chains
+have disjoint interiors by construction of \(K\), and reservations
+handle common exterior endpoints.
+
+Write \(\tp{rpq}\) for a branch type with sorted numbers of internal
+vertices \(r\le p\le q\), and put \(R=r+p+q\). Call a vertex
+\emph{high} when \(R\ge12\). Equations~\eqref{eq:walk}
+and~\eqref{eq:minimum} give
+\[
+ m_1(6,7)=m_2(5,6)=m_3(4,5)=30 .
+\]
+Thus the types \(\tp{167},\tp{256},\tp{345}\) extend for every
+boundary. Their extensions as strong edge-colorings already occur
+in \cite[Claim~19(1)]{deorsey}. Here the extension is of the map
+itself. Increasing any of the three arm lengths preserves this
+property. Fix a nonbacktracking initial segment from the new far end
+and then apply the shorter-arm extension. Of the \(50\) high types
+with entries at most \(7\), successively removing triples that dominate
+these three types componentwise removes \(13,13,9\) types.
+Table~\ref{tab:high} gives the remaining \(15\). For each type it
+bounds the number \(b=30-m_r(p,q)\) of arcs the vertex can forbid at
+the opposite end of its shortest arm.
+
+\begin{table}[ht]
+\centering
+\caption{Possible high types and the corresponding forbidden-arc bounds.}
+\label{tab:high}
+\begin{tabular}{c@{\quad}l@{\qquad}l}
+\toprule
+\(r\)&Types&\(b\), in the same order\\
+\midrule
+0&\(\tp{057},\tp{066},\tp{067},\tp{077}\)&\(4,3,2,2\)\\
+1&\(\tp{147},\tp{156},\tp{157},\tp{166}\)&\(6,3,1,1\)\\
+2&\(\tp{237},\tp{246},\tp{247},\tp{255}\)&\(4,1,1,1\)\\
+3&\(\tp{336},\tp{337}\)&\(1,1\)\\
+4&\(\tp{444}\)&\(6\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Two reductions involving type 444}
+
+Given far prescriptions \(e,f\) on two arms of a \(\tp{444}\)
+vertex, its third arm allows \(S=U_4(C_{44}(e,f))\) at the opposite
+end. The heads of all missing arcs lie in the endpoints of some edge
+of \(P\). To see the extra information beyond \(|S|\ge24\), write
+\(ij\) for \(\{i,j\}\) and number arcs \(0,\ldots,29\) in lexicographic
+order of tail and then head. By symmetry take \(e=0=(12,34)\).
+The swaps \((1\,2),(3\,4)\) fix \(e\) and partition \(f\) into the
+\(11\) orbits represented in Table~\ref{tab:s}. The first row of its
+right column has heads \(12,34\), which are adjacent. The remaining
+nonempty rows have a single head or the same two heads. As \(P\) is
+triangle-free, at most one arc from each tail can point to the ends
+of a fixed edge. Every tail therefore has at least two arcs in \(S\).
+
+\begin{table}[ht]
+\centering
+\caption{Missing arcs for type \(\tp{444}\), with \(e=0\).}
+\label{tab:s}
+\begin{tabular}{ll}
+\toprule
+Representative \(f\)&\(D\setminus U_4(C_{44}(0,f))\)\\
+\midrule
+\(0\)&\(\{0,11,20,21,24,27\}\)\\
+\(1,3,4,5,9,25\)&\(\varnothing\)\\
+\(11\)&\(\{0,11,20\}\)\\
+\(21\)&\(\{0,21\}\)\\
+\(22\)&\(\{22\}\)\\
+\(24\)&\(\{0\}\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{lemma}\label{lem:relay}
+Suppose the \(4\)-arm of a \(\tp{047}\) vertex ends at a \(\tp{444}\)
+vertex. With all outer prescriptions on their other nonzero arms fixed,
+at least \(28\) arcs are allowed across the \(0\)-arm.
+\end{lemma}
+\begin{proof}
+At the \(\tp{047}\) vertex the \(7\)-arm forbids a single arc \(h\),
+by~\eqref{eq:width}. Away from its tail, any arc on the \(0\)-arm
+works. Among the two remaining arcs at least one is allowed on the
+\(4\)-arm, leaving the third for the \(7\)-arm. At the tail of \(h\)
+one may still use \(h\) itself on the \(0\)-arm. This accounts for all
+but at most two arcs. Crossing the \(0\)-arm reverses each arc.
+\end{proof}
+
+\begin{lemma}\label{lem:double}
+A \(\tp{244}\) vertex cannot have a \(\tp{444}\) vertex at the end of
+each \(4\)-arm.
+\end{lemma}
+\begin{proof}
+Fix \(0\) by symmetry as the outer prescription on the \(2\)-arm.
+The available arcs there at the center are \(4,7,13,16\), by
+\eqref{eq:walk}. For each choice, the heads of the other two arcs
+at that tail form the respective pairs
+\[
+ \{24,45\},\qquad \{23,35\},\qquad
+ \{14,45\},\qquad \{13,35\}.
+\]
+The only two-point set meeting all four pairs is \(\{35,45\}\).
+Without \(45\), points \(24,14\) are forced and miss the second pair.
+Without \(35\), points \(23,13\) are forced and miss the first pair.
+But \(35,45\) are nonadjacent. Hence the edge containing the forbidden
+heads of the first \(\tp{444}\) misses at least one whole pair. At the
+corresponding tail, the second \(\tp{444}\) permits at least one of
+the two remaining arcs, since it forbids at most one at that tail.
+Give it such an arc. The last arc is available for the first \(\tp{444}\). This restores
+the entire tree for any outer prescriptions, contradicting minimality.
+\end{proof}
+
+\subsection{Discharging on the branches}
+
+Give each branch vertex initial charge \(R\). Every high vertex other
+than \(\tp{444}\) sends its excess \(R-11\) along its shortest arm,
+dividing it equally between tied shortest arms. A \(\tp{444}\) vertex
+chooses one neighbor whose other two arms \(p\le q\) satisfy
+\begin{equation}\label{eq:eligible}
+ p=0\quad\text{or}\quad
+ (p=1,\ q\le5)\quad\text{or}\quad
+ (p=2,\ q\le4)\quad\text{or}\quad (p,q)=(3,3)
+\end{equation}
+and sends it one unit. If a \(\tp{047}\) receives such a unit, it passes
+that unit along its \(0\)-arm.
+
+To justify the choice in~\eqref{eq:eligible}, observe that every
+ineligible pair dominates at least one of \((1,6),(2,5),(3,4)\).
+The corresponding values of \(m_4\) are \(23,27,24\). If a \(\tp{444}\)
+had three ineligible neighbors, each would forbid at most seven arcs
+at the center. The test~\eqref{eq:union} would restore the center and
+all three neighbors, a contradiction. Each eligible neighbor has
+\(R=4+p+q\le11\), with equality only at \(\tp{047}\).
+
+Describe one incoming transfer by \((c,b)\), an upper bound on its
+charge and on the number of arcs forbidden by the sending branch at
+the receiver. Table~\ref{tab:receive} follows from
+Table~\ref{tab:high} and the transfer rules. For instance a
+\(\tp{337}\) divides two units between its two shortest arms, whereas a
+\(\tp{336}\) divides one unit between them. A transfer through a
+\(\tp{047}\) has bounds \((1,2)\) by Lemma~\ref{lem:relay}, covered by
+\((3,2)\) in the first row. A larger bound in both coordinates can
+always replace a smaller one.
+
+\begin{table}[ht]
+\centering
+\caption{Bounds for an incoming transfer and the initial charge it permits.}
+\label{tab:receive}
+\begin{tabular}{cll}
+\toprule
+Receiving arm \(r\)&Possible bounds \((c,b)\)&Maximum initial \(R\), respectively\\
+\midrule
+0&\((1,4),(3,2)\)&\(8,7\)\\
+1&\((1,6),(2,1)\)&\(9,8\)\\
+2&\((1,4),(2,1)\)&\(10,9\)\\
+3&\((1,1)\)&\(10\)\\
+4&\((1,6)\) subject to~\eqref{eq:eligible}&\(11\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For the last column, let \(p,q\) be the receiver's other two arms.
+Minimality implies
+\begin{equation}\label{eq:accept}
+ a(p,q)\le b.
+\end{equation}
+Indeed, fixing the far ends of those arms leaves at least \(a(p,q)\)
+arcs available on the receiving arm. If this exceeds \(b\), one can
+also accommodate the sender and extend over the combined tree. This
+includes the two-step sending branch in Lemma~\ref{lem:relay}.
+For pairs of sum eight the entries of Table~\ref{tab:a} are
+\(3,6,8,5\), and for sum nine they are \(7,12,15\), in increasing
+order of \(p\le q\). Monotonicity gives \(p+q\le7\) for \(b\le2\)
+and \(p+q\le8\) for \(b\le6\). Together with~\eqref{eq:eligible}
+these bounds give the upper bounds on \(R\) in Table~\ref{tab:receive};
+each tabulated maximum is attained by a pair satisfying the numerical
+conditions.
+
+Consequently no high vertex receives charge. A \(\tp{047}\) can receive
+only through its \(4\)-arm, since \(a(4,7)=21>4\) rules out its
+\(0\)-arm and there are no transfers on a \(7\)-arm. A transfer
+therefore passes through at most one \(\tp{047}\). A vertex with one
+incoming transfer has final charge at most \(11\) by adding \(c\) to
+the listed bound for \(R\), with \(\tp{047}\) passing on its unit.
+
+Three incoming transfers would forbid at most \(3\cdot6<30\) arcs
+in total and yield an extension by~\eqref{eq:union}. Suppose there
+are two, arriving on arms \(r\le s\) with bounds \((c,b),(d,e)\),
+and write \(t\) for the remaining arm. That arm allows \(w_t\) arcs
+even with its far end fixed. For the configuration to survive
+\eqref{eq:union} and~\eqref{eq:accept} we must have
+\begin{equation}\label{eq:two}
+ w_t\le b+e,\qquad a(s,t)\le b,\qquad a(r,t)\le e.
+\end{equation}
+In particular \(w_t\le12\) yields \(t\le3\). The contribution \(r+c\)
+from a receiving arm of size less than four is at most four. Equality
+requires \((r,c,b)=(2,2,1)\) or \((3,1,1)\). A receiving \(4\)-arm
+has contribution five and \(b=6\).
+\begin{itemize}
+\item If both receiving arms have size less than four, the final
+charge is at most \(4+4+3=11\).
+\item With exactly one \(4\)-arm, a final charge above \(11\) would
+require the other contribution to be four and \(t=3\). This would
+give \(w_3=8>6+1\), contrary to~\eqref{eq:two}.
+\item With two \(4\)-arms, eligibility of \((t,4)\) forces \(t\le2\).
+Only \(t=2\) could give more than \(11\). Both senders must then
+be \(\tp{444}\), excluded by Lemma~\ref{lem:double}.
+\end{itemize}
+
+\subsection{The density contradiction and the planar case}
+
+Every branch vertex has final charge at most \(11\). With \(B>0\)
+branch vertices and \(I\) vertices of degree two in \(H\), the sum
+of the initial charges counts every internal vertex twice. Conservation
+of charge therefore yields \(2I\le11B\), and
+\[
+ \frac{2|E(H)|}{|V(H)|}
+   =\frac{3B+2I}{B+I}
+   =2+\frac{B}{B+I}
+   \ge 2+\frac{2}{13}
+   =\frac{28}{13}.
+\]
+This contradicts \(\mad(H)<28/13\) and proves Theorem~\ref{thm:main}.
+
+For Corollary~\ref{cor:planar}, consider any nonempty subgraph of a
+planar graph of girth at least \(g\), where \(g\ge3\) is finite. If
+the subgraph has average degree above two, delete vertices of degree
+at most one while possible and take a component of maximum average
+degree. Neither step decreases that average. The resulting connected
+plane graph has minimum degree at least two. Each facial boundary
+walk has no immediate reversal and contains a cycle of length at
+least \(g\). Thus \(gF\le2E\), with \(V,E,F\) the numbers of vertices,
+edges and faces. Euler's formula gives \((g-2)E\le g(V-2)\), whence
+\(2E/V<2g/(g-2)\). The same strict bound holds immediately for
+average degree at most two. Taking the maximum over finitely many
+subgraphs and substituting \(g=28\) yields \(\mad(G)<28/13\).
+To see sharpness in the number of colors, attach a leaf at each of two
+adjacent vertices of a \(28\)-cycle. The five edges incident with the
+two vertices are pairwise at distance at most two in the line graph.
+
+\section{Computational verification}
+
+The finite certificate consists of the walk widths, the \(36\) minima
+of Table~\ref{tab:a}, the high-type classification and its forbidden
+counts, the missing-arc sets for \(\tp{444}\), and the charge bounds.
+The underlying data and recurrences are also given in
+\texttt{SOLUTION.md}. The independent checker \texttt{check.py}
+constructs \(P\) directly from the ten pairs in \([5]\).
+Starting with one directed walk edge it repeatedly takes all legal
+next edges, then reverses the terminal edges to recover \(U_t(e)\).
+It checks widths and the symmetry under path reversal for all \(30\)
+starts. For each arm-length pair it goes through all \(900\) ordered
+pairs of exterior arcs, tests the \(60\) ordered local triples, and
+unites the sets reached along the third arm. No symmetry reduction of
+the two exterior arcs is needed for computing the minima.
+
+For example, with the numbering of Table~\ref{tab:s}, both
+prescriptions equal to zero give
+\(C_{44}(0,0)=\{0,11,20,24,27\}\).
+Applying \(U_4\) to these five arcs gives the complement in the first
+row of that table. Over all boundary pairs there are \(71\) distinct
+allowed sets at the end of the \(4\)-arm. The checker also tests the
+orbit representatives, the three successive removals from the \(50\)
+high types, and the one- and two-transfer inequalities. For two
+incoming \(4\)-arms it permits the intermediate numerical bound
+\(12\) only at \(\tp{244}\), the configuration excluded by
+Lemma~\ref{lem:double}. Charge conservation and the interpretation of
+the finite checks in an arbitrary graph are proved above.
+
+From the problem directory run the following commands with Python
+3.10 or later and assertions enabled, using only its standard library.
+The second command compares a fresh run with the archived transcript.
+\begin{verbatim}
+python3 check.py
+python3 check.py | diff - results/run_check.txt
+\end{verbatim}
+A single run took \(0.42\) seconds of wall time and used about \(25\)
+MiB of peak resident memory with Python~3.14.7 on Linux. Running time
+depends on the interpreter and hardware.
+
+\section{Remarks}
+
+At girth at least \(21\) the excluded short-cycle configurations in
+\cite[Theorem~8]{deorsey} are absent. In this range the improvement in
+the sufficient bound on maximum average degree is
+\(28/13-15/7=1/91\). The girth assumption is used to keep distinct arms
+of the extension problems independent. The proof leaves open the
+smallest sufficient planar girth for five colors, and gives no
+optimality assertion for the density threshold. This manuscript has
+not been peer reviewed.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

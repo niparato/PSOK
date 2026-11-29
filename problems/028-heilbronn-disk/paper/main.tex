@@ -1,0 +1,292 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Seventeen points in a disk of area one},pdfauthor={PSOK contributors}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\title{Seventeen points in a disk of area one}
+\author{PSOK contributors}
+\date{}
+\ifdefined\XeTeXversion
+  \AtBeginDvi{\special{dvipdfmx:config z 0}}
+\fi
+\begin{document}
+\maketitle
+\begin{abstract}
+We exhibit 17 rational points in a disk of area one for which every triangle
+has area greater than \(0.01699707165858357\). Fitting the minimum enclosing
+circle of this configuration to the disk yields an attained minimum of
+\(0.016997071658583579724\ldots\). Exact evaluation of 680 determinants
+identifies two triangles of minimum area, and three boundary points
+certify the enclosing circle. In the same normalization, a published disk
+table gives approximately \(0.013683467539\), and an affine image of an earlier
+convex-region configuration gives \(0.01696954567\) to eleven decimal places.
+\end{abstract}
+
+\section{Introduction}
+Let \(D=\{x\in\mathbb R^2:\pi\norm{x}^2\le1\}\). For a tuple
+\(P=(p_1,\ldots,p_n)\), let
+\[
+ m(P)=\min_{1\le i<j<k\le n}
+       \tfrac12|\det(p_j-p_i,p_k-p_i)|,
+ \qquad H(n)=\max_{P\in D^n}m(P).
+\]
+The maximum exists by continuity and compactness. This is the closed-disk,
+unit-area formulation used by Koml\'os, Pintz and Szemer\'edi
+\cite[p.~13]{kps}. Their asymptotic result gives \(H(n)\ge c(\log n)/n^2\)
+for some absolute constant \(c>0\) and sufficiently large \(n\).
+Here the question is the numerical value that a particular finite
+configuration certifies at \(n=17\).
+
+A similarity of linear scale \(s\) multiplies every triangle area by \(s^2\).
+Lystad's disk table~\cite{lystad} uses radius one, so its 17-point value,
+\(85975762191351353/(2\cdot10^{18})\), must be divided by \(\pi\).
+Stead has published coordinates for a different problem in which the
+enclosing convex region can vary. To use those coordinates here one
+must put them into a disk and compute the resulting area. We compare with
+two such transfers in Table~\ref{tab:comparison}. Section~\ref{sec:verification}
+specifies both transformations. The new configuration exceeds the three
+displayed comparison values.
+
+\begin{table}[ht]
+\centering
+\caption{Minimum triangle areas for four specified configurations.
+The comparison values are rounded to twelve decimal places.}
+\label{tab:comparison}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Configuration in \(D\) & Minimum area\\
+\midrule
+Lystad, v1.2, 17-point row~\cite{lystad} & \(0.013683467539\)\\
+Stead, 18 points, origin-centered disk and one deletion & \(0.016936908114\)\\
+Stead, archived 17 points, affine image & \(0.016969545670\)\\
+Present 17 points, minimum enclosing circle & \(0.016997071658583579724\ldots\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Main result}
+Table~\ref{tab:witness} lists integer vectors \(W_i\).
+Make a single rational correction to define the unscaled points:
+\begin{equation}
+ V_i=W_i\quad(i\ne6),\qquad
+ V_6=W_6+\left(54,\frac{79817795185737629}{1049250391912093}\right).
+ \label{eq:correction}
+\end{equation}
+Write \(B=177245385090551630\). For the final rescaling let \(c\) be the
+circumcenter of \(V_3,V_{13},V_{15}\), and put \(r^2=\norm{V_3-c}^2\).
+The exact coordinates of the table and these definitions suffice to recover
+both configurations.
+
+\begin{table}[ht]
+\centering
+\caption{Integer coordinates before the correction \eqref{eq:correction}.
+Indices are one-based throughout.}
+\label{tab:witness}
+\small
+\begin{tabular}{@{}rrr@{}}
+\toprule
+\(i\)& First coordinate of \(W_i\)& Second coordinate of \(W_i\)\\
+\midrule
+\(1\)&\(84302313664188455\)&\(53787730114448751\)\\
+\(2\)&\(34785457389764951\)&\(30122120634827143\)\\
+\(3\)&\(-26486624540895698\)&\(96428516116497531\)\\
+\(4\)&\(395698525268697\)&\(99436837505124520\)\\
+\(5\)&\(-5372685048411711\)&\(45541220288693929\)\\
+\(6\)&\(-97149576034263296\)&\(23705692910414999\)\\
+\(7\)&\(-86275026159604473\)&\(50010643917986730\)\\
+\(8\)&\(-39952615139660508\)&\(18278045035505419\)\\
+\(9\)&\(-69143869611800057\)&\(-71826932421645462\)\\
+\(10\)&\(-86845606576469547\)&\(-49576613623411903\)\\
+\(11\)&\(-33969510496053390\)&\(-26306499879683704\)\\
+\(12\)&\(28280645566802137\)&\(-95632350119872445\)\\
+\(13\)&\(1260919992096044\)&\(-99992050087862161\)\\
+\(14\)&\(6951254788518237\)&\(-41795241226994362\)\\
+\(15\)&\(97838045581553035\)&\(-20681316127895577\)\\
+\(16\)&\(88179506512945605\)&\(-46442414138559424\)\\
+\(17\)&\(41021381847733318\)&\(-13501297989382763\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{theorem}\label{thm:main}
+The 17 rational points \(V_i/B\) lie in \(D\) and their minimum triangle
+area is
+\[
+ \frac{133494688637863675180343100858087}
+ {7853981633974485512913674423914225}
+ >0.01699707165858357 .
+\]
+The points \((V_i-c)/\sqrt{\pi r^2}\) also lie in \(D\). Their minimum
+triangle area \(L\) satisfies
+\begin{align*}
+  0.016997071658583579724101947276078076 &< L\\[-1mm]
+             &<0.016997071658583579724101947276078077 .
+\end{align*}
+In both configurations the minimum is attained precisely by triples
+\((6,11,14)\) and \((10,14,16)\). In particular \(H(17)\ge L\).
+\end{theorem}
+
+\section{Proof}
+\paragraph{Determinants.}
+Write \([p,q,u]=\det(q-p,u-p)\).
+Replacing \(W_6\) by \(W_6+(s,t)\) increases the signed determinant
+\([W_6,W_{11},W_{14}]\) by
+\[
+  15488741347310658s+40920765284571627t .
+\]
+The initial determinant for \((6,11,14)\) is positive. Its deficit relative
+to the unsigned determinant for \((10,14,16)\) is \(3949286044998543063\).
+The correction in \eqref{eq:correction} gives exactly this increment.
+To establish that the resulting common unsigned determinant is minimal,
+enumerate \([V_i,V_j,V_k]\) over the 680 increasing triples. The two
+smallest absolute values are
+\[
+          2a=1067957509102909401442744806864696.
+\]
+The third comes from \((3,6,7)\) and exceeds \(2a\) by
+\[
+            \frac{382711742274646442586270563035505}{1049250391912093}.
+\]
+All these comparisons can be made with integers by first multiplying every
+\(V_i\) by the denominator in \eqref{eq:correction} and dividing each
+resulting determinant by the square of this common multiplier.
+
+\paragraph{Rational points.}
+The largest of the 17 squared norms is
+\[
+       M=\norm{V_{15}}^2=10000000000000003056873025133874154.
+\]
+The rational enclosure of \(\pi\) in Section~\ref{sec:verification} gives
+\(\pi M<B^2\). Thus every \(V_i/B\) lies inside \(D\). The determinant
+calculation gives the exact minimum \(a/B^2\), whose reduced form is the
+fraction in Theorem~\ref{thm:main}.
+
+\paragraph{A supporting circle.}
+With \(p=V_3,q=V_{13},u=V_{15}\), obtain \(c\) by solving
+\[
+   2(q-p)\mathbin{\cdot} c=\norm q^2-\norm p^2,\qquad
+   2(u-p)\mathbin{\cdot} c=\norm u^2-\norm p^2 .
+\]
+The determinant is nonzero since the three points span a positive area.
+The solution and \(r^2\) are rational. Comparing the 17 squared distances to
+\(c\) gives \(\norm{V_i-c}^2\le r^2\), with equality exactly at the three
+defining points. The determinants \([p,q,c]\), \([q,u,c]\), \([u,p,c]\)
+all have the sign of \([p,q,u]\). Thus \(c\) is strictly inside their triangle.
+
+To prove minimality, write \(c=\sum_i w_iV_i\) with positive barycentric
+weights supported on \(i=3,13,15\), of sum one. For any possible disk
+center \(z\), expanding about \(c\) gives
+\[
+   \sum_i w_i\norm{V_i-z}^2
+   =\sum_i w_i\norm{V_i-c}^2+\norm{c-z}^2
+   =r^2+\norm{c-z}^2 .
+\]
+The greatest of the three distances squared is at least this average.
+Consequently every enclosing disk has radius at least \(r\), and the
+disk of radius \(r\) centered at \(c\) attains that minimum.
+
+It now suffices to translate by \(-c\) and scale by \(1/\sqrt{\pi r^2}\).
+The enclosing disk then has area one and the minimum triangle area becomes
+\begin{equation}
+                    L=\frac{a}{\pi r^2}.                 \label{eq:area}
+\end{equation}
+The strict bounds on \eqref{eq:area} are the rational comparisons below.
+Similarities preserve the minimizing indices, proving the theorem.
+
+\section{Computational verification}\label{sec:verification}
+\paragraph{Certificate and independent check.}
+Two arrays in \texttt{results/points.json} encode the integer coordinates.
+Multiply each row of \texttt{base} by \(10^{11}\) and add the corresponding
+row of \texttt{delta} to obtain \(W_i\). The file also supplies \(B\) and the
+correction to row six.
+The independent verifier \texttt{check.py} reads only this certificate.
+It constructs rational points, loops through the three-element subsets,
+and compares their unsigned determinants. It checks the exact minimum
+for the rational realization, identifies all minimizing triples and all
+boundary points, and recomputes the circumcenter from the two equations
+above.
+
+For a rational check involving \(\pi\), set
+\[
+ T_j(k)=\sum_{h=0}^{j-1}\frac{(-1)^h}{(2h+1)k^{2h+1}} .
+\]
+The alternating series bounds give
+\(T_{40}(k)<\arctan(1/k)<T_{41}(k)\) for \(k=5,239\). By Machin's identity
+\(\pi=16\arctan(1/5)-4\arctan(1/239)\), rational lower and upper
+endpoints \(\pi_-<\pi<\pi_+\) result by taking opposite endpoints in
+the subtracted term. The verifier checks \(\pi_+M<B^2\) and bounds \(L\)
+from below by \(a/(\pi_+r^2)\) and from above by \(a/(\pi_-r^2)\).
+Strict comparisons with the displayed decimals finish the enclosure.
+
+From the repository root, run the following with Python 3.10 or later
+and its standard library:
+\begin{verbatim}
+cd problems/028-heilbronn-disk
+python3 -B check.py
+\end{verbatim}
+The output gives the rational area, the attaining triples, the exact center
+and squared radius, and the final decimal enclosure. It is archived in
+\texttt{results/run\_check.txt}. A single process using Python 3.14
+took approximately \(0.04\) seconds, including interpreter startup.
+
+\paragraph{Public coordinate comparisons.}
+Stead's
+\href{https://math.tejstead.com/heilbronn/convex/18/points.csv}{18-point file}
+lists decimal coordinates for a convex-region instance. Read the decimals
+exactly and multiply by \(10^{15}\). Among the 816 triples the smallest
+unsigned determinant is \(d=36477790926981733342264463289\).
+The greatest squared distance to the origin is
+\(M_0=342779254637478737419548232426\).
+Two disjoint triples, \((1,13,18)\) and \((11,15,17)\), attain \(d\).
+Every single deletion preserves at least one. Dividing by
+\(\sqrt{\pi M_0}\) and deleting a point therefore gives minimum area
+\(d/(2\pi M_0)>0.01693690811377\).
+
+For the
+\href{https://raw.githubusercontent.com/tejstead/heilbronn-site/05ceee7c0ee97ce9bf29f98671234a5716c93c9b/tests/fixtures/golden/convex-n17/coordinates.txt}{archived 17-point file},
+the ellipse through rows \(1,5,7,8,10\) can be reconstructed by solving
+five equations \(x^{\mathsf T}Qx+\ell^{\mathsf T}x=1\) for the three
+entries of a symmetric matrix \(Q\) and the two entries of \(\ell\).
+Completion of the square gives
+\((x-u)^{\mathsf T}Q(x-u)\le\rho\) with \(Q\) positive definite,
+\(u=-Q^{-1}\ell/2\) and \(\rho=1+u^{\mathsf T}Qu>0\).
+All points satisfy this inequality. The image under
+\(x\mapsto Q^{1/2}(x-u)/\sqrt{\pi\rho}\) lies in \(D\). Its area
+multiplier is \(\sqrt{\det Q}/(\pi\rho)\). Multiplying the original
+minimum triangle area by this factor gives a value strictly between
+\(0.01696954566973\) and \(0.01696954566977\).
+
+In fact this is the minimum-area enclosing ellipse of those archived points.
+The five contact points admit positive weights with sum one, weighted mean
+\(u\) and weighted covariance \(\rho Q^{-1}/2\). These identities are checked
+by a rational linear solve in \texttt{paper/compare.py}. In coordinates
+\(y=Q^{1/2}(x-u)/\sqrt{\rho}\), they give mean zero and covariance
+\(I_2/2\). Any enclosing ellipse \((y-v)^{\mathsf T}A(y-v)\le1\) with
+\(A\) positive definite must therefore satisfy
+\(\operatorname{tr}(A)/2+v^{\mathsf T}Av\le1\), by averaging over
+the five contacts. Hence \(\sqrt{\det A}\le\operatorname{tr}(A)/2\le1\),
+so its area is at least \(\pi\). The unit circle attains equality.
+
+From the same directory, recheck both Stead transfers with
+\begin{verbatim}
+python3 -B paper/compare.py
+\end{verbatim}
+The script downloads the two linked coordinate files. With local copies, pass their paths as arguments in
+the order 17-point file, then 18-point file. For the Lystad comparison,
+the file \texttt{DISK\_TABLE.md} in the archived data
+set~\cite{lystad} supplies the exact unit-radius value in the row for 17.
+
+\section{Remarks}
+The supporting circle is optimal among disks containing this configuration.
+Its optimality determines the best translation and uniform scaling for
+these fixed points. Other 17-point configurations can have different
+supporting triples or larger minimum areas. The construction provides a
+lower bound, and the exact value of \(H(17)\) remains open.
+This manuscript has not been peer reviewed.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

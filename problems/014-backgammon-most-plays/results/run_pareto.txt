@@ -1,0 +1,24 @@
+point 24: 5 candidates, 5 kept, 0.0 s
+point 23: 25 candidates, 25 kept, 0.0 s
+point 22: 125 candidates, 76 kept, 0.0 s
+point 21: 379 candidates, 95 kept, 0.0 s
+point 20: 445 candidates, 112 kept, 0.0 s
+point 19: 510 candidates, 95 kept, 0.1 s
+point 18: 425 candidates, 106 kept, 0.1 s
+point 17: 478 candidates, 107 kept, 0.1 s
+point 16: 481 candidates, 113 kept, 0.1 s
+point 15: 511 candidates, 119 kept, 0.2 s
+point 14: 536 candidates, 124 kept, 0.2 s
+point 13: 550 candidates, 127 kept, 0.2 s
+point 12: 565 candidates, 131 kept, 0.3 s
+point 11: 584 candidates, 135 kept, 0.3 s
+point 10: 601 candidates, 136 kept, 0.4 s
+point 9: 601 candidates, 140 kept, 0.4 s
+point 8: 614 candidates, 143 kept, 0.4 s
+point 7: 625 candidates, 144 kept, 0.5 s
+point 6: 630 candidates, 144 kept, 0.5 s
+point 5: 629 candidates, 146 kept, 0.6 s
+point 4: 637 candidates, 147 kept, 0.6 s
+point 3: 642 candidates, 149 kept, 0.7 s
+point 2: 649 candidates, 149 kept, 0.7 s
+maximum number of distinct 1-1 plays: 2226

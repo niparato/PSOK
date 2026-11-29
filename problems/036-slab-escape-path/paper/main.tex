@@ -1,0 +1,358 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb}
+\usepackage[hidelinks,pdfauthor={PSOK contributors},
+  pdftitle={A lower bound for the length of a space curve of unit width}]{hyperref}
+\setlength{\textwidth}{32pc}
+\setlength{\textheight}{52pc}
+\calclayout
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\conv}{conv}
+\newcommand{\R}{\mathbb R}
+\newcommand{\len}{\mathcal L}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+
+\title[Length of a space curve of unit width]{A lower bound for the length of a space curve of unit width}
+\DeclareRobustCommand{\authorname}{PSOK contributors}
+\author{\authorname}
+\date{}
+
+\begin{document}
+\begin{abstract}
+Let \(m_3\) be the infimum of the lengths of rectifiable space curves with free
+endpoints whose projection onto every line has range at least one.
+We give an explicit constant \(D_*\) involving 64 weighted terms with \(m_3\ge D_*>3.8031044\). Ghomi's projection argument gives
+\(3.7670429787\ldots\) with the exact planar width constant.
+Our bound uses the fact that the two endpoints have the same coordinate
+in every direction perpendicular to their displacement. Integrating the
+resulting variation inequalities around planar convex sets yields a
+constraint on the tangent distribution. The final comparison is certified
+by rational arithmetic.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+Starting inside a slab bounded by two parallel planes at distance one,
+a traveller follows a prescribed path in three-dimensional Euclidean
+space. Both the position within the slab and the orientation of its
+normal are unknown. How short can the path be if it must reach a boundary
+plane for every placement?
+
+Let \(\gamma\colon[a,b]\to\R^3\) be a continuous rectifiable curve and let
+\(\len(\gamma)\) denote its length, counting repeated traversals. In the
+notation of Ghomi~\cite{ghomi}, the width \(w\) is the minimum separation
+of parallel supporting planes. With \(n\in S^2\), put
+\[
+ w_n(\gamma)=\max_{s\in[a,b]}\gamma(s)\cdot n
+             -\min_{s\in[a,b]}\gamma(s)\cdot n,\qquad
+ w(\gamma)=\min_{n\in S^2}w_n(\gamma).
+\]
+A path fits strictly inside some unit slab precisely when some \(w_n<1\).
+Continuity then gives the escape condition \(w(\gamma)\ge1\). By scaling,
+\[
+ m_3=\inf_{w(\gamma)\ge1}\len(\gamma)
+    =\inf_{w(\gamma)>0}\frac{\len(\gamma)}{w(\gamma)}.
+\]
+The endpoints are unrestricted, including the case in which they coincide.
+This is the constant \(m_{\rm open}\) of Bartels et al.~\cite{bartels}.
+
+Write \(c\) for the analogous infimum in \(\R^2\). The planar caliper
+curve has length \(c=2.2782916414404\ldots\), and is optimal
+\cite{adhikari}. Ghomi's Theorem~1.1 states \(m_3\ge3.7669\). In his proof, one line projection has total variation at least \(3\) and the
+perpendicular planar projection has length at least \(c\) \cite[\S4]{ghomi}. Keeping the exact value of \(c\) gives
+\(m_3\ge\sqrt{9+c^2}=3.7670429787\ldots\).
+For an upper bound, the width-one curve of Bartels et al.\ has
+length less than \(3.905124162243594\) \cite[Theorem~1]{bartels}.
+
+We combine lengths of two planar projections with constraints on a family
+of line projections. The common endpoint coordinate in each of these line
+projections makes its total variation at least twice its range. The
+choice of directions will depend on the curve, but the resulting bound
+is uniform.
+
+\section{Main result}
+To specify the constant, fix
+\[
+ S=\frac{21}{50},\qquad C=\sqrt{1-S^2},\qquad
+ p=\frac{42}{25}C,\qquad Q=\frac{103}{200},\qquad \delta=\frac Q{64}.
+\]
+For \(q_i=i\delta\), \(0\le i\le64\), define
+\begin{align*}
+ H(q)&=\tfrac12\left(\sqrt{1+(p/C+q/S)^2}
+                    +\sqrt{1+(p/C-q/S)^2}\right),\\
+ t_i&=\frac{H(q_i)-H(q_{i-1})}{\delta}\qquad (1\le i\le64),\\
+ P_8(t)&=2+t^2+\frac{t^4}{12}+\frac{t^6}{40}+\frac{5t^8}{448}.
+\end{align*}
+
+\begin{theorem}\label{thm:main}
+Every continuous rectifiable curve \(\gamma\colon[a,b]\to\R^3\) with
+\(w_n(\gamma)\ge1\) for all \(n\in S^2\) satisfies
+\[
+ \len(\gamma)\ge D_*:=
+ \frac{c+3p+\delta\sum_{i=1}^{64}P_8(t_i)}{H(Q)}.
+\]
+In particular, \(m_3\ge D_*>3.8031044\).
+\end{theorem}
+
+\section{Proof}
+Use an arclength parametrization \(\gamma\colon[0,L]\to\R^3\) with
+unit tangent \(T=\gamma'\) almost everywhere. For a unit vector \(n\)
+let \(P_n\) project orthogonally onto \(n^\perp\). Absolute continuity
+gives
+\[
+ V(n):=\Var(\gamma\cdot n)=\int_0^L |T\cdot n|\,ds,\qquad
+ \ell_n:=\len(P_n\gamma)=\int_0^L\sqrt{1-(T\cdot n)^2}\,ds.
+\]
+Every in-plane directional width of \(P_n\gamma\) equals the
+corresponding width of \(\gamma\), so \(\ell_n\ge c\).
+
+\subsection{Alternating contacts and the endpoint plane}
+The interval version of Wienholtz's theorem \cite[Corollary~3.2]{ghomi}
+gives two parallel supporting planes touched alternately at four
+increasing parameter values. The three consecutive crossings have normal
+coordinate differences of absolute value \(h\), the distance between
+the planes. With their unit normal \(e\),
+\begin{equation}\label{eq:alternation}
+ V(e)\ge3h\ge3 .
+\end{equation}
+Let \(d=\gamma(L)-\gamma(0)\) and choose a unit vector \(v\)
+perpendicular to both \(e\) and \(d\). If \(d\ne0\), put
+\(\Pi=d^\perp\). If \(d=0\), take any two-dimensional plane through the
+origin containing \(v\). For every unit vector \(\tau\in\Pi\), the
+real-valued function \(\gamma\cdot\tau\) has equal endpoint values.
+Partitioning at its minimum and maximum shows that it has total
+variation at least twice its range. Thus
+\begin{equation}\label{eq:plane}
+                   V(\tau)\ge2w_\tau(\gamma)\ge2 .
+\end{equation}
+
+\begin{lemma}\label{lem:perimeter}
+Set \(y=|T\cdot v|\). For every \(0\le t\le1\),
+\[
+ \int_0^L\max(y,t)\,ds\ge J(t):=2\bigl(\sqrt{1-t^2}+t\arcsin t\bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+Let \(D\) be the closed unit disk of \(\Pi\) and let
+\(K_t=\conv(\{-v,v\}\cup tD)\). Its support function at \(z\in\Pi\)
+is \(h_t(z)=\max(|z\cdot v|,t|z|)\). For \(P\) the projection onto
+\(\Pi\), \(h_t(PT)\le\max(y,t)\). For \(t>0\) the boundary of \(K_t\)
+is a rectifiable convex closed curve. Its coordinate in the direction
+of \(z\) runs monotonically between the two support values on each of
+the two joining arcs. Central symmetry then gives
+\[
+  4h_t(z)=\int_{\partial K_t}|z\cdot\tau|\,d\sigma ,
+\]
+where \(\tau\) is the unit tangent and \(\sigma\) is boundary arclength.
+Taking \(z=PT\), exchanging the order of integration and using
+\eqref{eq:plane} gives
+\[
+ \int_0^L h_t(PT)\,ds=\frac14\int_{\partial K_t} V(\tau)\,d\sigma
+       \ge \tfrac12\operatorname{perimeter}(K_t).
+\]
+For \(0<t<1\) this boundary has four tangent segments of length
+\(\sqrt{1-t^2}\) and two arcs on the radius-\(t\) circle, each
+subtending \(2\arcsin t\). Its half-perimeter is \(J(t)\).
+At \(t=1\) the disk itself gives \(J(1)=\pi\). At \(t=0\) the claim
+is \eqref{eq:plane} for \(\tau=v\).
+\end{proof}
+
+\subsection{A pointwise inequality for two projections}
+Let \(x=|T\cdot e|\), \(g(z)=\sqrt{1-z^2}\), and \(n_\pm=Ce\pm Sv\).
+The mean projected speed in the two planes \(n_\pm^\perp\) is
+\[
+ F(x,y)=\tfrac12\bigl(g(Cx+Sy)+g(Cx-Sy)\bigr).
+\]
+Indeed changing the signs of the components only permutes the two
+terms or changes signs inside the even function \(g\). Orthogonality
+gives \(x^2+y^2\le1\). Hence \(|Cx\pm Sy|\le1\), and
+\(\int_0^L F\,ds=(\ell_{n_+}+\ell_{n_-})/2\ge c\).
+
+For \(|z|\le1\) and real \(u\), Cauchy--Schwarz gives
+\(g(z)+uz\le\sqrt{1+u^2}\). Use \(z=Cx\pm Sy\) and \(u=p/C\pm q/S\)
+with the signs paired and take their mean. This gives
+\begin{equation}\label{eq:support}
+                F(x,y)+px+qy\le H(q).
+\end{equation}
+The function \(H\) is convex and even, so the secant slopes \(t_i\)
+are nonnegative and increase weakly. For any \(y\) in the closed unit
+interval, put \(j=\#\{i:t_i\le y\}\). Telescoping gives
+\[
+ \delta\sum_{i=1}^{64}\max(y,t_i)
+ =q_jy+H(Q)-H(q_j).
+\]
+This includes \(j=0\) and \(j=64\). Evaluating \eqref{eq:support} at
+\(q_j\) now yields the pointwise inequality
+\[
+ F(x,y)+px+\delta\sum_{i=1}^{64}\max(y,t_i)\le H(Q).
+\]
+All 64 slopes lie in \((0,5/8)\), as verified in the next section.
+Integrate in arclength and apply \eqref{eq:alternation} and
+Lemma~\ref{lem:perimeter}. It follows that
+\[
+ L H(Q)\ge c+3p+\delta\sum_{i=1}^{64}J(t_i).
+\]
+Since \(J(0)=2\) and \(J'(t)=2\arcsin t\), integrating the first
+four nonzero terms of the arcsine series gives \(J(t)\ge P_8(t)\) on
+this interval. All omitted coefficients are positive. Therefore every
+admissible curve has length at least the same \(D_*\), and taking the
+infimum preserves the lower bound. The strict decimal comparison below
+completes the proof of Theorem~\ref{thm:main}.
+
+\section{Computational verification}
+\subsection{A rational certificate}
+The planar constant in the numerator follows from the caliper formula of Adhikari and Pitman~\cite[\S2]{adhikari}.
+Let \(u\) be the unique positive root of
+\(3u^6+36u^4+16u^2-64=0\), the polynomial obtained from their
+equation \(4(u^2-1)(4+u^2)^2-u^2(u^2-4)^2=0\).
+For \(z=\sqrt{u^2-1}\) their length formula is
+\[
+ c=u+2z-2\arctan z+2\arctan\frac{4-u^2}{4u}.
+\]
+Here \(1<u<2\) and the last arctangent equals
+\(\pi/2-2\arctan(u/2)\).
+The polynomial is increasing for \(u>0\) and has opposite signs at
+\(1.04359010\) and \(1.04359011\). The checker encloses each
+arctangent of a positive argument \(r<1\) between the sums of the
+first 50 and 51 terms of its alternating power series. Propagating the
+root interval gives \(2.27829<c<2.27830\).
+
+For a nonnegative rational \(a/b\), set \(M=10^{14}\) and
+\(k=\lfloor\sqrt{\lfloor aM^2/b\rfloor}\rfloor\), computed using the
+integer square root. Then \([k/M,(k+1)/M]\) encloses \(\sqrt{a/b}\).
+Apply this rule to both radicals at each of the 65 abscissae \(q_i\)
+and average their endpoints to obtain \(h_i^-\le H(q_i)\le h_i^+\).
+For every \(i=1,\ldots,64\) the rational comparison gives
+\[
+ 0<t_i^-:=\frac{h_i^--h_{i-1}^+}{\delta}
+ \le t_i\le\frac{h_i^+-h_{i-1}^-}{\delta}<5/8 .
+\]
+Since \(P_8\) increases there, lower endpoints may be used throughout
+the sum. The rational enclosures give
+\begin{align*}
+ C&>0.90752410436, & h_{64}^+&<2.08578985022,\\
+ \delta\sum_{i=1}^{64} P_8(t_i^-)&>1.08026510324 .
+\end{align*}
+With \(d_0=3.8031044\), the numerator of \(D_*\) minus \(d_0 H(Q)\)
+is consequently greater than
+\begin{align*}
+ 2.27829+3(42/25)(0.90752410436)&+1.08026510324\\
+ {}-d_0(2.08578985022)&=\frac{4045922129}{125000000000000000}>0 .
+\end{align*}
+All terminating decimals in these comparisons are exact rationals.
+
+\subsection{Reproduction}
+The constants \(S,p/C,Q\), the mesh size, and the outward-rounding
+rule specify the whole finite certificate. From the problem directory
+(the parent of \texttt{paper/}), the following commands reproduce the
+rational calculation and the independent interval evaluation.
+\par\smallskip\noindent\begin{minipage}{\linewidth}
+\begin{verbatim}
+python3 slab_lower_bound_certificate.py
+python3 -m venv .venv
+.venv/bin/python -m pip install python-flint==0.9.0 \
+    sympy==1.14.0
+.venv/bin/python check.py
+\end{verbatim}
+\end{minipage}\par\smallskip
+The first program uses only the standard library and compares the
+unrounded rational bounds at the last step. The second uses 216-bit ball
+arithmetic and a trigonometric parametrization of the planar constant.
+It checks all secants, their strict ordering and the final inequality.
+The extreme secants are \(0.0030522671865\ldots\) and
+\(0.6247928583186\ldots\), and the enclosed value of \(D_*\) is
+\(3.803105202497708\ldots\). The program also verifies the polynomial
+identity used for the relaxation below by symbolic cancellation.
+
+The polygonal example in the next section can be checked with the
+standard library by running
+\begin{verbatim}
+python3 projection_measure_certificate.py
+\end{verbatim}
+ In single-process runs with Python 3.14.7, the rational,
+ball-arithmetic, and polygonal checks took about \(0.04\), \(0.40\),
+and \(0.06\) seconds of wall time, respectively, excluding environment
+setup. All three outputs matched the archived transcripts
+\texttt{rational.txt}, \texttt{check.txt}, and \texttt{projections.txt}
+under \texttt{results/}.
+
+\section{Remarks}
+\subsection{What the endpoint inequalities add}
+Consider the relaxed conditions \(\ell_n\ge c\) for all \(n\) and
+\((V(e_1),V(e_2),V(e_3))\ge(3,2,1)\) componentwise in a fixed
+orthonormal basis. An admissible curve permits this choice of axes by
+taking \(e_1=e\) and \(e_2=v\). In the relaxation the least length is
+\[
+                     B=13c/12+3/c=3.7849253860\ldots .
+\]
+Here is a proof of the comparison. For \(t_0=(36-5c^2)/72\), put
+\(\alpha=\sqrt{1-t_0}\) and \(\beta=\sqrt{t_0}\).
+The mean projected speed for the normals
+\((\alpha,\pm\beta,0)\) is the function \(F\) of the proof with
+\(C=\alpha,S=\beta\). It is concave on the unit disk because \(g\) is
+concave, and its evenness in each variable makes it coordinatewise
+nonincreasing in the first quadrant. Jensen's inequality on \(ds/L\)
+and the variation bounds give
+\[
+ c\le L F(V(e_1)/L,V(e_2)/L)
+ \le\tfrac12\sum_{\pm}\sqrt{L^2-(3\alpha\pm2\beta)^2}.
+\]
+For \(a=3\sqrt{1-t}, b=2\sqrt t\), completing the square gives
+\begin{equation}\label{eq:equator}
+ B^2-\left(c^2+a^2+b^2+a^2b^2/c^2\right)
+                 =36(t-t_0)^2/c^2 .
+\end{equation}
+At \(t=t_0\), \(ab\le3<c^2\), so the radicals at \(L=B\)
+are \(c\mp ab/c\). The mean increases strictly with \(L\), proving
+\(L\ge B\).
+
+For attainment, set \(k=\sqrt{B^2-13}\) and give a polygon all eight
+velocities \((\pm3,\pm2,\pm k)\) for time \(1/8\) each. Its length
+is \(B\) and its coordinate variations are \((3,2,k)\) with
+\(1<k<\sqrt{4/3}\). For any nonzero vector \(n\), four times the
+projected length in the plane orthogonal to \(n\) equals
+\[
+  A(n)/|n|,\qquad A(n)=
+       \sum_{i,j=\pm1}\bigl|(3,2i,jk)\times n\bigr|.
+\]
+The inequality \(A(n)\ge 4c|n|\) on the equator \(n_3=0\) follows
+from \eqref{eq:equator} because the radicals at \(L=B\) with
+\(t=n_2^2/|n|^2\) are at least \(c\mp ab/c\), up to permutation.
+For other normals, sign symmetry and homogeneity reduce the first octant
+to three squares by setting a largest component equal to one.
+On each square the polygonal checker recursively subdivides into four
+rectangles. A supporting linear form of the convex homogeneous \(A\)
+at a cell center suffices if it majorizes \(4c|n|\) at all four
+corners, by concavity of their difference. Near equatorial equality it
+instead certifies nonnegative second derivative of \(A(n)/|n|\) in
+the third coordinate down to the equator and uses evenness there.
+With integer interval endpoints scaled by \(10^{12}\), the three
+charts give \(101,4,1\) cells certified by supporting forms, and
+\(23,0,0\) cells certified by convexity. The input interval for \(c\)
+is \([2.27828,2.27831]\). Details of the interval tests and a separate
+analytic treatment appear in the accompanying program and in
+\texttt{SOLUTION.md}, Appendix~A.
+
+In the direction of \((0,k,2)\), the polygon has total variation
+\(2k/\sqrt{4+k^2}<1\) after normalization of the direction vector. Its width
+in that direction is therefore too small for the slab problem. This
+accounts for the gap between the relaxation and Theorem~\ref{thm:main}.
+
+\subsection{The remaining gap}
+A single secant on \([0,Q]\) already gives a lower bound above \(3.7939\)
+with the same \(S,p,Q\), as follows by using \(J(t)\ge2+t^2\) in the
+proof. The 64 secants improve the estimate without an assumption of
+optimality for these parameters. This manuscript is a preprint and has
+not been peer reviewed. The exact free-endpoint minimum remains open.
+Combining Theorem~\ref{thm:main} with the construction of
+\cite[Theorem~1]{bartels} leaves
+\[
+                  3.8031044<m_3<3.905124162243594 .
+\]
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

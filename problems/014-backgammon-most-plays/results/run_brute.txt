@@ -1,0 +1,1 @@
+300 random positions with opponent blots and points (0 where fewer than four 1s can be played): mismatches 0

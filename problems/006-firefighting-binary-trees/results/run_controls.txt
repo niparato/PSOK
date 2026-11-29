@@ -1,0 +1,24 @@
+complete:4 (4 vertices): 3 firefighters cannot win | 0.0s
+complete:4 (4 vertices): 4 firefighters WIN in 1 rounds | 0.0s
+kab:2:3 (5 vertices): 2 firefighters cannot win | 0.0s
+kab:2:3 (5 vertices): 3 firefighters WIN in 3 rounds | 0.0s
+cycle:7 (7 vertices): 2 firefighters cannot win | 0.0s
+cycle:7 (7 vertices): 3 firefighters WIN in 5 rounds | 0.0s
+path:8 (8 vertices): 1 firefighters cannot win | 0.0s
+path:8 (8 vertices): 2 firefighters WIN in 7 rounds | 0.0s
+spider:2,2,2 (7 vertices): 2 firefighters cannot win | 0.0s
+spider:2,2,2 (7 vertices): 3 firefighters WIN in 3 rounds | 0.0s
+spider:2,2,2,2 (9 vertices): 2 firefighters cannot win | 0.0s
+spider:2,2,2,2 (9 vertices): 3 firefighters WIN in 4 rounds | 0.0s
+bin:2 (7 vertices): 1 firefighters cannot win | 0.0s
+bin:2 (7 vertices): 2 firefighters WIN in 6 rounds | 0.0s
+bin:3 (15 vertices): 2 firefighters cannot win | 0.0s
+bin:3 (15 vertices): 3 firefighters WIN in 9 rounds | 0.0s
+B_2 (7 vertices): 1 firefighters cannot win | 0.0s
+B_2 (7 vertices): 2 firefighters WIN in 6 rounds | 0.0s
+B_3 (15 vertices): 2 firefighters cannot win | 0.0s
+B_3 (15 vertices): 3 firefighters WIN in 9 rounds | 0.0s
+B_4 (31 vertices): 2 firefighters cannot win | 0.0s
+B_4 (31 vertices): 3 firefighters WIN in 23 rounds | 0.0s
+bin:3: subgraph 0b1010011111 with i = 3 has every |N_H(W)| >= 2 (so ffn > 2) | 0.0s
+spider:2,2,2: subgraph 0b1111111 with i = 3 has every |N_H(W)| >= 2 (so ffn > 2) | 0.0s

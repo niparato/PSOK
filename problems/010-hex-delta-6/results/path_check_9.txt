@@ -1,0 +1,25 @@
+source blob 01c24645eaaa86951964b3d3fa15285319cb742d (check_hex.cpp, LF)
+build: MSVC 19.44.35227 x64 /std:c++20 /O2 /EHsc /arch:AVX2
+binary SHA-256 719a52ec689444fd88a90c67ff9dfc9d97880666ccde54a414fd042a7796b1cf
+command: check_delta.exe 9
+ordinary 6x6 cap=9 table=2^20 threads=1
+minimal paths <= 9: 848
+opening (0,0): BLOCKED
+opening (0,1): BLOCKED
+opening (0,2): BLOCKED
+opening (0,3): BLOCKED
+opening (0,4): BLOCKED
+opening (0,5): BLOCKED
+opening (1,0): BLOCKED
+opening (1,1): BLOCKED
+opening (1,2): BLOCKED
+opening (1,3): BLOCKED
+opening (1,4): BLOCKED
+opening (1,5): BLOCKED
+opening (2,0): BLOCKED
+opening (2,1): BLOCKED
+opening (2,2): BLOCKED
+opening (2,3): BLOCKED
+opening (2,4): BLOCKED
+opening (2,5): BLOCKED
+exit=0 elapsed=0.4s

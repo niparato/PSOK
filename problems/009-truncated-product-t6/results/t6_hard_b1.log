@@ -1,0 +1,6 @@
+u 8 v 8 UNSAT 28.6s (refuted pairs used 102, banned combinations 22440)
+u 2 v 2 UNSAT 450.0s (refuted pairs used 102, banned combinations 22440)
+u 5 v 5 UNSAT 526.9s (refuted pairs used 102, banned combinations 22440)
+u 4 v 4 UNSAT 557.7s (refuted pairs used 102, banned combinations 22440)
+u 1 v 1 UNSAT 583.4s (refuted pairs used 102, banned combinations 22440)
+u 1 v 9 UNSAT 620.7s (refuted pairs used 102, banned combinations 22440)

@@ -1,0 +1,1 @@
+Verified with rational arithmetic: m_3 > 3.8031044 > 3.8031.

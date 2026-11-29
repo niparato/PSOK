@@ -1,0 +1,33 @@
+bin:3: subgraph 0b1010011111 with i = 3 has every |N_H(W)| >= 2 (so ffn > 2) | 0.0s
+bin:3: no induced subgraph certifies ffn > 3 by Lemma 1.1 | 0.1s
+  certificate: H = (()((())(()))) (7 vertices), sizes i = [3]
+  certificate: H = (()((()())(()()))) (9 vertices), sizes i = [4]
+  certificate: H = ((())((())(()()))) (9 vertices), sizes i = [4]
+  certificate: H = ((())((()())(()()))) (10 vertices), sizes i = [4, 5]
+  certificate: H = (((()))((()())(()()))) (11 vertices), sizes i = [5]
+B_3, m = 2: 80 subtrees checked, 10 certify ffn > 2 by Lemma 1.1
+B_3, m = 3: 80 subtrees checked, 0 certify ffn > 3 by Lemma 1.1
+  certificate: H = (()((())(()))) (7 vertices), sizes i = [3]
+  certificate: H = (()((()())(()()))) (9 vertices), sizes i = [4]
+  certificate: H = ((())((())(()()))) (9 vertices), sizes i = [4]
+  certificate: H = ((())((()())(()()))) (10 vertices), sizes i = [4, 5]
+  certificate: H = (((()))((()())(()()))) (11 vertices), sizes i = [5]
+B_4, m = 2: 2358 subtrees checked, 1488 certify ffn > 2 by Lemma 1.1
+B_4, m = 3: 2358 subtrees checked, 0 certify ffn > 3 by Lemma 1.1
+  certificate: H = (()((())(()))) (7 vertices), sizes i = [3]
+  certificate: H = (()((()())(()()))) (9 vertices), sizes i = [4]
+  certificate: H = ((())((())(()()))) (9 vertices), sizes i = [4]
+  certificate: H = ((())((()())(()()))) (10 vertices), sizes i = [4, 5]
+  certificate: H = (((()))((()())(()()))) (11 vertices), sizes i = [5]
+B_5, m = 2: 2600418 subtrees checked, 2574563 certify ffn > 2 by Lemma 1.1
+  height 1: 1 rooted subtrees
+  height 2: 3 rooted subtrees
+  height 3: 10 rooted subtrees
+  height 4: 66 rooted subtrees
+  height 5: 2278 rooted subtrees
+  certificate: H = (((((()))((()))))((((()())(()()))((()())(()())))(((()())(()()))((()())(()()))))) (40 vertices), sizes i = [19]
+  certificate: H = (((((()))(()())))((((()())(()()))((()())(()())))(((()())(()()))((()())(()()))))) (40 vertices), sizes i = [19]
+  certificate: H = ((((()())(()())))((((()())(()()))((()())(()())))(((()())(()()))((()())(()()))))) (40 vertices), sizes i = [19]
+  certificate: H = (((((()())(()()))((()())(()())))(((()())(()()))((()())(()()))))((((()())(()()))((()())(()())))(((()())(()()))((()())(()()))))) (63 vertices), sizes i = [19, 42]
+  height 6: 2598060 rooted subtrees
+B_5, m = 3: 2600418 subtrees checked, 4 certify ffn > 3 by Lemma 1.1

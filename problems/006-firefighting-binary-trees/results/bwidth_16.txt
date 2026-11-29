@@ -1,0 +1,16 @@
+B_1 (3 vertices): boundary-width 1 at sizes [1, 2]; pathwidth 1 -> Lemma 1.1 gives ffn >= 2 = upper bound | 0.0s
+B_2 (7 vertices): boundary-width 1 at sizes [1, 2, 3, 4, 5, 6]; pathwidth 1 -> Lemma 1.1 gives ffn >= 2 = upper bound | 0.0s
+B_3 (15 vertices): boundary-width 2 at sizes [4, 5, 9, 10]; pathwidth 2 -> Lemma 1.1 gives ffn >= 3 = upper bound | 0.0s
+B_4 (31 vertices): boundary-width 2 at sizes [4, 5, 8, 9, 10, 11, 12, 13]; pathwidth 2 -> Lemma 1.1 gives ffn >= 3 = upper bound | 0.0s
+B_5 (63 vertices): boundary-width 3 at sizes [19, 42]; pathwidth 3 -> Lemma 1.1 gives ffn >= 4 = upper bound | 0.0s
+B_6 (127 vertices): boundary-width 3 at sizes [19, 25, 35, 39, 40, 41, 42, 43]; pathwidth 3 -> Lemma 1.1 gives ffn >= 4 = upper bound | 0.0s
+B_7 (255 vertices): boundary-width 3 at sizes [19, 25, 35, 39, 40, 41, 42, 43]; pathwidth 4 | 0.0s
+B_8 (511 vertices): boundary-width 4 at sizes [166, 167, 168, 169, 179, 201, 211, 212]; pathwidth 4 -> Lemma 1.1 gives ffn >= 5 = upper bound | 0.0s
+B_9 (1023 vertices): boundary-width 4 at sizes [166, 167, 168, 169, 178, 179, 200, 201]; pathwidth 5 | 0.0s
+B_10 (2047 vertices): boundary-width 5 at sizes [677, 678, 679, 852, 853, 1190, 1191, 1364]; pathwidth 5 -> Lemma 1.1 gives ffn >= 6 = upper bound | 0.0s
+B_11 (4095 vertices): boundary-width 5 at sizes [677, 678, 679, 723, 807, 851, 852, 853]; pathwidth 6 | 0.0s
+B_12 (8191 vertices): boundary-width 6 at sizes [2725, 3413, 4773, 5461]; pathwidth 6 -> Lemma 1.1 gives ffn >= 7 = upper bound | 0.1s
+B_13 (16383 vertices): boundary-width 6 at sizes [2724, 2725, 3412, 3413, 4772, 4773, 4946, 4947]; pathwidth 7 | 0.5s
+B_14 (32767 vertices): boundary-width 6 at sizes [2724, 2725, 3412, 3413, 4772, 4773, 4946, 4947]; pathwidth 7 | 1.9s
+B_15 (65535 vertices): boundary-width 7 at sizes [19107, 19795, 21155, 21329, 21667, 21711, 21805, 21835]; pathwidth 8 | 7.9s
+B_16 (131071 vertices): boundary-width 7 at sizes [19107, 19795, 21155, 21329, 21667, 21711, 21795, 21805]; pathwidth 8 | 30.4s

@@ -1,0 +1,61 @@
+$ rank_sat.py trunc 4 8
+trunc N=4 dims=(4, 4, 4) r=8: vars 1275 clauses 4035 -> SAT in 0.1s
+  check by expansion: True; nonzero terms 8
+   1111 1001 0001
+   1110 1100 0100
+   1010 0010 0010
+   1000 1000 1101
+   0111 0001 0001
+   0110 1010 0111
+   0100 1110 0110
+   0010 0110 0101
+$ rank_sat.py trunc 4 7 0 B
+symmetry case B: a_0 = b_1 = e_3
+trunc N=4 dims=(4, 4, 4) r=7: vars 1080 clauses 3436 -> UNSAT in 0.0s
+$ rank_cms.py trunc 5 11 0 B
+trunc N=5 r=11 sym=B: vars 1943 xors 125 -> SAT in 0.3s (cryptominisat, 1 threads)
+  check by expansion: True; nonzero terms 11
+   00001 10000 00001
+   10000 00001 00001
+   11110 11000 01010
+   11000 11110 00010
+   10110 10000 11110
+   10100 10100 00110
+   01100 01000 01111
+   01000 01010 00011
+   00110 10000 10110
+   00100 01100 00111
+   00010 01000 01011
+$ rank_cms.py trunc 5 10 0 B
+trunc N=5 r=10 sym=B: vars 1762 xors 125 -> UNSAT in 74.8s (cryptominisat, 1 threads)
+$ rank_cms.py trunccut 5 9 0 -
+trunccut N=5 r=9 sym=None: vars 1093 xors 80 -> SAT in 1.4s (cryptominisat, 1 threads)
+  check by expansion: True; nonzero terms 9
+   1111 1001 00010
+   1110 1110 00100
+   1010 1100 01100
+   1000 1000 11010
+   0111 0001 00011
+   0110 1010 01110
+   0100 0010 01000
+   0011 0101 00001
+   0010 0110 01011
+$ drat_check.py trunccut 5 8 t5cut_r8
+trunccut N=5 r=8 sym=None: CaDiCaL UNSAT in 114.5s
+  proof: 4088504 lines
+  drat-trim: ['s VERIFIED'] in 124.4s
+$ rank_cms.py trunccut 6 12 0 -
+trunccut N=6 r=12 sym=None: vars 2479 xors 150 -> SAT in 437.3s (cryptominisat, 1 threads)
+  check by expansion: True; nonzero terms 12
+   11111 10001 011010
+   11010 01110 001000
+   10111 11001 011000
+   10010 10010 001100
+   10000 10000 101110
+   01111 00001 011011
+   01110 10010 001010
+   01110 00100 001100
+   00111 01001 011001
+   00110 01100 000101
+   00100 00110 001011
+   00010 01010 001110

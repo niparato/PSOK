@@ -1,0 +1,1 @@
+box:c11:c11: 121 vertices, c_SA = 3 | 72.6s

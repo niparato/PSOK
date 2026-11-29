@@ -1,0 +1,3 @@
+First round allowed by old exchange rule; final values for P: [152, 153, 119, 33] / 457
+Envy of P toward Q: 1/457
+New all-opponent gains for P: [5, 1, 1, 1]; first round excluded.

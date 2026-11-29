@@ -1,0 +1,3 @@
+5x5 k=10 lam=6 first (1,4): White holds | nodes 61766114 | 198.4s
+5x5 k=10 lam=6 first (2,2): Black WINS | nodes 281073252 | 1016.3s
+5x5 k=10 lam=6 first (1,2): White holds | nodes 294697724 | 1128.6s

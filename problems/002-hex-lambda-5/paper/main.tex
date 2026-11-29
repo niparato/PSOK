@@ -1,0 +1,97 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\raggedbottom
+\hypersetup{pdftitle={A six-cell winning path in five-by-five Hex},pdfauthor={PSOK contributors}}
+\title{A six-cell winning path in five-by-five Hex}
+\author{PSOK contributors}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+The least path length Black can guarantee in Campbell's length-limited game on the $5\times5$
+board is $\lambda(5)=6$. A 242-entry strategy from the centre makes its first connection by
+Black's eighth placement; every simple crossing then has at most six cells. A separate search
+over 106 minimal short crossings rules out all 24 other openings and a seven-placement
+guarantee.
+\end{abstract}
+
+\section{Introduction}
+In Campbell's $\mathrm{Hex}(n,L)$ \cite[Sec.~2]{campbell}, Black seeks a top-to-bottom path of
+at most $L$ black cells, endpoints included. White seeks to prevent it. A long crossing alone
+does not end the length-limited game while a short crossing is still possible. Write
+$\lambda(n)$ for the least winning $L$. Theorem~4 of \cite{campbell} gives $\lambda(n)>n$ for
+$n\ge4$; Remark~5 reports an upper bound of seven at $n=5$. Conjecture~19 predicts seven, also
+the value claimed in \cite[Theorem~A]{cps}. In contrast, the minimum worst-case number of
+placements for an ordinary Hex win is $\delta(5)=7$ \cite[Appendix~E, Problem~E.4]{ht}. We
+separate these objectives by certifying a short path, not merely a quick connection.
+
+\section{Main result}
+Use cells $5r+c$, $0\le r,c<5$, with steps $\pm(1,0),\pm(0,1),\pm(1,-1)$. Players alternately
+occupy one empty cell permanently, Black first, without a swap. Black joins rows 0 and 4;
+White joins columns 0 and 4.
+\begin{theorem}
+$\lambda(5)=6$. From cell 12 Black can force first connection by the eighth black move with
+every simple crossing of length at most six. No opening forces even an eventual
+six-cell-or-shorter crossing by move seven; no noncentral opening forces one at any deadline.
+\end{theorem}
+
+\section{Proof}
+Campbell's lower bound excludes five. For the upper bound use the last row of
+\path{strategy.json} as the root. The first integer of a row is Black's cell; the other
+integers are indices of alternative continuations. The support of a row is its cell together
+with the union of its child supports. The checker visits each continuation with the black
+stones on that particular branch. It checks integer types, index descent, legal unused cells,
+the centre opening and depth at most eight. From every occupied top cell it extends a path
+along every occupied neighbour not already on it, recording its length whenever it reaches the
+bottom (and continuing the walk). Every simple crossing occurs by following its successive
+vertices. Internal rows must have no crossing; leaves must connect, with maximum recorded
+length at most six.
+
+There is no need to store a branch for every White history. Initially the root support is free
+of White. At every internal row the checker finds that the intersection of \emph{all} child
+supports is empty. Some child therefore avoids White's new stone, and it avoids earlier ones
+because its support lies inside the parent's. Inductively Black can follow a legal
+continuation after every reply. Decreasing indices force a leaf. A prior White crossing would
+bar the Black crossing by planarity. In particular the strategy works if one requires a short
+crossing at first connection, or even if every inclusion-minimal connecting set there must be
+short: such a set contains a simple crossing and cannot properly contain it.
+
+For the exclusions use the weaker, eventual-crossing objective. From each top cell enumerate
+simple paths of length at most six, stopping at the first bottom cell. Every short crossing
+contains such a prefix. Discarding duplicates and proper supersets leaves 48 five-cell and 58
+six-cell masks. Completing any one suffices and at least one is necessary. With $r$ black
+moves left, discard masks hit by White or missing more than $r$ cells. A completed mask wins.
+Otherwise branch on every empty cell, taking OR at Black and AND at White, decrementing $r$
+only on Black turns. An OR witness or AND counterexample suffices; each move fills a cell.
+
+One further losing test is exact. Give each feasible mask missing $j$ cells weight $64/2^j$.
+An empty cell's score is the sum of weights needing it. Before a White turn, if total weight
+is below 64, occupying a maximum-score cell removes its score $M$. No other score increases;
+Black can gain at most $M$ by doubling weights on the masks it advances. Trimming infeasible
+masks only decreases weight. Thus White can keep the total below the completion weight 64.
+Before a Black turn a total below 32 also suffices. The search finds losses for all noncentral
+openings at 13 moves (all Black can play on 25 cells) and for the centre at seven. Shortening
+the deadline cannot turn any such loss into a win.
+
+\section{Computational verification}
+From the problem directory, run the strategy replay and the independent loss search respectively:
+\begin{verbatim}
+python3 verify.py
+node check_losses.js
+\end{verbatim}
+Compare \path{results/strategy.txt} (242 entries) and \path{results/d1_losses.txt} (25
+openings). The replay proves the upper bound without relying on the program that discovered
+the strategy.
+
+\section{Remarks}
+In \cite[Lemma~5]{cps}, after blue $(3,3)$, red $(1,1)$, blue $(3,2)$ (one-based coordinates),
+either $(3,1)$ or $(4,1)$ completes the left connection. Blocking a preselected cell misses
+the adaptive reply. Only the full-board certificate proves the bound; other board sizes are
+not addressed. This manuscript has not been peer reviewed.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

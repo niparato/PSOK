@@ -1,0 +1,29 @@
+B_2: 2 firefighters WIN in 6 rounds (19 states, sym=false) | 0.0s
+B_3: 2 firefighters cannot win (41 states, sym=false) | 0.0s
+B_3: 3 firefighters WIN in 9 rounds (621 states, sym=false) | 0.0s
+B_3: 3 firefighters WIN in 9 rounds (71 states, sym=true) | 0.0s
+B_4: 2 firefighters cannot win (7 states, sym=true) | 0.0s
+B_4: 3 firefighters WIN in 23 rounds (689 states, sym=true) | 2.7s
+  round 1: 3 new, 4 seen, 0.3s
+  round 2: 10 new, 14 seen, 1.2s
+  round 3: 11 new, 25 seen, 5.4s
+  round 4: 20 new, 45 seen, 11.7s
+  round 5: 29 new, 74 seen, 22.9s
+  round 6: 44 new, 118 seen, 36.6s
+  round 7: 32 new, 150 seen, 50.6s
+  round 8: 44 new, 194 seen, 57.1s
+  round 9: 45 new, 239 seen, 65.6s
+  round 10: 64 new, 303 seen, 73.7s
+  round 11: 55 new, 358 seen, 104.8s
+  round 12: 67 new, 425 seen, 126.8s
+  round 13: 95 new, 520 seen, 154.7s
+  round 14: 76 new, 596 seen, 200.3s
+  round 15: 39 new, 635 seen, 236.5s
+  round 16: 91 new, 726 seen, 250.9s
+  round 17: 40 new, 766 seen, 282.8s
+  round 18: 75 new, 841 seen, 295.6s
+  round 19: 161 new, 1002 seen, 321.3s
+  round 20: 69 new, 1071 seen, 379.3s
+  round 21: 60 new, 1131 seen, 402.2s
+  round 22: 0 new, 1131 seen, 424.6s
+B_5: 3 firefighters cannot win (1131 states, sym=true) | 424.6s

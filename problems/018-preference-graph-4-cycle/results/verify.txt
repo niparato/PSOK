@@ -1,0 +1,9 @@
+4x5 (page): {'size': '4x5', 'strict': True, 'strongly_connected': True, 'directed_4_cycles': 0, 'sinks': 0} -> COUNTEREXAMPLE
+ex_4x5_strong.json: {'size': '4x5', 'strict': True, 'strongly_connected': True, 'directed_4_cycles': 0, 'sinks': 0} -> COUNTEREXAMPLE
+ex_3x8_strong.json: {'size': '3x8', 'strict': True, 'strongly_connected': True, 'directed_4_cycles': 0, 'sinks': 0} -> COUNTEREXAMPLE
+4x5 + copy of row 0 = 5x5: {'size': '5x5', 'strict': True, 'strongly_connected': True, 'directed_4_cycles': 0, 'sinks': 0} -> COUNTEREXAMPLE
+4x5 + copy of column 2 = 4x6: {'size': '4x6', 'strict': True, 'strongly_connected': True, 'directed_4_cycles': 0, 'sinks': 0} -> COUNTEREXAMPLE
+4x5 + 3 row copies + 3 column copies = 7x8: {'size': '7x8', 'strict': True, 'strongly_connected': True, 'directed_4_cycles': 0, 'sinks': 0} -> COUNTEREXAMPLE
+transpose = 5x4: {'size': '5x4', 'strict': True, 'strongly_connected': True, 'directed_4_cycles': 0, 'sinks': 0} -> COUNTEREXAMPLE
+matching pennies: {'size': '2x2', 'strict': True, 'strongly_connected': True, 'directed_4_cycles': 1, 'sinks': 0} -> not a counterexample
+Shapley 3x3: {'size': '3x3', 'strict': True, 'strongly_connected': False, 'directed_4_cycles': 0, 'sinks': 0} -> not a counterexample

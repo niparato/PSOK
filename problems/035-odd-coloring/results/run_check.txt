@@ -1,0 +1,4 @@
+PASS four-colour ordinary/fixed-end path tables, four-internal-vertex reductions, rooted cycles, parity at equality
+PASS adjacent centres: all 218 labelled arm partitions with/without shared triangle; all boundary-colour restrictions
+PASS integer charge >=32 for all degrees and exactly the U,T,W branch equality types
+PASS example: mad=32/13, induced C5 absent, 8191 nonempty vertex subsets

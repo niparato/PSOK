@@ -1,0 +1,151 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Stotting separates two connectivity games},pdfauthor={PSOK contributors}}
+\newtheorem{theorem}{Theorem}
+\title{Stotting separates two connectivity games}
+\author{PSOK contributors}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+On a graph whose edges partition into two spanning trees, ordinary
+second-player Maker can claim a spanning tree. We show that if there
+are at least four vertices, Breaker can prevent this by choosing the
+order of play before each round. The smallest simple example is $K_4$.
+With only five free edges and three Maker components, the proof reduces
+to five possible distributions of edges between components.
+\end{abstract}
+
+\section{Introduction}
+In the unbiased Maker--Breaker game of Carmesin and Mogge~\cite{cm},
+each player takes one free element per round. In ordinary play Breaker
+moves first in every round. In \emph{stotting} play Breaker decides,
+\emph{before} either move of each round, which player goes first. Maker
+wins on claiming a winning set. A stotting Maker win implies an ordinary
+Maker win, since Breaker may always choose to go first. The converse
+need not hold; Section 3 of~\cite{cm} asks whether it fails for a
+natural game.
+
+Consider Lehman's connectivity game~\cite{lehman}: the elements are edges, and the
+winning sets are spanning trees. The ordinary Maker strategy uses a pair
+of edge-disjoint spanning trees. In the related Waiter--Client game,
+stotting Waiter wins the matroid spanning game given two disjoint spanning
+sets~\cite[Proposition 2.2]{cm}. For Maker, even a partition into two
+spanning trees does not suffice once Breaker controls the order.
+
+\section{Main result}
+\begin{theorem}
+Let $G$ be a finite graph on $n\ge4$ vertices whose edge set is the
+disjoint union of two spanning trees. Parallel edges are allowed. In the
+unbiased connectivity game on $G$, ordinary Maker wins playing second,
+but stotting Breaker wins.
+\end{theorem}
+Call such a graph \emph{tight}. Tightness requires a partition, not just
+$2(n-1)$ edges. For example, on vertices $a,b,c,d$ the path $ab,bc,cd$
+and its complement $ac,ad,bd$ partition $K_4$ into two trees.
+
+\section{Proof}
+\paragraph{Ordinary play.}
+Contract Maker's claimed edges and delete Breaker's. Keep the remaining
+edges partitioned into two spanning trees of the quotient. When Breaker
+takes an edge in one tree it leaves a cut between two components. The
+other tree contains an edge across this cut. Maker takes and contracts
+that edge. This joins the first tree's components and contracts an edge
+of the second tree, giving two disjoint spanning trees again. After
+$n-1$ rounds the quotient has one vertex, so Maker spans.
+
+\paragraph{An edge Breaker can reserve.}
+There are precisely $n-1$ Maker moves on a tight board. If Maker ever
+creates a cycle, even one of length two, the final set cannot be a tree.
+Call a free edge with both ends in one Maker component a \emph{trap}.
+Once present, it stays internal. If it is free before the last order
+choice, Breaker can reserve it: take any other edge on each earlier
+Breaker move. There is another such edge since the final round is still
+to come. If Maker does not take the trap voluntarily, Breaker goes first
+in the final round and leaves it to Maker. The timing matters: finding
+an internal edge after the last order has been chosen need not help.
+
+\paragraph{Forcing a trap or isolating a component.}
+Let Maker play first through round $n-3$, reserving a trap if one occurs;
+in its absence the earlier Breaker replies are arbitrary. Just after
+Maker's move in round $n-3$, an acyclic Maker has three components.
+Only $n-4$ Breaker moves have been played, leaving five free edges. If
+there is no trap, every free edge joins two components. Up to relabeling,
+the three pair counts have the following possibilities; they are all
+the partitions of five into at most three parts.
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Counts & Breaker's reply in round $n-3$ \\
+\midrule
+$(5,0,0)$ & A component is already isolated.\\
+$(4,1,0)$ & Take the singleton to isolate a component.\\
+$(3,2,0)$ & Take an edge from the triple to leave $(2,2,0)$.\\
+$(2,2,1)$ & Take the singleton to leave $(2,2,0)$.\\
+$(3,1,1)$ & Take one singleton, then go first and take the other.\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the last line Breaker cuts off the component opposite the triple.
+From $(2,2,0)$ instead let Maker go first in the next round. Whichever
+pair Maker uses, the other edge of that pair becomes a trap before the
+last order choice. This proves the stotting claim for all $n$ without
+any game-tree computation.
+
+On $K_4$ the strategy can be read off directly. Let Maker go first and
+answer $ab$ by $cd$. By swapping endpoints, Maker's next edge may be
+taken as $ac$. Answer by $ad$, then take $bd$ first in the final round.
+Maker is left with $bc$, closing a triangle rather than reaching $d$.
+
+\newpage
+\section{Computational verification}
+The five cases above are a hand-checkable strategy certificate. As a
+separate finite check, \path{check.py} lists every connected
+$(n-1)$-edge subset for the spanning-tree objective, or every vertex
+triple for the triangle objective on a complete graph. A state records
+both claimed sets and the phase (new round or specified second player).
+A Maker set containing a target wins; if every target meets Breaker,
+Maker loses. Otherwise try every free element, even if it lies in no
+surviving target. A Maker node is a disjunction and a Breaker node a
+conjunction. At a stotting round boundary Maker must win under both
+orders; ordinary play tests only Breaker first. Every edge claim shrinks
+the free set, so induction proves the recursion exhaustive; caching
+states and stopping at a decisive child do not change its value.
+
+From the repository root run
+\begin{verbatim}
+cd problems/007-stotting-connectivity
+python3 check.py
+cargo build --release
+sh connectivity.sh
+sh natural.sh
+python3 random_tight.py target/release/stott 5 8 12 1
+\end{verbatim}
+The Python results in \path{results/run_check.txt} separate ordinary and
+stotting play on $K_4$ for connectivity and $K_5$ for triangles; Maker
+wins both versions on $K_5$ for connectivity and $K_6$ for triangles.
+The Rust solver in \path{src/main.rs} also checks named larger boards.
+The seeded experiment draws twelve unions of disjoint labeled trees at
+each size $5,6,7,8$. All 48 draws separate the games. With one extra
+edge, 34 of the 36 draws at sizes 6 through 8 still separate them
+(\path{results/run_random_tight.txt}). These are samples with possible
+repetitions, not an enumeration of graphs.
+
+\section{Remarks}
+The theorem permits an adaptive order. For example, take the two trees
+$ab,ac_1,ad$ and $ac_2,bc,cd$ with parallel $ac$ edges. If Breaker lets
+Maker go first except in the last round, Maker opens $ab$. The counts
+are now $(3,1,1)$: three edges from the $ab$ component to $c$, and two
+single exits from $d$. After Breaker's reply Maker takes a remaining
+exit from $d$. Every edge still free crosses the last cut, so Maker
+wins. The ability to switch earlier is therefore substantive. We do not
+compare threshold biases or characterize non-tight boards. This result
+has not been peer reviewed.
+
+\raggedright
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

@@ -1,0 +1,5 @@
+d=5 i=19 k=2: 115 sums, neither i nor i-n present
+d=8 i=166 k=3: 1140 sums, neither i nor i-n present
+d=10 i=677 k=4: 6385 sums, neither i nor i-n present
+d=12 i=2725 k=5: 32486 sums, neither i nor i-n present
+d=15 i=43689 k=6: 275031 sums, neither i nor i-n present

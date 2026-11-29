@@ -1,0 +1,164 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[margin=1.04in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A density bound for six-list-coloring squares of graphs of maximum degree four},pdfauthor={PSOK contributors}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\DeclareMathOperator{\mad}{mad}
+\newcommand{\sq}{G^2}
+\newcommand{\set}[1]{\{#1\}}
+\title{A density bound for six-list-coloring squares of graphs of maximum degree four}
+\author{PSOK contributors}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove that the square of every finite simple graph of maximum degree at most four and maximum average degree at most $42/17$ is six-list-colorable. This extends the girth-free sufficient condition $\mad(G)<22/9$ of Cranston, Erman and Škrekovski, including the new endpoint. The proof extends partial list colorings along paths with one or two internal vertices of degree two, allowing different paths to have the same endpoints. A discharging argument gives a positive surplus in each component of an auxiliary graph even at equality. An independent enumeration checks the list bounds on 13,567 local boundary configurations.
+\end{abstract}
+
+\section{Introduction}
+A proper list coloring of a graph $H$ assigns to each vertex $v$ a color in its prescribed list $L(v)$ so that adjacent vertices receive distinct colors. The least $k$ for which every assignment of lists of size $k$ admits such a coloring is the list chromatic number $\chi_\ell(H)$. The square $G^2$ has vertex set $V(G)$ and joins distinct vertices whose distance in $G$ is at most two. Thus a list coloring of $G^2$ assigns distinct colors also to any two neighbors of one vertex. Throughout, graphs are finite, simple and undirected. We write $d(v)$ for degree in $G$, $\Delta(G)$ for maximum degree, and use
+\[
+ \mad(G)=\max_{\substack{H\subseteq G\\|V(H)|>0}}
+                     \frac{2|E(H)|}{|V(H)|}
+\]
+for the maximum average degree of a nonempty graph.
+
+For $\Delta(G)\le4$, Cranston, Erman and Škrekovski proved $\chi_\ell(G^2)\le6$ under $\mad(G)<22/9$ \cite[Lemma 2.2, p.~91]{ces}. Although their paper treats planar consequences, this lemma allows general graphs. For subcubic graphs, Dvořák, Škrekovski and Tancer already proved the six-list conclusion for $\mad(G)<5/2$ \cite{dst}. At maximum degree four, La and Montassier obtained it for $\mad(G)<5/2$ and girth at least ten, and observed that girth nine suffices \cite[Theorem 7 and closing remarks in the preprint]{lm}.
+
+We extend the first of these bounds to $\mad(G)\le42/17$ with no girth assumption. The increase in the numerical density parameter is $4/153$. The local configuration at a degree-three vertex in Lemma~\ref{lem:three} and the four-arm configuration in Lemma~\ref{lem:four} are related to Lemmas 17 and 19 of the preprint of La and Montassier \cite{lm}. Identifications among the far endpoints of the arms require attention when the graph has short cycles.
+
+\section{Main result}
+\begin{theorem}\label{thm:main}
+Let $G$ be a nonempty graph with $\Delta(G)\le4$ and $\mad(G)\le42/17$. For every assignment of lists $L(v)$ of size at least six, there is a map $\varphi$ with $\varphi(v)\in L(v)$ such that $\varphi(u)\ne\varphi(v)$ whenever $1\le d_G(u,v)\le2$.
+\end{theorem}
+The empty graph has the same coloring conclusion vacuously. In particular, at $\Delta(G)=4$ one obtains an ordinary two-distance coloring with at most $\Delta(G)+2$ colors by using the same list at all vertices.
+
+The interval added to the hypothesis of \cite[Lemma 2.2]{ces} is attained by graphs of maximum degree four. For an example, take three vertices $A,B,C$ and join each pair by two internally disjoint paths, also disjoint internally from the other paths. Use lengths $(2,3)$ for $AB$ and $BC$, and $(3,3)$ for $CA$. The resulting graph has 13 vertices, 16 edges and girth five. To compute its maximum average degree, take a subgraph of average degree greater than two and iteratively remove vertices of degree at most one. This only increases the average. In the remaining subgraph every path with an internal vertex present is present in full. At most two branch vertices support only a cycle, so a subgraph of average degree greater than two has all three. Omitting a whole path of length $s$ removes $s$ edges and $s-1$ vertices, whose ratio is at least $3/2>16/13$. Hence such omissions cannot raise the edge-to-vertex ratio above $16/13$. The whole graph realizes
+\[
+ \frac{22}{9}<\mad(G)=\frac{32}{13}<\frac{42}{17}.
+\]
+
+\section{Proof}
+Take a counterexample $(G,L)$ to Theorem~\ref{thm:main} with the fewest vertices, trimming lists to six colors. Deleting vertices preserves the degree and density bounds. Thus the square of every proper induced subgraph is colorable from its lists. We may assume $G$ connected. An isolated vertex or leaf can be deleted and restored, since deleting it preserves square adjacencies on the remaining vertices and it sees at most four of them. Here two vertices \emph{see} each other if they are adjacent in $G^2$. A cycle has square of maximum degree at most four and admits a greedy coloring. It follows that $\delta(G)\ge2$ and that some vertex is a \emph{branch vertex}, of degree three or four.
+
+\subsection{Extending a partial coloring}
+Deleting a set $D$ preserves all square adjacencies on its complement if each vertex of $D$ has at most one neighbor outside $D$. If we delete just a degree-two vertex $x$ with neighbors $p,q$, the only lost conflict among the remaining vertices can be $pq$. Erasing the color of $p$ before extending restores a proper partial coloring of $G^2$. For any vertex $v$ we have
+\begin{equation}\label{eq:degree}
+ d_{G^2}(v)\le\sum_{u\in N_G(v)}d(u).
+\end{equation}
+
+\begin{lemma}\label{lem:extend}
+Suppose that a proper partial coloring of $G^2$ leaves precisely $S$ uncolored and $d_{G^2}(s)\le6$ for every $s\in S$. If $H=G^2[S]$ is 2-connected and nonregular, the coloring extends.
+\end{lemma}
+\begin{proof}
+A vertex $s$ sees at most $6-d_H(s)$ colored vertices. Trim its available list to $d_H(s)$ colors. There is an edge $pq$ with $d_H(p)>d_H(q)$, so $p$ has a color outside the list of $q$. Give $p$ that color. In $H-p$ every list still has size at least the residual degree, and $q$ has a spare color. The graph $H-p$ is connected. Color along a spanning tree rooted at $q$, children before parents. Each nonroot has an uncolored parent when colored, and the root has its spare color.
+\end{proof}
+
+The components induced by the degree-two vertices are paths, since a cycle component would be all of $G$. A path of $i$ such vertices together with its incident branch vertices is an \emph{$i$-thread}. Its ends may initially coincide. A direct edge between branch vertices is a 0-thread. Distinct threads have disjoint interiors.
+
+There is no thread with at least three internal vertices. Delete the first two internal vertices $y,x$ from one end. By \eqref{eq:degree}, $y$ has square degree at most six and $x$ at most four. Color $y$ first and then $x$, using that $x$ was uncolored when $y$ was restored. Similarly, a 2-thread incident with a degree-three vertex can be deleted internally and restored. Its nearer internal vertex has square degree at most five, the other at most six, so restore the latter first. In both cases deletion preserves all external square adjacencies.
+
+Hence a 2-thread has degree-four ends. If its ends coincide, its two internal vertices form a triangle with the common end. After their deletion each sees at most three external vertices, so both can be restored. Two 2-threads cannot join the same pair of ends either. Delete their four internal vertices. In the square these induce $C_4$, since two of them see each other exactly when consecutive on a thread or adjacent to the same end. Even a direct edge between the two ends creates no diagonal. Each has square degree at most six and hence a remaining list of size at least two. An even cycle is two-list-colorable. Indeed, trim the lists to size two. Identical lists permit alternation. For differing lists, start at a vertex with a color outside an adjacent vertex's list, and color around the cycle to finish at that neighbor. A 1-thread with coincident ends is excluded by simplicity. We call 1-threads \emph{short} and 2-threads \emph{long}.
+
+\subsection{Short threads between degree-three vertices}
+Let $J$ have all degree-three vertices, with one edge for each short thread between two of them. If there were two such threads between $u,v$, delete the middle vertex of one. The other still forces distinct colors at $u,v$. For the deleted vertex, the midpoint of the other thread is counted twice in \eqref{eq:degree}. The deleted vertex thus sees at most five vertices and can be restored. Hence $J$ is simple.
+
+Let $F$ consist of the vertices of degree three having only degree-two neighbors, and put $B=V(J)\setminus F$. A vertex of $F$ and the midpoint of an edge of $J$ each have square degree at most six. They see each other precisely if incident on the corresponding thread. Indeed, a common neighbor would have to have both degree two and degree three.
+
+\begin{lemma}\label{lem:three}
+Each edge of $J$ with both ends in $F$ is a component of $J$. Every cycle of $J$ avoids $F$.
+\end{lemma}
+\begin{proof}
+Let $u,v\in F$ be joined by a thread with midpoint $x$. Suppose another edge at $u$ in $J$ has midpoint $y$. Its other end differs from $v$. Delete $x$, color the smaller square, and erase $u,v,y$. The retained colors are proper, because the only possibly lost conflict is $uv$. The uncolored square is a diamond, with triangles $uvx$ and $uxy$ sharing $ux$. The missing edge $vy$ is excluded by the incidence observation above. Lemma~\ref{lem:extend} extends the coloring, a contradiction. Interchanging $u,v$ proves the first assertion.
+
+If a simple cycle of $J$ contains $u\in F$, delete one of its two midpoints at $u$, color, then erase $u$ and the other cycle-edge midpoints. Two distinct midpoints see each other precisely when their threads share an end. Thus the uncolored midpoints induce a cycle of the same length, and $u$ forms a triangle on one of its edges. This is a 2-connected nonregular graph, also when the cycle has length three. Erasing $u$ covers the only potentially lost external conflict. Lemma~\ref{lem:extend} gives a contradiction for every cycle length.
+\end{proof}
+
+Call the isolated $F$--$F$ edges \emph{special}. Each vertex of $B$ is incident with a direct edge in $G$ and hence has degree at most two in $J$. It follows from the lemma that every component of $J$ containing a cycle consists of that cycle. Assign every nonspecial edge of $J$ to one end, at most once per vertex. In a tree root the component and assign each edge to its child. In a cycle orient it cyclically and assign each edge to its head.
+
+\subsection{Four threads at a degree-four vertex}
+At a vertex $v$ of degree four let $z,m,h,t$ count respectively direct edges, short threads to degree three, short threads to degree four, and long threads. These four counts sum to four.
+\begin{lemma}\label{lem:four}
+At every degree-four vertex of the minimal counterexample,
+\begin{equation}\label{eq:arms}
+ t\le1+3z+h.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Violation requires $z=0$ and either $h=0$, $2\le t\le4$, or $(t,h)=(3,1)$. Write the long threads as $vx_i b_i w_i$ and the short ones as $v c_j u_j$. The $w_i$ are distinct degree-four vertices. Delete $D$, consisting of $v$ and all $x_i,b_i,c_j$. No deleted vertex has two external neighbors, so a coloring of the smaller square is proper on the complement. Let $K$ consist of $v$ and the four near vertices $x_i,c_j$. For a far endpoint $p$, let $r_p$ count threads ending there and set $W_p=\{p\}\cup (N_G(p)\setminus D)$, of size $1+d(p)-r_p$. The square neighbors of the vertices to be restored are as follows.
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Vertex & Neighbors in $D$ & Neighbors outside $D$\\
+\midrule
+$v$ & $D\setminus\{v\}$ & $\{u_j\}_j$\\
+$x_i$ & $(K\setminus\{x_i\})\cup\{b_i\}$ & $\{w_i\}$\\
+$c_j$ & $(K\setminus\{c_j\})\cup\{b_i:w_i=u_j\}$ & $W_{u_j}$\\
+$b_i$ & $\{v,x_i\}\cup\{c_j:u_j=w_i\}$ & $W_{w_i}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example, every walk of one or two steps from $b_i$ goes first to $x_i$ or $w_i$. At $w_i$ the only other deleted neighbors can be $c_j$'s. The other rows follow by the same first-step count. Edges between far endpoints and shared external neighbors are included in the $W_p$'s.
+
+Each $b_i$ retains at least two colors after external colors are excluded. A short thread can share its end with a long one only in the case $(t,h)=(3,1)$. If it does, call that long thread number one. Then $r_{w_1}=2$ and $b_1$ retains at least three colors. Otherwise choose any first long thread. Reserve a set $T_i$ of two available colors at each $b_i$, reserving three at $b_1$ in the common-end case.
+
+Color $v$ with $\alpha$ outside $T_1$ and distinct from its colored square neighbors. At most two such neighbors occur, or just one in the common-end case, so this choice exists. At $c_j$, removing the color of $v$ and the colors on $W_{u_j}$ leaves at least $5-d(u_j)$ colors. Each $x_i$ avoids $\alpha$ and the color on $w_i$, leaving at least four choices. For $i\ne1$, if $\alpha\in T_i$, also forbid the other color of $T_i$ at $x_i$. The sorted lower bounds on the four near lists are then at least $(2,2,3,4)$ coordinatewise when $h=0$, and at least $(1,3,3,4)$ when $(t,h)=(3,1)$. Choose distinct representatives greedily in order of increasing list size.
+
+Finally color each $b_i$ from $T_i$. For $i\ne1$ the choices just made guarantee a color avoiding both $v$ and $x_i$, and there is no short thread to the same end. At $b_1$ the color of $v$ lies outside $T_1$. Avoiding $x_1$ uses at most one reserved color, and avoiding the possible $c_j$ at the same end uses at most one more. The larger reservation covers exactly this case. The vertices $b_i$ are pairwise nonadjacent in the square. This extends the coloring in every violating configuration.
+\end{proof}
+
+\subsection{Discharging at the endpoint}
+Give each vertex initial charge $17d(v)-42$, equal to $-8,9,26$ in degrees two, three and four. A transfer along a short thread goes to its midpoint. On a long thread each end pays its adjacent internal vertex. Direct edges carry no charge.
+\begin{itemize}
+\item A degree-three vertex pays two per short thread, increased to four on a special edge. On a nonspecial edge of $J$ the assigned end contributes three extra, and each end in $B$ contributes one extra.
+\item A degree-four vertex pays six on a short thread to degree three, four on a short thread to degree four, and eight on a long thread.
+\end{itemize}
+On a special thread, an $F$--$B$ thread and a $B$--$B$ thread the midpoint receives respectively $4+4$, $2+2+3+1$ and $2+2+3+2$. On the remaining short threads it receives $2+6$ or $4+4$. Each internal vertex of a long thread receives eight. Thus every degree-two vertex finishes with nonnegative charge, with a surplus of one at each $B$--$B$ midpoint.
+
+A special end pays $4+2+2=8$. Every other vertex of $F$ pays at most $3\cdot2+3=9$. A vertex of $B$ has at most two short threads and pays at most $2\cdot2+3+2=9$. A degree-four vertex pays
+\[
+ 6m+4h+8t=24-6z-2h+2t\le26
+\]
+by \eqref{eq:arms}. Thus these vertices too finish with nonnegative charge.
+
+If $J$ is nonempty, each special component retains one at each end. A nonspecial tree retains at least three at its root, which pays at most six since it receives no edge assignment. This includes isolated vertices. In a cycle all vertices belong to $B$, so that each midpoint keeps one. Consequently there is a positive surplus whenever a degree-three vertex exists. Otherwise there is at least one degree-four vertex. Its payment is a multiple of four bounded by 26, leaving at least two. The total final charge is therefore positive. The transfers preserve the total, but
+\[
+ \sum_{v\in V(G)}(17d(v)-42)=34|E(G)|-42|V(G)|\le0.
+\]
+This contradiction completes the proof of Theorem~\ref{thm:main}.
+
+\section{Computational verification}
+The finite checks can be reproduced independently of the discharging proof. The certificate consists of the four-arm boundary counts below, the degree counts, and the graph of Section~2. The checked transcript is stored in \texttt{results/run\_check.txt}. The verifier \texttt{check.py} reconstructs the local graphs from edges. It uses integer arithmetic for the counts and exact fractions for the density.
+
+Label the four arms with long arms first. Record the partition of their far endpoints by numbering the distinct vertices in order of first occurrence, starting at zero. Different long arms have different ends, and endpoints of different degrees cannot coincide. For a fixed partition with endpoint set $P$, a complete boundary record gives every edge between distinct vertices of $P$ and, for each nonempty $T\subseteq P$, the number of external vertices with neighborhood in $P$ equal to $T$. At each $p$ the total number of these incidences and endpoint edges must equal $d(p)-r_p$. Conversely each such record determines all square neighbors of $D$, since a two-step path from $D$ has its middle vertex in $D\cup P$. The rest of the graph may be suppressed. This includes boundaries which could subsequently be excluded by other conditions on a counterexample.
+\begin{center}
+\begin{tabular}{ccl}
+\toprule
+$t$ & $h$ & Endpoint partitions and counts\\
+\midrule
+2&0&$0122$: 32, \quad $0123$: 1,320\\
+3&0&$0123$: 2,424\\
+4&0&$0123$: 4,777\\
+3&1&$0120,0121,0122$: 79 each, \quad $0123$: 4,777\\
+\bottomrule
+\end{tabular}
+\end{center}
+For each of the 13,567 records the verifier forms the square by union of neighbor sets. It compares the internal and external neighborhoods with those in Lemma~\ref{lem:four}, checks the available list and reservation sizes, and tests the sorted bounds against $(1,2,3,4)$. This checks inequalities sufficient for all lists, without enumerating a palette. Further finite checks cover the two-vertex deletions, parallel threads and the diamond of Lemma~\ref{lem:three}. The cycle argument there applies symbolically to arbitrary length.
+
+Enumerating labeled incident arms gives 14, 217 and 610 transfer cases for degrees two, three and four, respectively. These reduce to 6, 17 and 31 distinct rows after forgetting labels and retaining the arm types relevant to the payments. The last check tests all $2^{13}-1=8{,}191$ nonempty vertex subsets in the example. The induced subgraph maximizes the edge count at each fixed vertex set.
+
+From the problem directory containing \texttt{check.py}, run the following with Python 3.10 or later and assertions enabled. Only the standard library is required.
+\begin{verbatim}
+python3 check.py
+\end{verbatim}
+One single-process run with Python 3.14.7 took 0.65 seconds of wall time and used less than 13 MiB of peak resident memory. Its output agreed byte for byte with the archived transcript.
+
+\section{Remarks}
+The example separates the density hypotheses, but the optimal sufficient density for six-list-colorability at maximum degree four remains open. In particular the argument leaves a gap between $42/17$ and the girth-dependent bound $5/2$. For planar graphs the standard girth estimate $\mad(G)<2g/(g-2)$ for finite girth $g$ still requires $g\ge11$ to reach the present sufficient condition directly. The planar girth-ten theorem of La and Montassier covers additional graphs \cite{lm}. The present result is a preprint and has not undergone peer review.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

@@ -1,0 +1,4 @@
+minimal paths <= 8: 560
+opening (2,2): BLOCKED
+opening (2,3): WIN
+individual first White replies checked: 35/35

@@ -1,0 +1,95 @@
+== d=4 n=4 seconds=0
+d=4 n=4 m=8 vertices(P)=20 f(pi)=16 f(mu)=12 thr=12
+f=16 class=0 1 6 7 4 5 2 3 members_with_rho(m-1)=m-1: 4 pi
+f=12 class=0 1 2 3 4 5 6 7 members_with_rho(m-1)=m-1: 2 
+f=12 class=0 1 2 3 4 7 6 5 members_with_rho(m-1)=m-1: 16 
+f=12 class=0 1 2 3 6 7 4 5 members_with_rho(m-1)=m-1: 16 mu
+f=12 class=0 1 2 5 4 7 6 3 members_with_rho(m-1)=m-1: 32 
+f=12 class=0 1 2 5 6 7 4 3 members_with_rho(m-1)=m-1: 16 
+f=12 class=0 1 2 7 4 5 6 3 members_with_rho(m-1)=m-1: 8 
+f=12 class=0 1 5 4 7 6 2 3 members_with_rho(m-1)=m-1: 8 
+classes per value: {16: 1, 12: 7}
+== d=4 n=6 seconds=0
+d=4 n=6 m=10 vertices(P)=35 f(pi)=30 f(mu)=24 thr=24
+f=30 class=0 1 8 9 6 7 4 5 2 3 members_with_rho(m-1)=m-1: 4 pi
+f=24 class=0 1 2 3 8 9 6 7 4 5 members_with_rho(m-1)=m-1: 20 mu
+f=24 class=0 1 2 5 4 7 6 9 8 3 members_with_rho(m-1)=m-1: 40 
+classes per value: {30: 1, 24: 2}
+== d=4 n=8 seconds=0
+d=4 n=8 m=12 vertices(P)=54 f(pi)=48 f(mu)=40 thr=40
+f=48 class=0 1 10 11 8 9 6 7 4 5 2 3 members_with_rho(m-1)=m-1: 4 pi
+f=40 class=0 1 2 3 10 11 8 9 6 7 4 5 members_with_rho(m-1)=m-1: 24 mu
+f=40 class=0 1 2 5 4 7 6 9 8 11 10 3 members_with_rho(m-1)=m-1: 48 
+classes per value: {48: 1, 40: 2}
+== d=4 n=10 seconds=0
+d=4 n=10 m=14 vertices(P)=77 f(pi)=70 f(mu)=60 thr=60
+f=70 class=0 1 12 13 10 11 8 9 6 7 4 5 2 3 members_with_rho(m-1)=m-1: 4 pi
+f=60 class=0 1 2 3 12 13 10 11 8 9 6 7 4 5 members_with_rho(m-1)=m-1: 28 mu
+f=60 class=0 1 2 5 4 7 6 9 8 11 10 13 12 3 members_with_rho(m-1)=m-1: 56 
+classes per value: {70: 1, 60: 2}
+== d=4 n=12 seconds=0
+d=4 n=12 m=16 vertices(P)=104 f(pi)=96 f(mu)=84 thr=84
+f=96 class=0 1 14 15 12 13 10 11 8 9 6 7 4 5 2 3 members_with_rho(m-1)=m-1: 4 pi
+f=84 class=0 1 2 3 14 15 12 13 10 11 8 9 6 7 4 5 members_with_rho(m-1)=m-1: 32 mu
+f=84 class=0 1 2 5 4 7 6 9 8 11 10 13 12 15 14 3 members_with_rho(m-1)=m-1: 64 
+classes per value: {96: 1, 84: 2}
+== d=6 n=6 seconds=0
+d=6 n=6 m=12 vertices(P)=112 f(pi)=76 f(mu)=60 thr=60
+f=76 class=0 1 10 11 8 9 6 7 4 5 2 3 members_with_rho(m-1)=m-1: 4 pi
+f=60 class=0 1 2 3 10 11 8 9 6 7 4 5 members_with_rho(m-1)=m-1: 24 mu
+f=60 class=0 1 2 5 4 7 6 9 8 11 10 3 members_with_rho(m-1)=m-1: 48 
+classes per value: {76: 1, 60: 2}
+== d=6 n=8 seconds=0
+d=6 n=8 m=14 vertices(P)=210 f(pi)=154 f(mu)=124 thr=124
+f=154 class=0 1 12 13 10 11 8 9 6 7 4 5 2 3 members_with_rho(m-1)=m-1: 4 pi
+f=124 class=0 1 2 3 12 13 10 11 8 9 6 7 4 5 members_with_rho(m-1)=m-1: 28 mu
+f=124 class=0 1 2 5 4 7 6 9 8 11 10 13 12 3 members_with_rho(m-1)=m-1: 56 
+classes per value: {154: 1, 124: 2}
+== d=6 n=10 seconds=0
+d=6 n=10 m=16 vertices(P)=352 f(pi)=272 f(mu)=224 thr=224
+f=272 class=0 1 14 15 12 13 10 11 8 9 6 7 4 5 2 3 members_with_rho(m-1)=m-1: 4 pi
+f=224 class=0 1 2 3 14 15 12 13 10 11 8 9 6 7 4 5 members_with_rho(m-1)=m-1: 32 mu
+f=224 class=0 1 2 5 4 7 6 9 8 11 10 13 12 15 14 3 members_with_rho(m-1)=m-1: 64 
+classes per value: {272: 1, 224: 2}
+== d=6 n=12 seconds=0
+d=6 n=12 m=18 vertices(P)=546 f(pi)=438 f(mu)=368 thr=368
+f=438 class=0 1 16 17 14 15 12 13 10 11 8 9 6 7 4 5 2 3 members_with_rho(m-1)=m-1: 4 pi
+f=368 class=0 1 2 3 16 17 14 15 12 13 10 11 8 9 6 7 4 5 members_with_rho(m-1)=m-1: 36 mu
+f=368 class=0 1 2 5 4 7 6 9 8 11 10 13 12 15 14 17 16 3 members_with_rho(m-1)=m-1: 72 
+classes per value: {438: 1, 368: 2}
+== d=8 n=8 seconds=0
+d=8 n=8 m=16 vertices(P)=660 f(pi)=384 f(mu)=308 thr=308
+f=384 class=0 1 14 15 12 13 10 11 8 9 6 7 4 5 2 3 members_with_rho(m-1)=m-1: 4 pi
+f=308 class=0 1 2 3 14 15 12 13 10 11 8 9 6 7 4 5 members_with_rho(m-1)=m-1: 32 mu
+f=308 class=0 1 2 5 4 7 6 9 8 11 10 13 12 15 14 3 members_with_rho(m-1)=m-1: 64 
+classes per value: {384: 1, 308: 2}
+== d=8 n=10 seconds=1
+d=8 n=10 m=18 vertices(P)=1287 f(pi)=810 f(mu)=656 thr=656
+f=810 class=0 1 16 17 14 15 12 13 10 11 8 9 6 7 4 5 2 3 members_with_rho(m-1)=m-1: 4 pi
+f=656 class=0 1 2 3 16 17 14 15 12 13 10 11 8 9 6 7 4 5 members_with_rho(m-1)=m-1: 36 mu
+f=656 class=0 1 2 5 4 7 6 9 8 11 10 13 12 15 14 17 16 3 members_with_rho(m-1)=m-1: 72 
+classes per value: {810: 1, 656: 2}
+== d=8 n=12 seconds=1
+d=8 n=12 m=20 vertices(P)=2275 f(pi)=1520 f(mu)=1248 thr=1248
+f=1520 class=0 1 18 19 16 17 14 15 12 13 10 11 8 9 6 7 4 5 2 3 members_with_rho(m-1)=m-1: 4 pi
+f=1248 class=0 1 2 3 18 19 16 17 14 15 12 13 10 11 8 9 6 7 4 5 members_with_rho(m-1)=m-1: 40 mu
+f=1248 class=0 1 2 5 4 7 6 9 8 11 10 13 12 15 14 17 16 19 18 3 members_with_rho(m-1)=m-1: 80 
+classes per value: {1520: 1, 1248: 2}
+== d=10 n=10 seconds=8
+d=10 n=10 m=20 vertices(P)=4004 f(pi)=2004 f(mu)=1620 thr=1620
+f=2004 class=0 1 18 19 16 17 14 15 12 13 10 11 8 9 6 7 4 5 2 3 members_with_rho(m-1)=m-1: 4 pi
+f=1620 class=0 1 2 3 18 19 16 17 14 15 12 13 10 11 8 9 6 7 4 5 members_with_rho(m-1)=m-1: 40 mu
+f=1620 class=0 1 2 5 4 7 6 9 8 11 10 13 12 15 14 17 16 19 18 3 members_with_rho(m-1)=m-1: 80 
+classes per value: {2004: 1, 1620: 2}
+== d=10 n=12 seconds=51
+d=10 n=12 m=22 vertices(P)=8008 f(pi)=4334 f(mu)=3524 thr=3524
+f=4334 class=0 1 20 21 18 19 16 17 14 15 12 13 10 11 8 9 6 7 4 5 2 3 members_with_rho(m-1)=m-1: 4 pi
+f=3524 class=0 1 2 3 20 21 18 19 16 17 14 15 12 13 10 11 8 9 6 7 4 5 members_with_rho(m-1)=m-1: 44 mu
+f=3524 class=0 1 2 5 4 7 6 9 8 11 10 13 12 15 14 17 16 19 18 21 20 3 members_with_rho(m-1)=m-1: 88 
+classes per value: {4334: 1, 3524: 2}
+== d=12 n=12 seconds=2508
+d=12 n=12 m=24 vertices(P)=24752 f(pi)=10672 f(mu)=8668 thr=8668
+f=10672 class=0 1 22 23 20 21 18 19 16 17 14 15 12 13 10 11 8 9 6 7 4 5 2 3 members_with_rho(m-1)=m-1: 4 pi
+f=8668 class=0 1 2 3 22 23 20 21 18 19 16 17 14 15 12 13 10 11 8 9 6 7 4 5 members_with_rho(m-1)=m-1: 48 mu
+f=8668 class=0 1 2 5 4 7 6 9 8 11 10 13 12 15 14 17 16 19 18 21 20 23 22 3 members_with_rho(m-1)=m-1: 96 
+classes per value: {10672: 1, 8668: 2}

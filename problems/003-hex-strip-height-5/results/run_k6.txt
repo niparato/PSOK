@@ -1,0 +1,7 @@
+5x6 k=6: Black cannot win within 6 moves | winning first moves: [] | 0.2s total
+5x7 k=6: Black WINS within 6 moves | winning first moves: [(2,3)] | 0.2s total
+5x8 k=6: Black WINS within 6 moves | winning first moves: [(2,3)] | 0.2s total
+5x9 k=6: Black WINS within 6 moves | winning first moves: [(2,4) (2,3)] | 0.3s total
+5x10 k=6: Black WINS within 6 moves | winning first moves: [(2,4) (2,3)] | 0.4s total
+5x11 k=6: Black WINS within 6 moves | winning first moves: [(2,4) (2,5) (2,3)] | 0.3s total
+5x12 k=6: Black WINS within 6 moves | winning first moves: [(2,5) (2,4) (2,3)] | 0.4s total

@@ -1,0 +1,11 @@
+path:5: 5 vertices, c_SA = 2 | 0.0s
+cycle:4: 4 vertices, c_SA = 2 | 0.0s
+cycle:5: 5 vertices, c_SA = 2 | 0.0s
+cycle:7: 7 vertices, c_SA = 2 | 0.0s
+cycle:6: 6 vertices, c_SA = 4 | 0.0s
+cycle:8: 8 vertices, c_SA = 4 | 0.0s
+box:k4: 4 vertices, c_SA = 2 | 0.0s
+petersen: 10 vertices, c_SA = 3 | 0.0s
+box:k3:k3: 9 vertices, c_SA = 3 | 0.0s
+box:k3:k4: 12 vertices, c_SA = 3 | 0.0s
+box:k2:k2:k2: 8 vertices, c_SA = 4 | 0.0s

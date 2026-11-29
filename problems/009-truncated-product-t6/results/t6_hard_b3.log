@@ -1,0 +1,4 @@
+u 10 v 14 UNSAT 762.7s (refuted pairs used 108, banned combinations 23540)
+u 11 v 15 UNSAT 835.1s (refuted pairs used 108, banned combinations 23540)
+u 12 v 15 UNSAT 859.7s (refuted pairs used 108, banned combinations 23540)
+u 13 v 14 UNSAT 877.0s (refuted pairs used 108, banned combinations 23540)

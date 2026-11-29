@@ -1,0 +1,6 @@
+B_5: 2017 sets S with |S| <= 2 tried; size 19 has some W with |N(W)| <= 2: false
+B_5: 2017 sets S with |S| <= 2 tried; size 20 has some W with |N(W)| <= 2: true (S = [3, 9])
+B_6: 8129 sets S with |S| <= 2 tried; size 19 has some W with |N(W)| <= 2: false
+B_7: 2763776 sets S with |S| <= 3 tried; size 19 has some W with |N(W)| <= 3: true (S = [3, 15, 31])
+B_8: 22239232 sets S with |S| <= 3 tried; size 165 has some W with |N(W)| <= 3: true (S = [1, 7, 31])
+B_8: 22239232 sets S with |S| <= 3 tried; size 166 has some W with |N(W)| <= 3: false

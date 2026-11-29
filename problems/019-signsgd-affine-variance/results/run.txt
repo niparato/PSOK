@@ -1,0 +1,47 @@
+threshold n^2/p_max (p_max = ceil(n/2) - 1) versus n and 2n^2:
+  n= 3: p_max=1, n^2/p_max=9 (9.000), n=3, 2n^2=18
+  n= 4: p_max=1, n^2/p_max=16 (16.000), n=4, 2n^2=32
+  n= 5: p_max=2, n^2/p_max=25/2 (12.500), n=5, 2n^2=50
+  n= 6: p_max=2, n^2/p_max=18 (18.000), n=6, 2n^2=72
+  n= 7: p_max=3, n^2/p_max=49/3 (16.333), n=7, 2n^2=98
+  n= 8: p_max=3, n^2/p_max=64/3 (21.333), n=8, 2n^2=128
+  n= 9: p_max=4, n^2/p_max=81/4 (20.250), n=9, 2n^2=162
+  n=10: p_max=4, n^2/p_max=25 (25.000), n=10, 2n^2=200
+  n=11: p_max=5, n^2/p_max=121/5 (24.200), n=11, 2n^2=242
+
+exact ratios (Fractions):
+  n=3 p=1 a=1/100: D1 = 46827/5000 = 9.3654
+  n=3 p=1 a=1/1000: D1 = 4518027/500000 = 9.0361
+  n=4 p=1 a=1/100: D1 = 10612/625 = 16.9792
+  n=4 p=1 a=1/1000: D1 = 251503/15625 = 16.0962
+  n=5 p=2 a=1/100: D1 = 2123/160 = 13.2688
+  n=5 p=2 a=1/1000: D1 = 201203/16000 = 12.5752
+  n=6 p=2 a=1/100: D1 = 12177/625 = 19.4832
+  n=6 p=2 a=1/1000: D1 = 1134027/62500 = 18.1444
+  n=7 p=3 a=1/100: D1 = 132643/7500 = 17.6857
+  n=7 p=3 a=1/1000: D1 = 12348343/750000 = 16.4645
+
+paper (2.5): D1 = n^2((1+(n-1)a)^2 + (n-1)a^2)
+  n=3 a=1/(n-1)^2: D1 = 171/8 = 21.3750 (2n^2 = 18)
+  n=4 a=1/(n-1)^2: D1 = 784/27 = 29.0370 (2n^2 = 32)
+  n=10 a=1/(n-1)^2: D1 = 90100/729 = 123.5940 (2n^2 = 200)
+  n=3 a=1/100: D1 = 9.3654
+  n=3 a=1/1000: D1 = 9.0361
+
+SignSGD runs on Q(n, p_max, a), eta0 = 0.1, x1 = 1, 10^6 steps, 5 seeds:
+  n=3 D1=9.365: |x_(T+1)| = [67.4, 67.4, 67.9, 67.9, 67.2], predicted 2 eta0 mu sqrt(T) = 66.7, 5-seed sample minimum of l(x_(T+1)) approx. 752.9
+  n=4 D1=16.979: |x_(T+1)| = [100.7, 100.9, 101.0, 101.3, 100.9], predicted 2 eta0 mu sqrt(T) = 100.0, 5-seed sample minimum of l(x_(T+1)) approx. 1268.1
+  n=5 D1=13.269: |x_(T+1)| = [40.8, 40.9, 41.3, 41.5, 40.6], predicted 2 eta0 mu sqrt(T) = 40.0, 5-seed sample minimum of l(x_(T+1)) approx. 164.8
+  n=7 D1=17.686: |x_(T+1)| = [29.3, 29.9, 29.8, 29.7, 28.9], predicted 2 eta0 mu sqrt(T) = 28.6, 5-seed sample minimum of l(x_(T+1)) approx. 59.7
+
+SignSGD on the paper's (2.5) with n = 3, a = 0.01 (D1 = 9.37), x1 = -3:
+  x_(T+1) = [-69.4, -69.4, -69.9, -69.9, -69.2]
+
+random check of the lower bound (wrong majority => ratio >= n^2/p_max):
+  n=3: 43151 wrong-majority samples, smallest ratio 9.0000 >= 9.0000: True
+  n=4: 16827 wrong-majority samples, smallest ratio 16.0000 >= 16.0000: True
+  n=5: 48306 wrong-majority samples, smallest ratio 12.5051 >= 12.5000: True
+  n=6: 22819 wrong-majority samples, smallest ratio 18.0459 >= 18.0000: True
+  n=7: 49267 wrong-majority samples, smallest ratio 16.3437 >= 16.3333: True
+  n=8: 26050 wrong-majority samples, smallest ratio 22.0176 >= 21.3333: True
+  n=9: 49669 wrong-majority samples, smallest ratio 21.0966 >= 20.2500: True

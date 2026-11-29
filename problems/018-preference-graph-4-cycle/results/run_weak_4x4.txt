@@ -1,0 +1,1 @@
+4x4 weak: UNSAT in 1.2s (756 vars, 3787 clauses)

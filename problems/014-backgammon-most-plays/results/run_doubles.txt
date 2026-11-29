@@ -1,0 +1,6 @@
+1-1: chains of [24] points, maximum 2226 plays
+2-2: chains of [12, 12] points, maximum 2138 plays
+3-3: chains of [8, 8, 8] points, maximum 2052 plays
+4-4: chains of [6, 6, 6, 6] points, maximum 1965 plays
+5-5: chains of [5, 5, 5, 5, 4] points, maximum 1869 plays
+6-6: chains of [4, 4, 4, 4, 4, 4] points, maximum 1761 plays

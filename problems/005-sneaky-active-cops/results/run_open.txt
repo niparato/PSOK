@@ -1,0 +1,11 @@
+box:c3:c3: 9 vertices, c_SA = 3 | 0.0s
+box:c3:c4: 12 vertices, c_SA = 2 | 0.0s
+box:c3:c5: 15 vertices, c_SA = 2 | 0.0s
+box:c4:c5: 20 vertices, c_SA = 2 | 0.0s
+box:c3:c6: 18 vertices, c_SA = 3 | 0.0s
+box:c3:c7: 21 vertices, c_SA = 2 | 0.0s
+box:c5:c5: 25 vertices, c_SA = 3 | 0.1s
+box:c4:c4: 16 vertices, c_SA = 4 | 0.4s
+box:c4:c6: 24 vertices, c_SA = 4 | 2.2s
+box:c3:c3:c3: 27 vertices, c_SA = 3 | 0.3s
+box:k3:k3:k3: 27 vertices, c_SA = 3 | 0.3s

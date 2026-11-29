@@ -1,0 +1,8 @@
+counterexample: true root value +0.500 (a1 = +0.5, a2 = 0)
+  fix=False  root resolved after 5 iterations; plays value: best_action +0.000, safe_action +0.000, safe_action(best once resolved) +0.000
+  fix=True   root resolved after 6 iterations; plays value: best_action +0.500, safe_action +0.000, safe_action(best once resolved) +0.500
+
+random finite trees (2000, depth 6, terminal values in {-1,0,1}, random evaluations):
+  suboptimal moves after the search stops (root resolved), out of 2000
+  fix=False  never resolved 0   best_action  140   safe_action  796   safe_action(best once resolved)  140
+  fix=True   never resolved 0   best_action    0   safe_action  875   safe_action(best once resolved)    0

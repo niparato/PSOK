@@ -1,0 +1,296 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[hidelinks,pdfproducer={},pdfcreator={},pdfauthor={PSOK contributors},pdftitle={A random rank rule for strategyproof facility location with five agents on a circle}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\OPT}{\operatorname{OPT}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\SC}{S_x}
+\title[A random rank rule for five agents]{A random rank rule for strategyproof facility location with five agents on a circle}
+\DeclareRobustCommand{\authorname}{PSOK contributors}
+\author{\authorname}
+\date{}
+\begin{document}
+\begin{abstract}
+Five agents on a circle report locations to a single-facility mechanism without payments. We give a strategyproof-in-expectation mechanism with exact worst-case ratio \(1.2458343178671987\ldots\) for the sum of distances. A uniform cut orders the reports, and an independent lottery chooses the second, third or fourth report. Its weight vector is uniquely optimal among symmetric, report-independent lotteries on the five ranks. Farjoun and Meir's exact ratio for the cut median is \(7-4\sqrt2=1.3431457505\ldots\). An eight-profile certificate gives a lower bound of \(27/26\) for every randomized strategyproof mechanism with five agents, including those placing the facility between reports.
+\end{abstract}
+\maketitle
+\section{Introduction}
+Let \(C_L=\mathbb R/L\mathbb Z\) be a circle of circumference \(L\), with
+\(d(a,b)=\min_{k\in\mathbb Z}|a-b+kL|\).
+At a profile \(x=(x_0,\ldots,x_4)\in C_L^5\), put
+\[
+ \SC(y)=\sum_{i=0}^4 d(x_i,y),\qquad
+ \OPT(x)=\min_{y\in C_L}\SC(y).
+\]
+A mechanism assigns a random location \(Y(x)\) to each report profile.
+There are no transfers. Strategyproofness in expectation means that for each
+\(i\), each true location \(v\), every alternative \(u\), and all other reports \(x_{-i}\),
+\[
+ \E d(v,Y(v,x_{-i}))\le \E d(v,Y(u,x_{-i})),
+\]
+where the displayed argument occupies slot \(i\). A mechanism has guarantee
+\(r\) if \(\E\SC(Y(x))\le r\,\OPT(x)\) at all truthful profiles, including
+unanimous ones. Write \(\rho_5^*\) for the infimum of achievable guarantees.
+
+In proportional circle distance (PCD), a report receives the probability
+mass of its opposing gap, measured as a fraction of the circumference.
+For five agents this selects the median after cutting the circle at a
+uniform point. Farjoun and Meir proved the exact ratio \(7-4\sqrt2\)
+for this rule \cite[Theorem~4]{farjoun}. Chan, Lin and Wang
+give a \(3/2\) guarantee for every \(n\ge3\) and a lower-bound
+certificate using four agents \cite[Theorems 1 and 2]{chan}. Here we keep
+the population fixed at five. We optimize the rank lottery for the uniform
+cut, and use a finite system of incentive constraints to bound the optimum
+over all mechanisms.
+
+\section{Main result}
+Take \(L=2\), which fixes the unit of length without affecting ratios.
+Cut uniformly and order the five reports clockwise from the cut. Conditional
+on this order, draw rank \(k\in\{1,\ldots,5\}\) independently of the cut,
+using fixed probabilities
+\[
+ p=(s,t,1-2s-2t,t,s),\qquad s,t\ge0,\quad s+t\le\tfrac12 .
+\]
+At coincident reports the order within a tie may be fixed by label.
+Let \(T\) be the root in \((0.27806101914329,0.27806101914330)\) of
+\[
+ P(X)=9945X^5-11268X^4+3620X^3+172X^2-260X+32.
+\]
+The endpoint signs are opposite and \(P'>0\) throughout the interval. Define
+\[
+ N=27T^3+26T^2-2,\qquad D=32T^2-2>0,\qquad R=N/D.
+\]
+\begin{theorem}\label{th:main}
+Every symmetric rank lottery above is strategyproof in expectation. The
+unique choice minimizing its worst-case ratio is \(s=0,\ t=T\), and its
+ratio is exactly \(R=1.2458343178671987\ldots\). For unrestricted
+strategyproof-in-expectation mechanisms on \(C_L\),
+\[
+                     27/26\le \rho_5^*\le R.
+\]
+\end{theorem}
+
+\section{Proof}
+\subsection{Moving one report}
+Fix a true location \(x\). In a gap between the other four reports let
+\(y\) be the moving report and let \(v_1,\ldots,v_4\) follow \(y\) clockwise.
+Put \(v_5=v_1\), let \(\ell_i\) be the four consecutive clockwise gap
+lengths including the last one through \(y\), and set \(d_i=d(x,v_i)\).
+Integrating over the cut shows that the probability \(w\) of selecting
+the moving report is constant in this gap. Since \(p_5=p_1\), the two
+pieces of the gap containing \(y\) have the same coefficient. Set
+\[
+ (q_1,q_2,q_3,q_4)=(p_2,p_3,p_4,p_1),\quad
+ 2w=\sum_i q_i\ell_i,\qquad 2k=\sum_i q_i(d_i-d_{i+1}),
+\]
+with \(d_5=d_1\). A clockwise displacement \(\delta\) to \(y'\) changes
+the order only for cuts on the traversed arc, of probability \(\delta/2\).
+For those cuts, each fixed report \(v_i\) moves from rank \(i\) to rank
+\(i+1\). Its contribution changes by \((p_{i+1}-p_i)d_i\) conditional
+on such a cut. The sum of these changes is \(2k\). Thus the increase in
+expected private cost is
+\[
+ w[d(x,y')-d(x,y)]+\delta k,
+\]
+with the sign of the last term reversed for counterclockwise motion.
+The triangle inequality gives \(|d_i-d_{i+1}|\le\ell_i\), hence
+\(|k|\le w\). Along a shortest arc away from \(x\) the bracket equals
+\(\delta\). At collisions, for almost every cut each ranked \emph{location}
+varies continuously, and distances are bounded. The expected costs therefore
+agree at the ends of consecutive gaps. Adding the increments proves the
+incentive inequality, also for antipodal deviations and repeated reports.
+
+\subsection{Reducing a continuous guarantee to 496 finite tests}
+Between reports and antipodes, \(\SC\) has slope equal to a sum of five
+signs, hence never zero. An upward jump in the slope requires a report.
+In particular some report minimizes \(\SC\). Put one candidate report at
+zero. Relabel the others as \(b_i+u_i\), where \(b_i\in\{0,1\}\) and
+\(0\le u_1\le\cdots\le u_4\le1\). All profiles occur among the 16 choices
+of the word \(b\). Distances within a half are \(|u_i-u_j|\) and across
+halves are \(1-|u_i-u_j|\), both affine on this simplex. Include the origin
+using \(u=0,b=0\). The barycentric coordinates of the profile are
+\[
+ z=(u_1,u_2-u_1,u_3-u_2,u_4-u_3,1-u_4).
+\]
+Vertex \(j\), \(0\le j\le4\), has its first \(j\) entries \(u_i=0\)
+and the rest equal to one. In cyclic order put the origin first, then the
+zero-bit reports, then the one-bit reports, each group in index order.
+Use this same order at the vertices, even at ties.
+
+Let \(g_i^j\) be the clockwise gap after report \(i\) at vertex \(j\), and let \(C_i^j\) be the cost of choosing \(i\) there. Both extend affinely.
+Twice the probability of selecting \(i\) at vertex \(j\) equals
+\(\Pi_i^j=\sum_{k=1}^5p_k g_{i-k}^j\), using indices modulo five. Indeed
+a cut in the gap after \(i-k\) puts \(i\) at rank \(k\). Hence the
+expected social cost is \(\tfrac12(\sum_j z_j\Pi^j)\cdot(\sum_l z_l C^l)\).
+For a target \(r=N/D\) with \(D>0\), form
+\begin{align}
+ B_{jl}&=2N(C_0^j+C_0^l)-D(\Pi^j\cdot C^l+\Pi^l\cdot C^j),\label{eq:B}\\
+ z^\top Bz&=4D\{r\SC(0)-\E\SC(Y)\}. \notag
+\end{align}
+Coincident ranks contribute to a single output location, so this identity
+extends to every simplex boundary.
+
+\begin{lemma}\label{lem:face}
+A real symmetric matrix \(B\) has negative quadratic form somewhere on
+the probability simplex if and only if some invertible principal submatrix
+\(B_J\) admits a strictly positive solution of \(B_Jv=-\one\).
+\end{lemma}
+\begin{proof}
+Take a minimizer \(z\) of negative value \(m\) with smallest support \(J\).
+Stationarity under zero-sum perturbations gives \(B_Jz_J=m\one\).
+If \(B_Jh=0\) for some nonzero \(h\), then \(m\one^\top h=0\). The
+line \(z_J+\lambda h\) reaches the boundary with constant value.
+Minimality of the support excludes this. Now \(v=-z_J/m>0\).
+Conversely \(v^\top B_Jv=-\one^\top v<0\). Normalize and extend by zeros.
+\end{proof}
+For \(p_*=(0,T,1-2T,T,0)\) the test in Section~\ref{sec:comp} finds 13
+singular and 483 invertible submatrices. None of the invertible systems
+has all coordinates positive. Lemma~\ref{lem:face} proves the upper bound
+by taking an optimal report as the origin in \eqref{eq:B}.
+
+\subsection{An extremizing profile and uniqueness of the weights}
+In the word \(0011\), take \(x=(0,0,a,1+a,2-c)\) with \(a,c>0\) and
+\(a+c<1\). The gaps and costs in order are
+\[
+       (0,a,1,1-a-c,c),\qquad
+       (1+c,1+c,1+3a+c,4-3a-c,1+2c).
+\]
+Consequently \(L_{s,t}=\E\SC(Y)-R\SC(0)\) is given by
+\begin{align*}
+ L_{s,t}&=(1-R)(1+c)+2ac+tV+sU,\\
+ V&=-3a^2-8ac+3a-c^2+2c,\qquad
+ U=3a^2-2ac-3a+c^2-3c+3.
+\end{align*}
+Write \(h=13T^2-8T+1\). Solving \(\nabla L_{0,T}=0\) gives
+\[
+ a_*=\frac{-4RT+R+5T^2+2T-1}{2h},\qquad
+ c_*=\frac{3RT+6T^2-6T}{2h}.
+\]
+Substituting the isolating interval gives \(0.44<a_*<0.46\),
+\(0.37<c_*<0.39\) and \(-0.439<2h<-0.438\).
+With \(H=(4T-1)^2(4T+1)^2\), substitution at this point yields
+\[
+ L_{0,T}=\frac{-3T^2P(T)}{16Hh}=0,\qquad
+ V=\frac{3T(13T^2-1)P(T)}{16Hh^2}=0.
+\]
+Since \(\SC(0)>0\) and \(\E\SC(Y)\le R\OPT(x)\le R\SC(0)\) for \(p_*\),
+this is a profile attaining exactly \(R\).
+
+The displayed intervals give \(U>0.80\). For \(s>0\) the same profile
+has \(L_{s,t}=sU>0\). For \(s=0,\ t\ne T\), stationarity in \(a\) implies
+\(\partial_a V=-2c_*/T\ne0\). Holding \(c_*\) fixed, the exact change
+from the zero value at \(a_*\) is
+\[
+  L_{0,t}(a_*+\delta,c_*)=(t-T)(-2c_*/T)\delta-3t\delta^2 .
+\]
+Taking \(\delta\) sufficiently small with the sign of the linear coefficient
+gives an interior profile with \(L_{0,t}>0\). Every other choice of weights
+therefore has a ratio strictly greater than \(R\).
+
+\subsection{A lower bound permitting arbitrary outputs}
+Rescale to \(L=12\). Following the finite symmetrization in
+\cite[\S4]{chan}, average an arbitrary mechanism over label permutations
+and the 24 isometries \(y\mapsto\pm y+k\), \(k\in\mathbb Z/12\mathbb Z\),
+applying the inverse isometry to its output. This preserves every incentive
+inequality and the approximation guarantee. Write \(Y_p\) for the output
+of the resulting equivariant mechanism at profile \(x^p\).
+The left table gives social-cost weights \(\alpha_p\) and minima
+\(\gamma_p\) to be computed below. The right table gives a deviation of a
+single agent \(v\mapsto u\), a map \(h\) carrying the changed profile to
+\(x^q\), and an incentive weight \(\beta\).
+\begin{center}\small
+\begin{tabular}{@{}r l r r@{}}
+\toprule \(p\)&\(x^p\)&\(\alpha_p\)&\(\gamma_p\)\\\midrule
+0&0,0,0,2,2&26&78\\
+1&0,0,1,10,10&0&$-26$\\
+2&0,0,2,2,4&0&$-52$\\
+3&0,0,2,2,6&0&156\\
+4&0,0,2,3,8&0&0\\
+5&0,0,3,3,7&10&84\\
+6&0,0,3,4,8&0&0\\
+7&0,0,4,4,8&9&84\\\bottomrule
+\end{tabular}\hspace{1.4em}
+\begin{tabular}{@{}rrrrlr@{}}
+\toprule \(p\)&\(v\)&\(u\)&\(q\)&\(h(y)\)&\(\beta\)\\\midrule
+1&1&0&0&$-y$&26\\
+2&4&3&1&$y+10$&26\\
+3&0&11&4&$2-y$&26\\
+3&6&4&2&$y$&26\\
+4&2&3&5&$3-y$&26\\
+5&0&11&6&$3-y$&12\\
+6&3&4&7&$y$&12\\\bottomrule
+\end{tabular}
+\end{center}
+For a deviation \(e\) from \(p\) to \(q\),
+\(\E d(v,Y_p)\le\E d(h(v),Y_q)\). In the coordinates of the destination
+the true location is \(h(v)\). Put
+\[
+ F_p(y)=\alpha_p S_{x^p}(y)+
+ \sum_{e\text{ from }p}\beta_e d(v_e,y)-
+ \sum_{e\text{ to }p}\beta_e d(h_e(v_e),y).
+\]
+Average \(F_p\) over the isometries stabilizing \(x^p\) as a multiset.
+Its minimum \(\gamma_p\) bounds \(\E F_p(Y_p)\) below by invariance. Every
+breakpoint of the averaged function is an integer, because all its distance
+summands have integer peaks and antipodes. Taking the minimum over
+\(0,\ldots,11\) therefore covers the continuous circle. For example
+\(F_3(y)=26(d(0,y)+d(6,y))=156\), and at \(p=7\) averaging with the
+reflection \(y\mapsto4-y\) gives minimum 84. Addition gives
+\begin{align*}
+ 324&=\sum_p\gamma_p\le\sum_p\E F_p(Y_p)
+ \le\sum_p\alpha_p\E S_{x^p}(Y_p)
+ \\
+ &\le (26\cdot4+10\cdot10+9\cdot12)\rho=312\rho .
+\end{align*}
+Here \(4,10,12\) are the optimal costs of profiles \(0,5,7\).
+This proves the unrestricted lower bound and completes Theorem~\ref{th:main}.
+
+\section{Computational verification}\label{sec:comp}
+The certificate data are the polynomial, isolating interval and rule, the
+vertex formula \eqref{eq:B}, and the two lower-bound tables. The independent
+implementation \texttt{check.py} constructs its matrices from cyclic gaps.
+It bisects the root interval 256 times using rational signs, reduces each
+determinant modulo \(P\), and evaluates nonzero remainders on the resulting
+384-bit ball enclosure. A sign test succeeds only when zero is excluded.
+On each of the \(16(2^5-1)\) supports it checks the determinant and, for
+a nonsingular matrix, the five or fewer numerator signs of Cramer's rule.
+On the equality face it computes a positive kernel vector and checks
+the changes of the quadratic form under both weight perturbations.
+
+As a numerical comparison, \(s=0,t=5/18\) gives the exact ratio
+\((532-\sqrt{38269})/270=1.2458346645\ldots\). This is the smaller root
+of \(540r^2-2128r+1813=0\). The same face test and an equality vector certify it. These weights also arise by taking the cut median of all five reports
+with probability \(2/27\), and otherwise the cut median of a uniform
+triple (its middle rank has counts \(3,4,3\) among the ten triples).
+The sampled-triple rule was studied in
+\href{https://apd.uw.edu.pl/en/diplomas/226537/}{Rogowski's master's thesis}.
+The log calls this rational-weight comparison the \texttt{old-rule ratio}.
+
+Finally, the implementation reconstructs the seven deviations, evaluates
+all eight stabilizer averages at the twelve breakpoints, and obtains
+\(324/312\). A separate linear feasibility test verifies the two bounds
+on the cost slope at all three extreme symmetric rank distributions.
+
+From the problem directory containing \texttt{check.py}, run
+\begin{verbatim}
+python3 -m venv .venv
+.venv/bin/python -m pip install python-flint==0.9.0 \
+    z3-solver==5.4.1.0
+.venv/bin/python -B check.py
+\end{verbatim}
+A single-process run took about \(0.30\) seconds after installation and
+reproduced \texttt{results/run.txt}. The uniqueness flag is true for the
+optimal rule and false for the comparison run, which tests only its
+exact ratio.
+
+\section{Remarks}
+The exact value of \(\rho_5^*\) is open. The sharp upper bound and its
+uniqueness refer to fixed symmetric rank probabilities under an independent
+uniform cut. The lower bound uses only truthfulness in expectation and a
+worst-case guarantee, allowing an arbitrary output distribution. The results
+reported here have not undergone peer review.
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

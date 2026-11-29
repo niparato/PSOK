@@ -1,0 +1,170 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Sneaky-active cops on products of two cycles},pdfauthor={PSOK contributors}}
+\newtheorem{theorem}{Theorem}
+\newcommand{\cop}{c_{\rm SA}}
+\title{Sneaky-active cops on products of two cycles}
+\author{PSOK contributors}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the Cartesian product of two cycles with at least one odd side, the
+sneaky-active cop number is two if the lengths are coprime and three
+otherwise. With both lengths even it is four for greatest common divisor
+two or four, and six otherwise. In particular two cops suffice on
+$C_3\square C_4$, contrary to the suggested count of three. The proof
+uses graph covers for evasion and a pair of cops closing an interval in
+the covering grid for capture. Finite retrograde analysis checks examples
+but is not needed for the classification.
+\end{abstract}
+
+\section{Introduction}
+In the game of Chih and Scull~\cite[Definition 3.1]{cs}, the cops choose
+their initial vertices (repetitions allowed); the robber then chooses any
+vertex, even an occupied one. The cops simultaneously move one edge
+each, then the robber moves one edge. No piece may pass. Only a cop
+\emph{arriving} at the robber's vertex on a cop turn captures. Write
+$\cop(G)$ for the least number of cops that guarantee capture.
+
+Section 7 of~\cite{cs} suggests $k+1$ cops for Cartesian products of $k$
+cycles with an odd side. For two even cycles, Theorem 6.16
+of that paper gives the alternatives four and six. For an odd side, the
+last comparison in the proof of Theorem 6.15 does not give the stated
+upper bound: the fully active cop number bounds $\cop$ from below, not
+above. We give a separate upper bound using an even cover and determine
+exactly when fewer cops suffice.
+
+\section{Main result}
+\begin{theorem}
+Let $m,n\ge3$, let $G=C_m\square C_n$, and put $g=\gcd(m,n)$. Then
+\[
+\cop(G)=\begin{cases}
+2 & g=1,\\
+3 & g>1\text{ and at least one side is odd},\\
+4 & m,n\text{ even and }g\in\{2,4\},\\
+6 & m,n\text{ even and }g\ge6.
+\end{cases}
+\]
+\end{theorem}
+A move on $G$ changes one coordinate by $\pm1$ modulo its length.
+One cop never suffices: the robber can start on the cop and copy each
+move. On $C_3\square C_4$ the two-cop win is particularly short. Start
+at $(0,0),(0,1)$. A robber not already adjacent lies in
+$\{1,2\}\times\{2,3\}$; reflecting either coordinate about the starting
+set reduces to $(1,2)$. Move to $(0,3),(2,1)$. The first cop is adjacent
+to the robber's options $(0,2),(1,3)$ and the second to $(1,1),(2,2)$.
+Capture follows on the next cop turn.
+
+\section{Proof}
+Use diagonal coordinates $u=x+y$ and $v=x-y$. In the integer grid a
+step changes $(u,v)$ by a pair of independently chosen signs. We use
+this both to evade on a square quotient and to pursue on a lift.
+
+\paragraph{Evasion on a quotient.}
+For $d\ge3$ dividing $g$, coordinate reduction onto $C_d\square C_d$
+is bijective on each neighborhood. Project the cops to the quotient,
+lift an escaping robber start, and lift each subsequent escaping move.
+Capture would project to capture, so a lower bound on the quotient
+holds on $G$. When a side is odd and $g>1$, take $d=g$. The diagonal
+coordinates are invertible modulo this odd $d$. Against two cops $A,B$,
+start with $u=u_A$, $v=v_B$. Each cop must break its respective equality
+on its move. Copy $A$'s $u$ increment and $B$'s $v$ increment in one
+step to restore both. Neither cop ever captures.
+
+On an even torus color vertices by $x+y\bmod2$. Relative colors before
+each cop turn are unchanged from placement, so only initially
+opposite-color cops threaten capture. On the even square of side
+$d=g\ge6$, against five cops choose the robber's color to face at most
+two such cops $A,B$. Use one twice if necessary; if there are none,
+escape is immediate. Start with $u=u_A+3$, $v=v_B+3$ modulo $d$.
+Both residues have the chosen parity; take representatives and set
+$(x,y)=((u+v)/2,(u-v)/2)$ to realize them simultaneously. Neither
+difference $3$ is $\pm1$ modulo $d$. Copy the two increments as above,
+preserving safety. This gives six as a lower bound; six suffice by the
+even-product bound~\cite[Theorem 6.16]{cs}.
+
+For any even rectangle, against three cops choose a color with at most
+one threatening cop. If there is one, take displacement $(2,1)$ from
+it. This has opposite parity and is not adjacent on cycles of length at
+least four. Copy its steps to maintain the displacement. Thus at least
+four cops are needed, including when $g=2$ or $4$.
+
+\paragraph{Three suffice with an odd side.}
+Consider the cover $H=C_{2m}\square C_{2n}\to G$. Fix a winning
+placement of at most six on $H$, using the even-product bound. Project
+only its smaller color class to $G$, at most three cops. Every robber
+start lifts to either color: adding one original odd side length in that
+coordinate flips color without changing the image. Choose a lift
+opposite the projected group, and simulate the entire strategy on $H$,
+lifting each robber step. The unprojected cops cannot capture by parity.
+The other cops make legal projected moves and their eventual capture
+upstairs is a capture downstairs unless one has already occurred.
+
+\paragraph{Closing an interval in the grid.}
+Suppose $g=1$ and place two cops at the origin. Lift the robber's start
+and path to the integer grid. The cops may choose lifts $(im,jn)$ of
+their common starting vertex \emph{after} seeing the robber. Solve
+$im+jn=u_R+1$ by B\'ezout's identity. Adding $(L,-L)$, where
+$L=\operatorname{lcm}(m,n)$, gives another lift with the same $u$ and
+with $v$ larger by $2L$. Since these $v$'s have parity opposite to
+$v_R$, two consecutive lifts strictly bracket $v_R$.
+
+On each cop move bring both $u$'s to the robber's current $u$: first
+subtract one, and subsequently copy the robber's last $u$ increment.
+At the same time increase the lower $v$ and decrease the upper $v$ by
+one. These sign choices are legal. The robber was strictly inside the
+old interval and is in the new closed interval. Equality at an endpoint
+is capture, since $u$ now matches. Otherwise parity agrees in $v$ as
+well, so the robber is at least two from each endpoint and cannot leave
+the open interval in one step. Width decreases by two from $2L$, forcing
+capture within $L$ cop turns. Project this strategy to the torus.
+
+If $m,n$ are even and $g=2$ or $4$, place a pair together on each of two
+opposite colors. Use the pair opposite the robber, translating it to the
+origin. Now $u_R$ is odd and one of $u_R\pm1$ is divisible by $g$.
+Solve for a lift with that $u$, bracket $v_R$ as before and use the
+appropriate first sign. The same interval argument gives the four-cop
+upper bound. Together with the evasion bounds this exhausts the cases.
+
+\section{Computational verification}
+On each finite board the search reconstructs the least set of states
+from which the cops can force capture. Start with empty sets of cop-turn and
+robber-turn wins on states $(M,r)$, where $M$ is a sorted cop multiset
+and $r$ is any vertex. Insert a robber-turn win if \emph{all} neighbors
+of $r$ lead to cop-turn wins, including moves onto cops. Insert a
+cop-turn win if \emph{some} simultaneous move to $M'$ hits $r$ or
+leaves a robber-turn win. Generate joint moves from the Cartesian product
+of all cop neighborhoods; sorting the destination merely forgets labels.
+Each insertion forces capture by induction on insertion order. Outside
+the stabilized sets every cop move misses and admits an escaping reply.
+Thus iteration to stability decides unbounded play. The final placement
+test is $\exists M\,\forall r$, with cops to move.
+
+The files contain outcome transcripts, not precomputed strategies. From
+the repository root run
+\begin{verbatim}
+cd problems/005-sneaky-active-cops
+python3 check.py
+cargo build --release
+sh controls.sh
+sh open_cases.sh
+sh gcd_table.sh
+\end{verbatim}
+The Python checker separately implements the same recurrence as
+\path{src/main.rs}. In \path{results/run_check.txt} the pairs
+$(3,3),(3,4),(3,5),(4,4)$ have values $3,2,2,4$, respectively: each
+count wins and one fewer loses. The Rust controls reproduce eleven
+known values (\path{results/run_controls.txt}). These checks test the
+rules and the implementation, not the passage to arbitrary side lengths.
+
+\section{Remarks}
+The proof classifies two factors only. The computed three-cop value on
+$C_3\square C_3\square C_3$ is a single instance: replacing $C_3$ by
+$K_3$ gives the same graph. This result has not been peer reviewed.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

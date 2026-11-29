@@ -1,0 +1,4 @@
+connectivity K4: classical Maker wins, stotting Breaker wins
+connectivity K5: classical Maker wins, stotting Maker wins
+triangle K5: classical Maker wins, stotting Breaker wins
+triangle K6: classical Maker wins, stotting Maker wins

@@ -1,0 +1,32 @@
+2x2 strict: UNSAT in 0.0s (44 vars, 93 clauses)
+2x3 strict: UNSAT in 0.0s (108 vars, 296 clauses)
+2x4 strict: UNSAT in 0.0s (200 vars, 694 clauses)
+2x5 strict: UNSAT in 0.0s (320 vars, 1371 clauses)
+2x6 strict: UNSAT in 0.0s (468 vars, 2423 clauses)
+3x3 strict: UNSAT in 0.0s (244 vars, 844 clauses)
+3x4 strict: UNSAT in 0.0s (434 vars, 1842 clauses)
+3x5 strict: UNSAT in 0.0s (678 vars, 3453 clauses)
+3x6 strict: UNSAT in 0.2s (976 vars, 5857 clauses)
+3x7 strict: UNSAT in 1.4s (1328 vars, 9252 clauses)
+4x4 strict: UNSAT in 0.0s (756 vars, 3835 clauses)
+3x8 strict: SAT in 1.8s (1734 vars, 13854 clauses)
+  verify_game: {'size': '3x8', 'strict': True, 'strongly_connected': True, 'directed_4_cycles': 0, 'sinks': 0}
+  u1 = [[0, 1, 1, 0, 0, 2, 2, 1], [1, 2, 2, 1, 1, 0, 0, 2], [2, 0, 0, 2, 2, 1, 1, 0]]
+  u2 = [[1, 0, 2, 3, 4, 5, 6, 7], [4, 5, 6, 0, 7, 2, 1, 3], [3, 1, 4, 5, 6, 0, 7, 2]]
+4x5 strict: SAT in 0.2s (1166 vars, 6936 clauses)
+  verify_game: {'size': '4x5', 'strict': True, 'strongly_connected': True, 'directed_4_cycles': 0, 'sinks': 0}
+  u1 = [[0, 1, 0, 3, 2], [1, 3, 2, 1, 0], [2, 0, 3, 2, 1], [3, 2, 1, 0, 3]]
+  u2 = [[3, 0, 1, 2, 4], [1, 3, 4, 0, 2], [4, 1, 2, 3, 0], [2, 4, 0, 1, 3]]
+2x2 weak: UNSAT in 0.0s (44 vars, 89 clauses)
+2x3 weak: UNSAT in 0.0s (108 vars, 287 clauses)
+2x4 weak: UNSAT in 0.0s (200 vars, 678 clauses)
+2x5 weak: UNSAT in 0.0s (320 vars, 1346 clauses)
+2x6 weak: UNSAT in 0.0s (468 vars, 2387 clauses)
+2x7 weak: UNSAT in 0.0s (644 vars, 3909 clauses)
+2x8 weak: UNSAT in 0.1s (848 vars, 6032 clauses)
+3x3 weak: UNSAT in 0.0s (244 vars, 826 clauses)
+3x4 weak: UNSAT in 0.0s (434 vars, 1812 clauses)
+3x5 weak: UNSAT in 0.5s (678 vars, 3408 clauses)
+3x6 weak: UNSAT in 17.7s (976 vars, 5794 clauses)
+3x7 weak: UNSAT in 1894.4s (1328 vars, 9168 clauses)
+4x4 weak: UNSAT in 1.5s (756 vars, 3787 clauses)

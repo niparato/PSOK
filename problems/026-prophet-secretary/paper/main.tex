@@ -1,0 +1,277 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\CPS}{C_{\mathrm{PS}}}
+\newcommand{\pos}[1]{(#1)_{+}}
+\title{A finite prophet secretary instance with optimal ratio\\
+below \(0.722635487238961\)}
+\author{PSOK contributors}
+\date{}
+\ifdefined\XeTeXversion
+  \AtBeginDvi{\special{dvipdfmx:config z 0}}
+\fi
+\begin{document}
+\special{pdf:docinfo << /Title (A finite prophet secretary instance with optimal ratio below 0.722635487238961) /Author (PSOK contributors) >>}
+\maketitle
+\begin{abstract}
+For independent nonnegative rewards arriving in uniformly random order,
+suppose a gambler knows all distributions and learns the label and value
+of each item on arrival. We give a finite instance on which the ratio
+of the optimal stopping value to the expected maximum lies strictly between
+\(0.722635487238960\) and \(0.722635487238961\).
+The instance has one deterministic reward and \(2^{22}\) identically
+distributed rewards with 128 intermediate values. An integer evaluation of
+two stopping recursions and a separate enclosure of the expected maximum
+certify the ratio. Its upper endpoint improves the previous finite-instance
+upper bound \(0.7229334600126004777\).
+\end{abstract}
+
+\section{Introduction}
+The prophet secretary problem of Esfandiari et al.~\cite{ehlm} asks how
+much a decision maker gains from a random arrival order when allowed to
+accept a single item irrevocably. We use the disclosed random-order model
+of Giambartolomei, Mallmann-Trenn and Saona~\cite[Sec.~1.4]{gms}.
+Let \(X_1,\ldots,X_n\) be independent nonnegative random variables
+with known distributions \(D_1,\ldots,D_n\).
+Independently of these draws, choose a uniform permutation \(\pi\) of
+\(\{1,\ldots,n\}\). At step \(t\) the gambler observes
+\((\pi_t,X_{\pi_t})\), then accepts the reward and stops or rejects it
+irrevocably. The future order is hidden. A rule may use private randomness
+independent of the input. Rejecting every item pays zero, so accepting the
+last item is always weakly preferable. The prophet receives the maximum
+of all \(n\) draws.
+
+For an instance \(I\), write \(P(I)=\E\max_i X_i\) and let \(V(I)\)
+be the supremum of \(\E X_{\pi_\tau}\) over stopping times \(\tau\)
+adapted to the stated information, with forced acceptance at the last step.
+The optimal universal competitive ratio is
+\[
+   \CPS=\inf_{\substack{I\ \mathrm{finite}\\ 0<P(I)<\infty}}
+   \frac{V(I)}{P(I)} .
+\]
+The rule may depend on the given distributions. Thus an upper bound on the
+optimal reward for a single instance yields an upper bound on the guarantee
+of every rule.
+
+Giambartolomei, Mallmann-Trenn and Saona~\cite[Thm.~1.1 and App.~C]{gms}
+proved an asymptotic upper bound of \(0.7235\).
+Their expression evaluates to \(0.72348603329\ldots\).
+Their instance combines a sure reward with many identical variables, each
+having one intermediate value and a rare large value. In a finite construction
+with 461 items, Shmalo~\cite[Thm.~1.1]{shmalo} reported an upper bound of
+\(0.7229334600126004777\). That construction uses distinct groups of items
+for the rare and intermediate values. Here each ordinary item draws from the
+same law incorporating all 128 intermediate values and the rare value. After any ordinary arrival,
+the unobserved ordinary items still have the same product law. Their count
+and the presence of the sure item determine the continuation value.
+
+\section{Main result}
+Fix \(N=2^{22}=4\,194\,304\), \(J=128\), \(a=411/500\) and
+\(\lambda=407/1000\). For \(1\le i\le J\), define the intermediate rewards by
+\begin{equation}
+  u_i=\frac{2i-1}{256},\qquad
+  b_i=\frac{1224+192u_i+25u_i^2}{1000}.                 \label{eq:levels}
+\end{equation}
+The instance \(I_*\) comprises a deterministic item of value \(a\) and
+\(N\) ordinary items with independent copies of the law of \(X\), where
+\begin{equation}
+  \Prb(X=N)=\frac1{N^2},\qquad
+  \Prb(X=b_i)=\frac{\lambda}{JN},\qquad
+  \Prb(X=0)=1-\frac{\lambda}{N}-\frac1{N^2}.             \label{eq:law}
+\end{equation}
+All probabilities are positive and sum to one. The polynomial in
+\eqref{eq:levels} is strictly increasing on \([0,1]\) and
+\(0<a<b_1<\cdots<b_J<N\). The expected number of intermediate values
+among all ordinary items is \(\lambda\). The expected number of occurrences
+of the top value is only \(1/N\), but their expected total reward is one.
+As a consequence the possibility of a single large reward still matters
+when the gambler considers accepting \(a\).
+
+\begin{theorem}\label{thm:main}
+Let a uniform random permutation independent of the draws order the
+\(N+1\) labeled items in \(I_*\). If their laws are known at the outset
+and only the current and past labels and values are revealed, then
+\[
+ \frac{722635487238960}{10^{15}} <
+ \frac{V(I_*)}{P(I_*)} <
+ \frac{722635487238961}{10^{15}}.
+\]
+In particular, \(\CPS<0.722635487238961\).
+\end{theorem}
+
+\section{Proof}
+\subsection*{The optimal stopping rule}
+For a remaining label set \(S\), let \(V(S)\) be the optimal value before
+the next arrival. The independence assumptions give a recursion valid for
+every stopping rule in the definition of \(V(I)\).
+
+\begin{lemma}\label{lem:bellman}
+One has \(V(\varnothing)=0\) and, for \(S\ne\varnothing\),
+\[
+ V(S)=\frac{1}{|S|}\sum_{i\in S}
+      \int\max\{x,V(S\setminus\{i\})\}\,dD_i(x).
+\]
+\end{lemma}
+\begin{proof}
+Condition on the observed labels and values and on the gambler's private
+random seed. Whether the game has continued is determined by this
+information. The next label is uniform on \(S\), the remaining rewards have
+their original joint product law, and they are independent of the remaining
+order. Conditional on the next pair being \((i,x)\), the best continuation
+value is \(V(S\setminus\{i\})\) by induction on \(|S|\). Stopping gives
+\(x\). Choosing the larger quantity attains the integrand. Any randomized
+choice between the two has expectation at most their maximum. Averaging
+over the pair proves the recursion, starting from the empty set.
+\end{proof}
+
+Write \(T(x)=\E\max\{x,X\}\) for an ordinary item. Let \(A_k\) be the
+value with \(k\) ordinary items alone, and \(B_k\) the value with \(k\)
+ordinary items and the sure reward. Permuting ordinary labels preserves
+all laws, so Lemma~\ref{lem:bellman} gives
+\begin{align}
+ A_0&=0, & B_0&=a, \notag\\
+ A_k&=T(A_{k-1}), &
+ B_k&=\frac{kT(B_{k-1})+\max\{a,A_k\}}{k+1}
+       \qquad(1\le k\le N).                             \label{eq:dp}
+\end{align}
+If an ordinary item arrives first, the sure reward remains available.
+If the sure reward arrives first, passing it leaves all \(k\) ordinary
+items. These two branches have respective probabilities \(k/(k+1)\) and
+\(1/(k+1)\). It follows that \(V(I_*)=B_N\).
+
+\subsection*{The prophet's value}
+Set \(s_0=a\), \(s_i=b_i\) for \(1\le i\le J\), and \(s_{J+1}=N\).
+For \(1\le i\le J+1\), let \(q_i=\Prb(X\ge s_i)\), so that
+\[
+ q_i=\frac{(J+1-i)\lambda}{JN}+\frac1{N^2}.
+\]
+The maximum is at least \(a\). For each realization, its excess over
+\(a\) is the sum of the increments \(s_i-s_{i-1}\) over the levels it
+reaches. The maximum misses a given level precisely when all \(N\)
+ordinary items fall below it. Hence
+\begin{equation}
+  P(I_*)=a+\sum_{i=1}^{J+1}(s_i-s_{i-1})[1-(1-q_i)^N].
+                                                               \label{eq:prophet}
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Evaluate \eqref{eq:dp} and \eqref{eq:prophet} with the outward enclosures
+proved below. Table~\ref{tab:cells} gives the resulting strict intervals,
+including the one for \(B_N/P(I_*)\). The definition of \(\CPS\) gives
+\(\CPS\le B_N/P(I_*)\), which proves the strict universal upper bound.
+\end{proof}
+
+\section{Computational verification}
+The witness is the rational distribution in \eqref{eq:levels}--\eqref{eq:law}.
+The file \texttt{results/run.txt} records the rational endpoints for the
+online value, prophet value, and ratio. It also records four intermediate
+enclosures of \(B_k\) at multiples of \(2^{20}\). The verifier
+\texttt{check.py} starts from the distribution and computes every endpoint
+afresh. Both the witness and its verification use a finite horizon.
+
+\begin{table}[ht]
+\centering
+\caption{Certified cells. Each integer \(z\) in a value column means that
+the quantity lies strictly between \(z/10^d\) and \((z+1)/10^d\).
+The last row gives the instance of Theorem~\ref{thm:main}.}
+\label{tab:cells}
+\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+ \(J\)& \(N\)&\(d\)& Online & Prophet & Ratio \\
+\midrule
+ \(2\)& \(2^{11}\)&12&1424457214748&1970309452001&722961163943\\
+ \(16\)& \(2^{18}\)&12&1440142181944&1992893453301&722638824247\\
+ \(128\)& \(2^{22}\)&15&1440756556923018&1993752842706145&722635487238960\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Outward rounding.}
+Let \(S\) be the least common multiple of \(10^{32}\) and the denominators
+of all rewards, including \(a\). Store bounds in integer units of \(1/S\).
+With a common denominator \(D\) for the atom probabilities, let \(m_v\)
+be the integer mass at support value \(v\). For integer \(x\),
+\[
+ DS\, T(x/S)
+   = x\sum_{Sv\le x} m_v+\sum_{Sv>x}m_v(Sv).
+\]
+Sorted support, prefix masses, and suffix reward sums make this an integer
+evaluation after a binary search. Start with the exact base values.
+Apply the recursions to the lower endpoints, rounding each updated state
+down to the grid, and likewise round the upper updates up. All coefficients
+are nonnegative and \(T\) and the maximum are nondecreasing. Induction
+therefore encloses both states, including the freshly computed \(A_k\)
+used in the update of \(B_k\).
+
+For \eqref{eq:prophet}, enclose \(1-q_i\) on the same grid. Repeatedly
+square its nonnegative endpoint interval \(\log_2 N\) times, rounding
+outwards after each squaring. Subtraction from one exchanges the endpoints.
+Equation~\eqref{eq:prophet} then has positive weights and can be summed
+with exact rational arithmetic. If the final online and prophet intervals
+are \([L_B,U_B]\) and \([L_P,U_P]\), the quotient lies in
+\([L_B/U_P,U_B/L_P]\) since \(L_P\ge a>0\). Integer comparisons against the
+two strict cell boundaries certify each entry of Table~\ref{tab:cells}.
+
+\paragraph{Independent calculation.}
+A second implementation, \texttt{paper/verify.py}, uses only lower
+approximations for the Bellman states. With \(H=125\cdot2^{96}\) and
+\(h=1/H\), all rewards lie on the grid \(h\mathbb Z\).
+For \(0\le x\le N\), it rounds down the residual update
+\[
+ T(x)=x+\frac{N-x}{N^2}
+       +\frac{\lambda}{JN}\sum_{i=1}^J\pos{b_i-x},
+ \qquad y_+=\max\{y,0\}.
+\]
+It uses that update on both states and rounds down again after taking the
+weighted average in \(B_k\). The map \(T\) is 1-Lipschitz since
+\(x\mapsto\max\{x,v\}\) is 1-Lipschitz for each \(v\).
+The same bound holds for \(x\mapsto\max\{a,x\}\). If both errors through
+step \(k-1\) are at most \(e\), then the error in the new \(A_k\) and
+in the separately rounded \(T(B_{k-1})\) is at most \(e+h\).
+The weighted average preserves that bound before rounding. Thus both states
+at step \(k\) underestimate by at most \(2kh\), by induction from zero
+error. This gives a single analytic allowance \(2Nh\) for the last step.
+
+For the prophet, the second implementation bounds the probability of the
+union of \(N\) independent level exceedances by the Bonferroni inequalities.
+For each \(q_i\), the alternating binomial sum through degree 22 is a lower
+bound on \(1-(1-q_i)^N\), and the sum through degree 21 is an upper bound.
+Both sums use exact fractions. The second implementation checks all three
+15-place cells without using the first implementation or its output.
+
+\paragraph{Reproduction.}
+From the repository root, using Python 3.10 or later and its standard
+library, run
+\begin{verbatim}
+cd problems/026-prophet-secretary
+python3 -B check.py
+python3 -I -B paper/verify.py
+\end{verbatim}
+Each command ends with \texttt{PASS}. In one run with Python 3.14, the
+first took 11.2 seconds and reproduced \texttt{results/run.txt} verbatim.
+The second took 5.8 seconds. Both used less than 16 MiB peak resident
+memory. The first command also checks the two auxiliary rows in
+Table~\ref{tab:cells}, including the steps at which the maximizing
+branches change. Those auxiliary rows use the same law \eqref{eq:law}
+with different parameters. For \(J=2\), they are \(a=4/5\), \(\lambda=2/5\)
+and \((b_1,b_2)=(5/4,11/8)\). For \(J=16\), they are \(a=411/500\),
+\(\lambda=81/200\) and \(b_i=(19643+214(i-1))/16000\).
+
+\section{Remarks}
+The interval in Theorem~\ref{thm:main} locates the ratio of the specified
+input. Only its upper endpoint yields a bound on the universal constant.
+Smaller ratios might occur for other intermediate levels, different
+masses, or distributions outside this family. The exact value of
+\(\CPS\) remains open. The calculation assumes that future labels are
+hidden until arrival. Revealing the whole permutation in advance changes
+the continuation value even if the underlying draws remain independent.
+This manuscript has not been peer reviewed.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

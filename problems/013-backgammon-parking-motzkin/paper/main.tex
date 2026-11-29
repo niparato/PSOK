@@ -1,0 +1,91 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Motzkin counts for backgammon parking with an increasing prefix}
+\hypersetup{pdftitle={Motzkin counts for backgammon parking with an increasing prefix},pdfauthor={PSOK contributors}}
+\author{PSOK contributors}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every $n\ge k\ge1$ we count preference lists giving the outcome $1\cdots k\,n\cdots(k+1)$ under backgammon parking. The answer is an integer linear combination of $2k$ consecutive Motzkin numbers, from $M_{n-k+1}$ to $M_{n+k}$. We identify the count with paths of length $n+k$ having no level step before their $k$th rise. Forward counts through $n=11$ and reverse counts through $n=19$ agree with the formula.
+\end{abstract}
+\section{Introduction}
+In the rule of Clifton, Harris and Khaqan \cite{chk}, car $i$ takes its preferred space $a_i\in[n]$ on arrival, whether empty or not. A displaced car parks in the first empty space, counting from space~1. After cars $1,\ldots,n$ have arrived, reading their labels in space order gives $O_B(a)$. For a decreasing outcome the number of preimages is the Motzkin number $M_n$ (Theorem~1.8). Prefixing the decreasing suffix by $1$, or by $1,2$, gives respectively $M_{n+1}-M_n$ and $M_{n+2}-2M_{n+1}+M_n-M_{n-1}$ (Corollaries~1.9--1.10). Question~5.2 asks for a Motzkin formula for any fixed prefix $1,\ldots,k$. We give the coefficients by a recurrence independent of $n$.
+
+\section{Main result}
+Let $T(L,h)$ count walks of $L$ steps from height $h$ to zero with increments $-1,0,1$ and all heights nonnegative; $M_L=T(L,0)$. For $0\le j\le r$ put
+\[
+ c(r,j)=\binom{r+j}{j}-\binom{r+j}{j-1},
+\]
+with a negative lower index giving zero. This ballot number counts nonnegative prefixes of $r$ rises and $j$ falls: reflecting the steps through the first visit to $-1$ counts the bad prefixes by the subtracted term.
+\begin{theorem}
+For $n\ge k\ge1$ the number $N_k(n)$ of preimages of $1\cdots k\,n(n-1)\cdots(k+1)$ is
+\[
+ N_k(n)=\sum_{j=0}^{k-1} c(k-1,j)\,T(n-j,k-j).
+\]
+Equivalently it counts nonnegative excursions of length $n+k$ with at least $k$ rises and no level step before rise $k$.
+\end{theorem}
+Indeed, cutting just after that rise leaves $k-j$ units of height when the preceding prefix has $j$ falls. It remains to prove that the excursions count the parking histories.
+
+\section{Proof}
+\paragraph{Removing the last car.} In a partial state with $t$ cars let $w$ be the word to the left of the first hole (the entire street if full). Car $t$ must have preferred its present space. Undo its arrival either by emptying that space or by returning some $w_q\ne t$ to it and leaving space $q$ empty. These are exactly the predecessors: only a hole before every current hole could have received a displaced car. Each choice fixes the last preference. Consequently the history count $f(t;w)$ depends only on $t,w$, by induction from $f(0;\varnothing)=1$. More explicitly, for $p=|w|$:
+\begin{itemize}
+\item If $t$ lies outside $w$, sum $f(t-1;\cdot)$ over the prefixes of lengths $0,\ldots,p$.
+\item If $t=w_s$, take the prefixes of lengths $0,\ldots,s-1$ and, for every $s<q\le p$, the word $w_1\cdots w_{s-1}w_q w_{s+1}\cdots w_{q-1}$.
+\end{itemize}
+Write $I_q=1\cdots q$. Then $f(t;I_q)=c(t,q)$: the empty-prefix value is one, successive prefix sums give $f(t;I_q)-f(t;I_{q-1})=f(t-1;I_q)$ for $0<q<t$, and the last two entries at $q=t-1,t$ coincide. These are the ballot triangle recurrences.
+
+\paragraph{Two parking recurrences.} Set $Q(k,m)=N_k(k+m)$, allowing $k=0$ for the decreasing word. Define $G(k,d,l)$ to be $f(t;w)$ at $t=k+d+l+1$ with prefix $I_k$, then $k+d+1$, then the $l$ labels from $t$ down to $k+d+2$. In particular $G(k,0,l)=Q(k+1,l)$. We claim
+\begin{align}
+ Q(k,m+1)&=c(k+m+1,k)+\sum_{l=0}^{m-1}G(k,m-1-l,l),\label{one}\\
+ G(k,d,l)-G(k,d-1,l)&=G(k-1,d+1,l)\quad(k,d\ge1).\label{two}
+\end{align}
+For \eqref{one}, remove the largest label just after $I_k$. The short prefixes contribute $\sum_{q=0}^k c(k+m,q)=c(k+m+1,k)$ (also when $m=0$, by the ballot recurrence). The later spaces give exactly the $G$ words in the sum.
+
+For \eqref{two}, undo the $l+1$ largest cars in $G$ in order. The $d$ missing intermediate labels never enter the prefix. The small labels that survive each cut form $I_u$ for some nonincreasing $u\le k$: every nontruncating replacement acts to their right. At the end the count is therefore $\sum_r \gamma(k,l;r)c(k+d,r)$, where $\gamma$ counts the branch sequences ending with $I_r$. The branch choices depend only on the positions and relative order of the large labels, not on $d$. When $r\ge1$, label~1 survives every step. Removing it and decrementing the other labels bijects these branch sequences with those counted by $\gamma(k-1,l;r-1)$: each cut is one place shorter and each replacement one place earlier. Prepending~1 reverses even a cut to the empty word. Taking the difference in $d$ cancels $r=0$ and replaces $c(k+d,r)$ by $c(k+d,r-1)$, proving \eqref{two}. When $k=0$ only $r=0$ occurs, so $G(0,d,l)=Q(1,l)$ for all $d$.
+
+\paragraph{The same recurrences for paths.} Let $\widetilde Q(k,m)$ count the stated excursions of length $2k+m$, taking $\widetilde Q(0,m)=M_m$. Set
+\[
+ \widetilde G(k,d,l)=\sum_{j=0}^k c(k+d,j)T(k+1+l-j,k+1-j).
+\]
+The cut at rise $k+1$ gives $\widetilde G(k,0,l)=\widetilde Q(k+1,l)$; the ballot recurrence and an index shift give \eqref{two} for the tilded quantities.
+
+To see \eqref{one}, partition excursions of length $2k+m+1$ at rise $k+1$, if present. If absent there are just $k$ rises. Turning all level steps into rises gives a ballot prefix with $k+m+1$ rises and $k$ falls. In reverse, flatten all rises after the first $k$: there are only $k$ falls in total, so this cannot make a negative height. If the extra rise exists, let $d$ be the number of level steps before it (all after the first $k$ rises), and $j\le k$ the number of earlier falls. The same replacement on the prefix gives $c(k+d,j)$ choices. Since the excursion has at least $k+1$ rises and as many falls, $d\le m-1$. After the extra rise the remaining length is $k+1+l-j$ at height $k+1-j$, where $l=m-1-d$. This is precisely the summand in $\widetilde G$. For $k=0$ the initial cut is at the origin.
+
+\paragraph{Identifying the counts.} For $k=0$ the decreasing-word theorem gives $Q(0,m)=M_m$, including the empty word. Differencing \eqref{one} at successive $m$ and using independence of $d$ gives $G(0,d,m)=M_{m+2}-M_{m+1}=T(m+1,1)$. This equals $\widetilde G(0,d,m)$. Induct on $k$. Equality of the $G$'s for $k-1,d=0$ first gives equality of the $Q$'s at $k$ for all $m$. Subtract successive instances of \eqref{one} and apply \eqref{two} to obtain
+\begin{align*}
+ Q(k,m+2)-Q(k,m+1)={}&c(k+m+2,k-1)+G(k,0,m)\\
+ &+\sum_{l=0}^{m-1}G(k-1,m+1-l,l).
+\end{align*}
+Every term except $G(k,0,m)$ is already identified with its path counterpart, so that term agrees as well. Induction in $d$ via \eqref{two} finishes the proof.
+
+\paragraph{Motzkin coefficients.} For the index shift $E M_i=M_{i+1}$, first-step decomposition gives $T(L,h)=P_h(E)M_L$, where
+\[
+ P_0=1,\quad P_1=E-1,\quad P_{h+1}=(E-1)P_h-P_{h-1}.
+\]
+Thus apply $\sum_{j=0}^{k-1}c(k-1,j) E^{k-j}P_{k-j}(E)$ to $M_{n-k}$. The powers range from 1 to $2k$, with highest coefficients $1,-k$ in descending order. For $k\ge2$ the lowest two in ascending order are $-c(k-1,k-1),c(k-1,k-1)$: only $E P_1$ contributes there since $P_2(0)=0$. For example $k=3$ gives
+\[
+ M_{n+3}-3M_{n+2}+3M_{n+1}-3M_n+2M_{n-1}-2M_{n-2}.
+\]
+
+\section{Computational verification}
+The finite count tables are \path{results/run_n1_11.txt} and \path{results/run_backward_19.txt}. The forward program (\path{src/main.rs}) extends every occupied configuration by every one of the $n$ preferences. Adding multiplicities for identical configurations is exact because the next outcome depends only on the current cars and the preference. Thus each layer counts every history once, and every final permutation occurs (all cars can prefer their final spaces). The reverse program \texttt{backward.py} instead sums over the predecessors above. The checker compares the path formula to every $(n,k)$ with $0\le k<n$ in the tables: 66 forward and 190 reverse counts, with no discrepancies. It also tests the prefix compression on 3000 sampled partial states, the two pairs of recurrences on small parameter boxes, and the coefficient expansion for $k\le9$, $0\le n-k\le14$. See \path{results/check_proof.txt}.
+
+To check the supplied tables from the problem directory, run \texttt{python3 check\_proof.py}. To regenerate them independently of those files, use a shell with Cargo and Python~3:
+\begin{verbatim}
+cargo build --release
+for n in 1 2 3 4 5 6 7 8 9 10 11; do
+  target/release/bgpark "$n"
+done > forward.txt
+python3 backward.py 19 > reverse.txt
+python3 check_proof.py forward.txt reverse.txt
+\end{verbatim}
+\section{Remarks}
+The finite comparisons do not extrapolate a sequence: the recurrence identification proves the formula for unbounded $n,k$. The theorem concerns one family of outcomes, not the distribution on all permutations. This result has not been peer reviewed.
+\raggedright
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

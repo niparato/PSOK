@@ -1,0 +1,86 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Strongly connected preference graphs without directed four-cycles},pdfauthor={PSOK contributors}}
+\newtheorem{theorem}{Theorem}
+\raggedbottom
+\title{Strongly connected preference graphs without directed four-cycles}
+\author{PSOK contributors}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a $4\times5$ two-player game whose preference graph is strongly connected but contains no directed four-cycle, contrary to Conjecture~4.11 of Biggar and Shames. All $380$ ordered pairs of distinct profiles are reachable. For dimensions $2\le m\le n$, such a game exists exactly when $m=3$ and $n\ge8$, or $m\ge4$ and $n\ge5$. Thus $20$ is the least number of profiles. The example can be checked from payoffs alone; the minimality proof uses finite unsatisfiability certificates. Allowing ties does not change the dimensions.
+\end{abstract}
+
+\section{Introduction}
+In Definition~3.1 of Biggar and Shames~\cite{pref}, the vertices are pure strategy profiles. Two profiles differing in the strategy of exactly one player are joined by an arc toward the one giving that player the higher payoff, and by both arcs in case of a tie. In a two-player game only profiles sharing a row or a column can be adjacent. We call preferences strict when all these unilateral comparisons are strict. Strong connectivity means that each profile can reach every other by a directed path.
+
+In strict games, a directed cycle on four distinct profiles corresponds to a Matching Pennies subgame. Theorem~4.10 of~\cite{pref} implies that a strongly connected strict zero-sum game with at least two strategies per player contains such a subgame. Conjecture~4.11 of the v1 paper asks whether strong connectivity forces a four-cycle for two-player games in general. We exhibit a strict counterexample and determine all dimensions in which the conjecture fails.
+
+\section{Main result}
+\begin{theorem}
+Suppose the players have $m,n$ pure strategies, with $2\le m\le n$ after interchanging players if necessary. A strongly connected preference graph without a directed four-cycle is realizable precisely for
+\[
+  (m=3,\ n\ge8)\qquad\text{or}\qquad(m\ge4,\ n\ge5).
+\]
+The classification holds both for strict games and for games in which ties are permitted.
+\end{theorem}
+The smallest example, by number of profiles, has the following payoff pairs. The first entry is the row player's payoff and the second the column player's.
+\begin{center}
+\begin{tabular}{rccccc}\toprule
+ &0&1&2&3&4\\\midrule
+0 & $(0,2)$ & $(1,0)$ & $(3,1)$ & $(3,3)$ & $(2,4)$\\
+1 & $(1,1)$ & $(2,4)$ & $(1,0)$ & $(0,2)$ & $(3,3)$\\
+2 & $(2,4)$ & $(3,2)$ & $(2,3)$ & $(1,0)$ & $(0,1)$\\
+3 & $(3,3)$ & $(0,2)$ & $(0,1)$ & $(2,4)$ & $(1,0)$\\\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Proof}
+\paragraph{Two witnesses and an extension.}
+Direct comparison of payoffs in the table gives $70$ arcs. The finite checks in Section~4 give reachability for $380/380$ ordered pairs of distinct vertices and zero directed four-cycles. For a second strict table, of size $3\times8$, the counts are $552/552$ reachable pairs and zero four-cycles.
+
+In a strict game there is no cycle within one row or one column, since payoffs for the moving player strictly increase there. A four-cycle using both coordinates must change each twice to return to its starting point. The changes must alternate: two consecutive changes of the same coordinate would have to restore it and repeat a vertex. Thus only the two circuits of each rectangle need be excluded.
+
+Clone any column $c$ by copying its order on rows to a new column $c'$. In each row insert $c'$ immediately above $c$ in the column player's order. A rectangle using both copies cannot be cyclic: its vertical edges have the same orientation on rows. A rectangle using only the clone in place of $c$ has the original orientations. All old arcs remain, and each clone vertex is accessible from its original. To return, take any path from the corresponding original vertex until it first leaves $c$. Copy the initial vertical moves in $c'$; the first horizontal move goes to a column better than $c$ and hence better than $c'$. This reaches the old graph. Row cloning is symmetric. Iterating on the two witnesses gives all dimensions asserted in the theorem.
+
+\paragraph{The excluded strict games.}
+For two rows, let $b_0,b_1$ be the column player's favorite columns in rows $0,1$. At $(i,b_i)$ only the row player can move, and must be able to do so for strong connectivity. The two columns must therefore differ, and
+\[
+ (0,b_0)\to(1,b_0)\to(1,b_1)\to(0,b_1)\to(0,b_0)
+\]
+is a four-cycle. For three rows it suffices to exclude $3\times7$: any smaller strict counterexample could be cloned up to that size. Only $4\times4$ remains.
+
+For each of these last two exclusions the computer checks an unsatisfiable Boolean formula. There is one direction bit per unordered pair in each column or row. For each triple in a line forbid both directed triangles. This is equivalent to transitivity: $a\to b\to c$ forces $a\to c$. Every resulting order is realizable by rank payoffs. For each rectangle forbid the conjunction of its four arcs in each of the two cyclic directions. Without loss of generality sort rows by column zero, then sort \emph{only the remaining columns} by row zero. These independent relabelings justify the fixed comparison bits.
+
+For forward reachability use variables at stages $t=0,\ldots,mn-1$, starting with just $(0,0)$ marked. Marking $u$ at stage $t+1$ requires that it was marked at $t$ or has a marked predecessor at $t$ with an arc to $u$. Require all marks at the last stage. Use a second set of marks for the reversed arcs. Induction makes every mark sound; conversely, marking all vertices reachable within $t$ steps supplies witnesses, since simple paths have at most $mn-1$ edges. These conditions therefore represent \emph{all} strict counterexamples up to relabeling, not merely those with a particular choice of spanning paths. The two unsatisfiability checks complete the strict classification.
+
+\paragraph{Removing ties without losing reachability.}
+Take a tie block $B$ in a row of a strongly connected game, and temporarily remove its internal arcs to form $H$. The underlying undirected graph remains connected: any removed edge has a detour through another row. Every vertex of $H$ is reachable from some point of $B$ and can reach some point of $B$, by shortening original paths at their last departure or first arrival. Suppose $H$ has no path between distinct points of $B$. For any vertex $v$, concatenation at $v$ then forces its possible departure and arrival points in $B$ all to equal a single $b(v)$ (allow paths of length zero). Along any arc $v\to w$ the same argument gives $b(v)=b(w)$. By undirected connectivity this is constant, impossible since $b(x)=x$ on $B$.
+
+There is thus an $H$-path $x\leadsto y$ for distinct $x,y\in B$. Break the tie by putting $y$ last in preference (worst) and $x$ first (best), ordering the rest arbitrarily. Any block vertex can climb to $x$, take the path to $y$, and climb to any other block vertex. This replaces the removed arcs by paths, so strong connectivity survives. The refined graph is a subgraph of the original and cannot acquire a four-cycle. Repeat for every row and column block. Hence a counterexample with ties yields a strict one of the same size.
+
+\section{Computational verification}
+The two payoff certificates are supplied as JSON arrays \texttt{u1}, \texttt{u2}. From the repository root, run the standard-library Python checker on both:
+\begin{verbatim}
+cd problems/018-preference-graph-4-cycle
+python3 verify_game.py results/ex_4x5_strong.json results/ex_3x8_strong.json
+\end{verbatim}
+It checks dimensions and strictness and constructs every unilateral arc. Warshall's recurrence successively allows each profile as an intermediate vertex, giving all ordered reachabilities. The checker follows every directed walk of length three on distinct vertices and tests for an arc back to the start. Division by four removes the four choices of start, so this test does not rely on the rectangle argument. Both tables pass; \path{results/verify.txt} also records cloned games and the Matching Pennies control (one four-cycle).
+
+The negative certificates are DRAT refutations. The logs \path{results/run_min.txt} and \path{results/run_all.txt} record successful checks for $3\times7$ (7686 variables, 14732 clauses) and $4\times4$ (3440 variables, 6449 clauses), respectively. The original formulas and proofs are not bundled. To regenerate them, install the Python solver package and place a built \texttt{drat-trim} executable beside \path{prefgraph.py}; then, in the same directory, run
+\begin{verbatim}
+python3 -m pip install python-sat
+python3 prefgraph.py 3 7 strong proof
+python3 prefgraph.py 4 4 strong proof
+\end{verbatim}
+Each command emits a CNF and a DRAT file, calls the proof checker and must report \texttt{UNSAT} and \texttt{drat-trim: VERIFIED}. Neither a solver nor these refutations are needed to disprove the conjecture with the displayed table.
+
+\section{Remarks}
+The minimum of $20$ profiles assumes at least two strategies per player. The example is a general-sum game, not an exception to the zero-sum theorem. In a strict game a pure Nash equilibrium would be a sink, which the example cannot have. This inference need not hold with ties, since indifferent deviations give arcs in both directions. This result has not been peer reviewed.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

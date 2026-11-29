@@ -1,0 +1,4 @@
+n=6 k=6: Black cannot win within 6 moves | winning first moves (up to 180°): [] | nodes 3684 | 0.00s
+n=6 k=7: Black cannot win within 7 moves | winning first moves (up to 180°): [] | nodes 363153 | 0.07s
+n=6 k=8: Black cannot win within 8 moves | winning first moves (up to 180°): [] | nodes 22552052 | 4.75s
+n=6 k=9: Black cannot win within 9 moves | winning first moves (up to 180°): [] | nodes 1952642388 | 495.03s

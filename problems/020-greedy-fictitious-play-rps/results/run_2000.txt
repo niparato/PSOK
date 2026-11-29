@@ -1,0 +1,16 @@
+t=1: BR (P,P) ties (1,1) eta=2/3 unique=True gap=2/3 t*gap=2/3
+t=2: BR (S,S) ties (2,2) eta=1/2 unique=True gap=1/3 t*gap=2/3
+t=3: BR (R,R) ties (2,2) eta=1/3 unique=True gap=2/9 t*gap=2/3
+t=4: BR (P,P) ties (2,2) eta=1/4 unique=True gap=1/6 t*gap=2/3
+t=5: BR (S,S) ties (2,2) eta=1/5 unique=True gap=2/15 t*gap=2/3
+t=6: BR (R,R) ties (2,2) eta=1/6 unique=True gap=1/9 t*gap=2/3
+t=7: BR (P,P) ties (2,2) eta=1/7 unique=True gap=2/21 t*gap=2/3
+t=8: BR (S,S) ties (2,2) eta=1/8 unique=True gap=1/12 t*gap=2/3
+t=9: BR (R,R) ties (2,2) eta=1/9 unique=True gap=2/27 t*gap=2/3
+t=10: BR (P,P) ties (2,2) eta=1/10 unique=True gap=1/15 t*gap=2/3
+t=11: BR (S,S) ties (2,2) eta=1/11 unique=True gap=2/33 t*gap=2/3
+t=12: BR (R,R) ties (2,2) eta=1/12 unique=True gap=1/18 t*gap=2/3
+t=100: BR (P,P) ties (2,2) eta=1/100 unique=True gap=1/150 t*gap=2/3
+t=1000: BR (P,P) ties (2,2) eta=1/1000 unique=True gap=1/1500 t*gap=2/3
+t=2000: BR (S,S) ties (2,2) eta=1/2000 unique=True gap=1/3000 t*gap=2/3
+rounds 1..2000: eta differs from (2/3, 1/t) or argmin not unique at 0 rounds

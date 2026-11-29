@@ -1,0 +1,1 @@
+B_5: 2017 sets S with |S| <= 2 tried; size 19 reachable with |N(W)| <= 2: False

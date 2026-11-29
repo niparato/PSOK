@@ -1,0 +1,14 @@
+(7.4), (7.5) -> CC11222CCCC21C/1C/A CC11222CCCC21C/1C/A equal and as (7.6): True
+Table 5 CCC11C/1CC1CC: terminates False, repeats C11C/CC1CCC1C/B after 17 tricks
+Table 5 11CC1C/CCCC1C: terminates False, repeats 11CC1C/CCCC1C/A after 16 tricks
+Table 5 C1CC1C/CCC11C: terminates False, repeats C1CC1C/CCC11C/A after 16 tricks
+Table 5 (32,1): [16, 13, 6] -> END
+collision: 1CCC11/CCCC1C/A -> CCC111C/CCC1C/A | END
+           CCCC11/C1CC1C/A -> C11/CC1CCCC1C/B -> CCC111C/CCC1C/A | END
+  first common state CCC111C/CCC1C/A, predecessors 1CCC11/CCCC1C/A and C11/CC1CCCC1C/B differ: True | both end: True
+(52,4) deal 4C1CC1CCCCC42CC33C21C4CCCC/CCCCCCC3CC2C3CCC2CCCCCC41C/A: sizes 26/26, counts [('1', 4), ('2', 4), ('3', 4), ('4', 4), ('C', 36)]
+(52,4) deal 4CC4C1CC1CCCCC42CC33C21C4C/1CCCCCCCCC3CC2C3CCC2CCCCCC/A: sizes 26/26, counts [('1', 4), ('2', 4), ('3', 4), ('4', 4), ('C', 36)]
+  first common state after tricks 1 and 2: C1CC1CCCCC42CC33C21C4CCCC4CCCC/CCC3CC2C3CCC2CCCCCC41C/A
+  predecessors differ: True; d1 ends after 25 tricks: True; d2 ends after 26 tricks: True; same tail: True
+loop entry: 1CC1CC/C1CC1C/A -> CC1CC1C/1CC1C/A -> 1CC1C/CC1CC1C/B -> CC1CC1C/1CC1C/A; loop length 2, transient ['1CC1CC/C1CC1C/A']
+other deals touching the loop or its transient: 0

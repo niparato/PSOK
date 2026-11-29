@@ -1,0 +1,5 @@
+P2 x P5: P (second player wins)
+P2 x P6: P (second player wins)
+P2 x P7: N (first player wins), winning first moves [(0, 1), (0, 5), (1, 1), (1, 5)]
+P2 x P8: P (second player wins)
+P3 x P4: P (second player wins)

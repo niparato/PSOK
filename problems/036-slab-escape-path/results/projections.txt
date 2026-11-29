@@ -1,0 +1,4 @@
+chart, support leaves, convexity leaves, subdivisions, max depth
+1 101 23 41 8
+2 4 0 1 1
+3 1 0 0 0

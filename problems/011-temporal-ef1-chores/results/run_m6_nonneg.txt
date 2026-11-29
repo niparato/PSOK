@@ -1,0 +1,1 @@
+m=6 pos=False: unsat (build 0.4s, solve 0.1s)

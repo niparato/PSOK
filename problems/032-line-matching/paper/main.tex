@@ -1,0 +1,335 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amssymb}
+\usepackage[letterpaper,hmargin=1.35in,vmargin=1.12in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={PSOK contributors},pdftitle={Balanced request sequences for online matching on the line}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\OPT}{\operatorname{OPT}}
+\title{Balanced request sequences for online matching on the line}
+\author{PSOK contributors}
+\date{}
+\begin{document}
+\begin{abstract}
+For online minimum-cost matching on the real line against an oblivious
+adversary, we prove that the optimal randomized competitive ratio
+\(R_n\) is at least \(\tfrac25\sqrt{\log_2(n+1)}\) for every \(n\ge1\).
+The lower limit of \(R_n/\sqrt{\log_2(n+1)}\) is at least
+\(\tfrac45\sqrt{\pi/(2\log_2 6)}>0.6236\). We use a balanced sign
+sequence to choose requests at successively coarser scales. The balance
+condition makes the offline optimum identical on every sequence, while
+a spacing inequality bounds the expected online cost in each round.
+For \(n=2^{331}-1\), 4224 rational state weights give a lower bound
+strictly between \(10.195375608187\) and \(10.195375608188\).
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+Fix \(n\) servers on the real line and reveal their positions to an
+online algorithm. Requests arrive one at a time. Each must be assigned
+immediately and irrevocably to an unused server, at a cost equal to the absolute
+difference of their positions. There are exactly \(n\) requests. An
+input \(I\) specifies both the server positions and the ordered request
+sequence, independently of the algorithm's private randomness. Let
+\(C_A(I)\) be the total cost of algorithm \(A\) and let \(\OPT(I)\) be the
+minimum cost of an offline perfect matching. In the model
+of Peserico and Scquizzato \cite{PS}, \(R_n\) is the infimum over
+randomized algorithms of the least \(r\) for which
+\[
+ \E C_A(I)\le r\,\OPT(I) \qquad\text{for every fixed input }I.
+\]
+This formulation also covers inputs of offline cost zero.
+
+For \(n=2^i-1\), Theorem 2.3 of the journal paper \cite{PS} gives a
+lower bound of \(\sqrt{i}/15\) using equally spaced servers.
+More precisely, the per-round estimate and the offline bound in its
+proof give
+\begin{equation}\label{old}
+ \frac{(n+1)i}{12n(\sqrt{i}+3+2^{-n})}.
+\end{equation}
+Thus the coefficient of \(\sqrt{i}\) in this estimate tends to
+\(1/12\) on that subsequence. We give a larger explicit coefficient
+for the same worst-case quantity \(R_n\), including server counts
+between consecutive powers. Our placements generally have unequal
+spacings. A deterministic algorithm gives the upper bound
+\(O(\log n)\) on the line \cite{R}.
+
+The hard distribution uses just one sign choice per scale. Two features
+allow us to keep the constants explicit. Alternating servers in the
+ordered set of candidate requests makes the offline cost a cut
+integral with a simple random-walk law. Sampling signs without
+replacement fixes this cost across the entire support. The dependence
+between rounds then enters the online lower bound through the mean
+absolute displacement of a walk conditioned to return to the origin.
+
+\section{Main result}
+\begin{theorem}\label{main}
+In the model above, for every integer \(n\ge1\),
+\[
+ R_n\ge\tfrac25\sqrt{\log_2(n+1)},\qquad
+ \liminf_{n\to\infty}\frac{R_n}{\sqrt{\log_2(n+1)}}
+ \ge\tfrac45\sqrt{\frac{\pi}{2\log_2 6}}.
+\]
+More generally, let \(b\ge4\) and \(k\ge2\) be even integers with
+\(b^k\le n+1\), and put \(q_k=2^{-k}\binom{k}{k/2}\). Then
+\begin{equation}\label{short}
+ R_n\ge\frac{b-2}{b-1}\,\frac{k+1-q_k^{-1}}{kq_k}.
+\end{equation}
+\end{theorem}
+An unsimplified bound \eqref{full} retains a positive sum of
+finite-scale terms. It is the one evaluated in the numerical example.
+
+\section{Proof}
+\subsection{A distribution on inputs}
+Start with \(n_0=b^k-1\). Round \(s\), with the rounds processed in
+the order \(k,k-1,\ldots,1\), has \(m_s=(b-1)b^{s-1}\) equal cells
+partitioning \([0,1]\). The two candidate points in cell \(j\) are
+\[
+ u_{s,j}=\frac{4j+1}{4m_s},\qquad
+ v_{s,j}=\frac{4j+3}{4m_s},\qquad 0\le j<m_s.
+\]
+All \(2n_0\) candidates are distinct. Indeed, equality across scales
+would make an odd integer times a positive power of \(b\) odd.
+Order all candidates together and place one server at each point
+of even rank, starting the ranks at one. Choose a sign vector
+\((\varepsilon_k,\ldots,\varepsilon_1)\) uniformly from the
+\(\binom{k}{k/2}\) vectors with \(k/2\) entries of each sign.
+In round \(s\), request all \(u_{s,j}\) in increasing \(j\) when
+\(\varepsilon_s=+1\), and all \(v_{s,j}\) in the same order otherwise.
+The total number of requests is \(\sum_s m_s=n_0\).
+
+\subsection{Offline cost on each sequence}
+\begin{lemma}\label{offline}
+For every balanced sign vector,
+\(\OPT=\beta_k:=kq_k/4\).
+\end{lemma}
+\begin{proof}
+Pairing sorted requests with sorted servers minimizes total distance
+by uncrossing inverted ranks. At any cut \(x\), apart from endpoints,
+the edges in this matching cross in only one direction. Thus if \(D(x)\)
+is the number of requests to the left minus the number of servers to
+the left, the total length is \(\int_0^1 |D(x)|\,dx\).
+
+Write \(C(x)\) for the number of candidate points to the left and let
+\(I_s(x)\) indicate that the cut lies between the two candidates of
+a cell at scale \(s\). A completed cell contributes two candidates
+and one request. A cut cell between candidates contributes one
+candidate and \((1+\varepsilon_s)/2\) requests. It follows that the
+request count is \((C+T)/2\) with \(T=\sum_s\varepsilon_s I_s\).
+The server count is \(\lfloor C/2\rfloor\). Since \(C\equiv T\bmod 2\),
+\[
+ D(x)=\lceil T(x)/2\rceil .
+\]
+
+For a uniformly sampled cut \(x\), the indicators \(I_s(x)\) are
+independent fair bits. In fact, translation modulo one by
+\(1/(2m_s)\) flips \(I_s\) and preserves all finer bits \(I_t\),
+\(t>s\), because \(m_t/(2m_s)\) is an integer. This
+measure-preserving map bisects every event specifying the finer bits.
+Induction from the finest scale proves the assertion.
+
+Fix the sign vector. As \(\sum_s\varepsilon_s=0\), the variable
+\(2T=\sum_s\varepsilon_s(2I_s-1)\) has the law of \(W_k\), the sum of
+\(k\) independent fair signs. The identity
+\(|\lceil t/2\rceil|+|\lceil-t/2\rceil|=|t|\) for all integers \(t\)
+and the symmetry of \(T\) now give
+\(\OPT=\E|W_k|/4\). For the last evaluation, sum
+\[
+ (2j-k)\binom{k}{j}
+   =k\left(\binom{k-1}{j-1}-\binom{k-1}{j}\right)
+\]
+over \(j>k/2\). Doubling to include both tails and dividing by \(2^k\)
+gives \(\E|W_k|=kq_k\).
+\end{proof}
+
+\subsection{The online cost of a round}
+Fix the algorithm's private randomness and the signs already exposed.
+At the start of round \(s\), the set \(F\) of free servers is fixed,
+of size \(K_s=b^s-1\). Any candidate \(z\) requested in this round
+costs at least \(d(z,F)=\min_{y\in F}|z-y|\); this remains true for
+every subsequent assignment in the round. The \(2m_s\) candidates are
+spaced by \(\delta_s=1/(2m_s)\). Group them by a nearest member of \(F\),
+breaking ties arbitrarily. For a group of \(\ell\ge2\) candidates,
+the sum of the distances to the chosen server is at least the distance
+between the extreme candidates, at least \((\ell-1)\delta_s\).
+The same inequality holds for \(\ell=1\). There are at most \(K_s\)
+nonempty groups. The sum over all candidates is therefore at least
+\((2m_s-K_s)\delta_s\).
+
+If \(a\) plus signs remain among the \(s\) unexposed signs, the two
+candidate sets are requested with probabilities \(a/s\) and
+\(1-a/s\). Multiplying the sum bound by the smaller probability gives
+the conditional lower bound
+\[
+ g(s,a)=\left(1-\frac{|2a-s|}{s}\right)\frac{2m_s-K_s}{4m_s}.
+\]
+The algorithm may infer the sign from the first request. The distance
+bound uses \(F\) at the start of the round and so still applies
+after that inference.
+
+The remaining signs are a uniform sample without replacement.
+With the convention that an out-of-range binomial coefficient is zero,
+define
+\[
+ H_s=\sum_{a=0}^s |2a-s|\,
+  \frac{\binom{k/2}{a}\binom{k/2}{s-a}}{\binom{k}{s}} .
+\]
+Averaging the conditional estimate at each round, including over the
+private randomness, gives
+\begin{equation}\label{full}
+ \E C_A\ge L_{b,k}:=
+ \sum_{s=1}^k (1-H_s/s)\frac{2m_s-K_s}{4m_s},
+ \qquad R_{n_0}\ge L_{b,k}/\beta_k .
+\end{equation}
+For the second inequality, Lemma~\ref{offline} gives the same positive
+denominator at every leaf, so at least one fixed sequence has expected
+competitive ratio at least \(L_{b,k}/\beta_k\).
+
+For \(n>n_0\), put extra servers at the integers \(n_0+2,\ldots,n+1\)
+and request one at each of these sites before the \(k\) rounds. These
+coincident pairs do not change the request-minus-server count across
+any cut of \(\R\). The offline optimum is still \(\beta_k\).
+Whatever the prefix assignments, exactly \(n_0\) servers remain,
+independently of the signs. The spacing inequality holds even if some
+of the remaining servers lie outside \([0,1]\). Dropping the
+nonnegative prefix cost therefore extends \eqref{full} to all \(n\ge n_0\).
+
+\subsection{A binomial identity and the asymptotic coefficient}
+Let \(Z_i\) be the sum of the first \(i\) signs in order of arrival,
+so the remaining sum is \(-Z_i\). Given \(Z_i\), the next increment
+has mean \(-Z_i/(k-i)\). For \(i<k\) this gives
+\[
+ \E\!\left[|Z_{i+1}|-|Z_i|\,\middle|\,Z_i\right]
+     ={\bf1}_{\{Z_i=0\}}-\frac{|Z_i|}{k-i}.
+\]
+Sum over \(0\le i<k\), using \(Z_0=Z_k=0\) and \(\E|Z_i|=H_{k-i}\).
+A return at \(i=2j\) occurs on exactly
+\(\binom{2j}{j}\binom{k-2j}{k/2-j}\) sign sequences. Summing these
+counts up to and including \(j=k/2\) gives \(2^k\), the coefficient
+of \(x^{k/2}\) in \(((1-4x)^{-1/2})^2\).
+Removing the terminal return and dividing by \(\binom{k}{k/2}\) gives
+\[
+ \sum_{s=1}^k H_s/s=\sum_{i=0}^{k-1}\Pr(Z_i=0)=q_k^{-1}-1 .
+\]
+Since \((2m_s-K_s)/(4m_s)=(b-2)/(4(b-1))+1/(4m_s)\),
+dropping the second summand in \eqref{full} and dividing by \(\beta_k\)
+gives \eqref{short}. By Stirling's formula \(q_k\sim\sqrt{2/(\pi k)}\).
+Choose \(b=6\) and \(k=2\lfloor\log_6(n+1)/2\rfloor\) for \(n\) large.
+Then \(k/\log_2(n+1)\to1/\log_2 6\). Substitution in \eqref{short}
+proves the assertion about the lower limit.
+
+\subsection{A uniform bound through the gaps between scales}
+Put \(h=\log_2(n+1)\). For one server \(R_1=1\). For two servers,
+place them at 0 and 1, request \(1/2\), then request one of the
+endpoints uniformly. Every policy pays 1 in expectation, while both
+leaves have offline cost \(1/2\). For any \(n>2\) use dummy sites
+\(4,\ldots,n+1\), each requested first at its own position. If a dummy
+request is served elsewhere, the prefix already costs at least one.
+On the other histories both original servers remain and the endpoint
+choice is independent. Hence \(R_n\ge2\) for \(n\ge2\), sufficient when
+\(h\le25\).
+
+For \(25<h<10\log_2 6\) we have \(4^{12}<n+1\). Apply
+\eqref{short} with \((b,k)=(4,12)\) and \(q_{12}=231/1024\).
+The result exceeds \(21/10\), whose square exceeds
+\((2/5)^2\cdot26\). Since \(6^5<2^{13}\), this covers the indicated range.
+
+It remains to treat \(h\ge10\log_2 6\). Take \(k\) maximal even with
+\(6^k\le n+1\); thus \(k\ge10\) and \(h<(k+2)\log_2 6\).
+Writing \(w_k=q_k^{-1}\), the recurrence \(w_2=2\),
+\(w_{k+2}/w_k=(k+2)/(k+1)\) gives
+\[
+ \sqrt{1+3k/2}\le w_k\le\sqrt{2k}\qquad(k\ge2\text{ even}).
+\]
+For the lower induction step the squared inequality reduces to
+\((3k+2)(k+2)^2-(3k+8)(k+1)^2=k\ge0\). The upper step follows from
+\(k(k+2)\le(k+1)^2\).
+
+Define \(F_k(w)=w(1-(w-1)/k)\). It increases up to \((k+1)/2\),
+which exceeds \(\sqrt{2k}\) for \(k\ge10\). For \(z=\sqrt{1+3k/2}\),
+\[
+ \frac{F_k(z)}{\sqrt{k+2}}=
+ \sqrt{\frac32}\,\frac{z}{\sqrt{z^2+2}}
+ \left(1-\frac{3}{2(z+1)}\right).
+\]
+Both \(z\)-dependent factors are positive and increasing. The right
+side is smallest at \(k=10\), where \(F_{10}(4)=14/5\).
+Since \((56/25)^2>(2/5)^2\cdot12\cdot(13/5)\) and
+\(\log_2 6<13/5\), \eqref{short} yields
+\[
+ R_n\ge\tfrac45 F_k(w_k)\ge
+ \frac{56}{25}\sqrt{\frac{k+2}{12}}
+ >\tfrac25\sqrt{(k+2)\log_2 6}>\tfrac25\sqrt h .
+\]
+This proves Theorem~\ref{main}.
+
+\section{Computational verification}
+For \(b=6,\ k=128,\ n=2^{331}-1\), the integer inequality
+\(6^{128}\le2^{331}\) makes the construction applicable.
+Formula \eqref{short} then gives a bound exceeding \(10.193122345036\).
+Keeping all terms in \eqref{full} gives the sharper enclosure
+\[
+ 10.195375608187 < L_{6,128}/\beta_{128} < 10.195375608188 .
+\]
+These numbers describe the proven lower bound supplied by this
+distribution. Computing it requires only a count of states, even
+though the distribution has \(\binom{128}{64}\) leaves.
+
+Each row of \path{results/certificate-rows.csv} corresponds to remaining
+counts \(a\) of plus signs and \(s-a\) of minus signs in \([0,64]\),
+excluding the terminal state. This gives \(65^2-1=4224\) rows.
+The columns record \(s,a\), the number of prefixes with these counts,
+the state probability, the conditional plus probability, \(m_s,K_s\),
+\(g(s,a)\), and the contribution to the expected cost. The independent
+verifier \path{check.py} reconstructs the probability by counting
+prefixes and completions. Writing \(A_s\) for the remaining plus count at round \(s\), it uses
+\[
+ \Pr(A_s=a)=\binom{k-s}{k/2-a}\binom{s}{a}\Big/\binom{k}{k/2}.
+\]
+It compares every field using rational arithmetic, checks that every
+state occurs exactly once and that the masses sum to one at each round,
+and writes the stage sums to \path{results/rounds.csv}. For the offline
+cost it enumerates the numbers of active phase bits of either sign
+and compares the resulting cut expectation with \(kq_k/4\).
+
+The checker also verifies the integer induction inequalities. For the
+large-\(k\) part of the uniform bound it takes a separate route:
+it checks the even indices \(10\) through \(34\) exactly and uses
+\(F_k(w_k)\ge\sqrt{3k/2}-2\) for \(k\ge36\).
+Integer powers bracket \(\log_2 6\) and alternating arctangent series
+in Machin's formula bracket \(\pi\), giving
+\[
+ 0.6236<\tfrac45\sqrt{\pi/(2\log_2 6)}<0.6237.
+\]
+As a small independent test of the input model, the verifier enumerates
+available-server subsets and minimizes expected continuation cost over
+each assignment. At \((b,k)=(2,4)\), a test case with 15 servers, it
+finds an optimal expected online cost of \(47/96\) and an offline cost
+of \(3/8\). The same values hold after adding one dummy server. The
+construction for this test is defined at \(b=2\), although the positive
+coefficient in \eqref{short} uses \(b\ge4\).
+
+From the problem directory run
+\begin{verbatim}
+python3 -B check.py
+\end{verbatim}
+Python 3.10 or later and its standard library suffice. The output ends
+with \texttt{PASS}; a sample is in \path{results/run.txt}. One run with
+Python 3.14 took 2.6 seconds and about 50 MiB of peak resident memory.
+The analytic proof of the all-\(n\) bounds is independent of these
+finite computations.
+
+\section{Remarks}
+The constants concern oblivious inputs with arbitrary server placements
+and irrevocable assignments. The equal-spacing instances of \cite{PS}
+form a special subclass for which the present construction gives no
+improved guarantee. There remains a gap between square-root logarithmic
+and logarithmic growth. Neither the optimal order nor a sharp leading
+constant for \(R_n\) follows from these estimates. This manuscript has
+not been peer reviewed.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

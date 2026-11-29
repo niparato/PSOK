@@ -1,0 +1,95 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Firefighting numbers of complete binary trees through depth 16},pdfauthor={PSOK contributors}}
+\newtheorem{theorem}{Theorem}
+\DeclareMathOperator{\ffn}{ffn}
+\raggedbottom
+\title{Firefighting numbers of complete binary trees through depth 16}
+\author{PSOK contributors}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Starting with a complete binary tree on fire, how many vertices must one be able to extinguish per round to clear the tree? At depths $5$ through $13$ the minimum budgets are respectively $4,4,4,5,5,6,6,7,7$; at depth $15$ the minimum is $8$. At depths $14$ and $16$ the bounds are $7$--$8$ and $8$--$9$, excluding the joint outcome $(7,9)$. The lower bounds use specific set sizes at which the external vertex boundary must be large. For the odd-depth upper bounds we convert a two-vertex treatment schedule at depth $7$ into a four-firefighter schedule.
+\end{abstract}
+
+\section{Introduction}
+In the game of Althoetmar, Schade and Sch\"urenberg~\cite{fire}, every vertex of a finite graph $G$ is initially burning. In round $t$ one extinguishes a set $F_t$ of at most $m$ vertices; the surviving fire then spreads to all its neighbors. Thus the burning set changes from $A_{t-1}$ to $A_t=N[A_{t-1}\setminus F_t]$, where $N[\cdot]$ denotes closed neighborhood. There is no permanent protection. The least $m$ for which some schedule reaches $A_t=\varnothing$ is $\ffn(G)$.
+
+Let $B_d$ be the complete binary tree with $d$ edges on each root-to-leaf path and $n=2^{d+1}-1$ vertices. Theorem~1 of~\cite{fire} gives the values $1,2,2,3,3$ through depth four, leaves depths five and six at $3$ or $4$, and bounds $\ffn(B_d)$ above by $\lceil d/2\rceil+1$. Its general lower bound does not determine the values considered here. A related treatment game already supplies useful information: Table~2 in the proof of Theorem~3.4 of~\cite{treat} rules out a set of size $19$ with boundary at most two in $B_5$, and the proof of Theorem~4.3 gives size obstructions at $166,167$ in $B_8$. We compute such obstructions at larger depths and use a treatment strategy, rather than identifying the two games.
+
+\section{Main result}
+For $0\le s\le n$, put $b_d(s)=\min_{|W|=s}|\partial W|$, where $\partial W=N[W]\setminus W$, and write $w_d=\max_s b_d(s)$ for the boundary-width.
+\begin{theorem}
+The widths and firefighting numbers satisfy the following table. A range gives inclusive bounds, not two attained values. Moreover $(\ffn(B_{14}),\ffn(B_{16}))\ne(7,9)$.
+\end{theorem}
+\begin{center}
+\begin{tabular}{r*{12}{c}}
+\toprule
+$d$ &5&6&7&8&9&10&11&12&13&14&15&16\\
+\midrule
+$w_d$ &3&3&3&4&4&5&5&6&6&6&7&7\\
+$\ffn(B_d)$ &4&4&4&5&5&6&6&7&7&7--8&8&8--9\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Proof}
+\paragraph{An invariant for the fire.}
+If $1\le i\le n-m$ and $b_d(i)\ge m$, then $m$ firefighters lose (Lemma~1.1 of~\cite{fire}). Initially at least $i+m$ vertices burn. Whenever this holds, at least $i$ remain after extinguishing; choose $i$ of them. Their closed neighborhood has at least $i+m$ vertices, all burning after the spread. This proves the invariant. Restricting any winning schedule to a subgraph also wins there, so lower bounds pass to larger depths.
+
+\paragraph{Computing the width.}
+Keep three minima for each size in a rooted subtree. Measure the boundary within that subtree. Its root is either in $W$ (state $I$), outside but adjacent to a child in $W$ (state $B$), or outside without such a child (state $O$). At a leaf only $(I,1)$ and $(O,0)$ are possible, at cost zero. To include a new root, add one to the sum of the two child sizes; add the child costs and one for each child root in state $O$. To exclude it, keep the size sum and add one to the cost exactly when a child is in state $I$; this gives state $B$, otherwise $O$. Take the minimum over every pair of child sizes and states, treating impossibility as infinite cost. Every subset splits uniquely at the root, and the only new edges join it to its children. Thus every candidate cost is achievable when finite, and none is missed. The minimum across the three states is $b_d(s)$. Reusing one table for both children does not constrain them to choose the same subset.
+
+The computed maxima give the width row. For the firefighting lower bounds alone it suffices to certify the following five obstructions; the last row counts the sums in the independent check below.
+\begin{center}
+\begin{tabular}{rccccc}
+\toprule
+Depth $d$ & 5 & 8 & 10 & 12 & 15\\
+Set size $i$ & 19 & 166 & 677 & 2725 & 43689\\
+Excluded boundary $|\partial W|\le k$ & 2 & 3 & 4 & 5 & 6\\
+Number of distinct sums & 115 & 1140 & 6385 & 32486 & 275031\\
+\bottomrule
+\end{tabular}
+\end{center}
+Indeed, if $e$ is the root's membership indicator, then $|W|-en$ is a sum of boundary contributions. To see this, write each indicator as $e$ plus the child-minus-parent differences on its root path, then sum over vertices. Each edge difference is weighted by the size of the subtree below it. Group nonzero differences at their endpoints outside $W$. Such a vertex, of height $h$, with $j$ children in $W$ and parent indicator $p$ (zero at the root), contributes
+\[
+ j(2^h-1)-p(2^{h+1}-1).
+\]
+Here $j\in\{0,1,2\}$, $p\in\{0,1\}$ and $j+p>0$. Form a set $U$ of these values over all heights $0,\ldots,d$ and include zero. Starting at $\{0\}$, add an arbitrary element of $U$ in each of $k$ steps. Allowing repetitions, even at incompatible positions, can only enlarge the set of sums; zero pads shorter sums. In each column the computer finds neither $i$ nor $i-n$. This excludes both root states for a set of size $i$ with boundary at most $k$, giving the invariant with $m=k+1$.
+
+\paragraph{Upper bounds.}
+Theorem~5.4 of~\cite{treat} gives a treatment schedule on $B_7$ with sets $T_t$ of size at most two. In its Algorithm~1 the red and yellow sets satisfy $R_t=(R_{t-1}\cup Y_{t-1})\setminus T_t$ and $R_t\cup Y_t=N[R_t]\setminus T_t$. With $R_0=V$, $T_0=Y_0=\varnothing$, it follows that $R_t=N[R_{t-1}]\setminus(T_{t-1}\cup T_t)$. Thus extinguishing $T_{t-1}\cup T_t$ in round $t$ leaves exactly $R_t$ just before spread, including the terminal empty set. Four firefighters suffice.
+
+The two-level extension in Appendix~A.2 of~\cite{fire} gives $\ffn(B_{d+2})\le\ffn(B_d)+1$: with root $r$ and children $a,b$, extinguish $a$ each round while clearing its two child subtrees in turn. Next extinguish $\{a,r\}$, then $\{r,b\}$. The left side and root are clear; extinguishing $b$ each round now allows the right subtrees to be cleared in turn. Apply this extension at odd depths starting from seven, and use the published $\lceil d/2\rceil+1$ bound elsewhere. Together with the five obstructions and subgraph monotonicity this gives the firefighting row; the extension from $14$ to $16$ excludes $(7,9)$.
+
+\section{Computational verification}
+From the repository root, the five size certificates and a direct separator check at depth five need only Python~3:
+\begin{verbatim}
+cd problems/006-firefighting-binary-trees
+python3 check_sums.py
+python3 check_cert.py 5 3 19
+\end{verbatim}
+Compare \path{results/sums.txt} and \path{results/run_check_cert.txt}. The second check tries all $1+63+\binom{63}{2}=2017$ sets $S$ of size below three. A set disjoint from $S$ has boundary contained in $S$ exactly when it is a union of components of $B_5-S$. Subset sums of the component sizes never give $19$; a counterexample would have been found for $S=\partial W$.
+
+To reproduce the width row, in the same directory with Cargo, Python~3, NumPy and a POSIX shell run
+\begin{verbatim}
+cargo build --release
+sh bw_check.sh
+\end{verbatim}
+The script runs the three-state computation in \path{src/main.rs} and an independent recursion in \path{check_bw.py}. The latter colors every vertex $W,S$ or $R$, disallowing $W$--$R$ edges, and minimizes $|S|$ for each $|W|$. This gives the same minimum since $\partial W\subseteq S$ and $S=\partial W$ is feasible. The script compares each width and the first (at most eight) maximizing sizes through depth $16$ with \path{results/run_check_bw.txt}; it does not compare every table entry.
+
+There is also a direct search on $B_5$, independent of the boundary argument. From each burning set with more than three vertices it tries every triple of burning vertices (extinguishing fewer cannot help); otherwise it can finish in one round. Sorting the two child encodings recursively identifies exactly the burning patterns related by child swaps. The update commutes with these swaps, so breadth-first search from the all-burning state exhausts the reachable classes for full-budget play. The search closes after $1131$ classes without reaching the empty set (\path{results/check_b5.txt}). To repeat this check:
+\begin{verbatim}
+(cd check && cargo build --release)
+sh check.sh
+\end{verbatim}
+
+\section{Remarks}
+A large boundary at one size certifies a loss, not a winning strategy. In particular the widths at depths $14$ and $16$ leave a gap of one firefighter. We give neither a formula at all depths nor a proof of the general subgraph-obstruction conjecture in~\cite{fire}. This result has not been peer reviewed.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

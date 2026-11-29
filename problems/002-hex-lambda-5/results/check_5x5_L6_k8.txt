@@ -1,0 +1,2 @@
+check 5x5 k=8 lam=6 first (2,2): Black WINS | nodes 2646206495 | 1907.5s
+check 5x5 k=8 lam=6: 1 winning first moves out of 1 | 1907.8s

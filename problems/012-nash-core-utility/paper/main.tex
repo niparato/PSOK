@@ -1,0 +1,63 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Voter utilities in the fractional Nash core}
+\hypersetup{pdftitle={Voter utilities in the fractional Nash core},pdfauthor={PSOK contributors}}
+\author{PSOK contributors}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Two fractional Nash core solutions of the same approval election give every voter the same unweighted utility, even if the committees and their weights differ. The proof exchanges the primal and dual parts of two saddle points. Exact checks compare seven pairs of solutions in three elections; one election with two voters shows why the conclusion does not extend to weighted utility.
+\end{abstract}
+\section{Introduction}
+In the approval model of Goel, Jiang and Zhou \cite{gjz}, each of $n$ voters $v$ approves a nonempty set $A_v$ of candidates. A fractional committee has coordinates $0\le x_c\le1$ with $\sum_c x_c\le k$, where $k>0$ is the seat budget. The voter's utility is $u_v(x)=\sum_{c\in A_v}x_c$. The source characterizes the fractional Nash core by proportional payments (Definition~4 and Theorem~1). Its Section~6 notes that the solution need not be unique and asks whether the utilities nevertheless are. We prove that they are.
+
+\section{Main result}
+Write $p=n/k$, let $0<w_c\le1$, and set $\phi_v=\sum_{c\in A_v}w_c x_c$. In the payment characterization, all $\phi_v$ are positive. Writing $S_c=\sum_{v:c\in A_v}1/\phi_v$, the other conditions are
+\[
+ w_c x_c S_c=p x_c,\qquad x_c<1\ \Longrightarrow\ S_c\le p,
+ \qquad w_c<1\ \Longrightarrow\ x_c=1.
+\]
+\begin{theorem}
+If $(w^1,x^1)$ and $(w^2,x^2)$ satisfy these conditions for the same election and budget, then $u_v(x^1)=u_v(x^2)$ for every $v$.
+\end{theorem}
+
+\section{Proof}
+Use a nonnegative payment $b_{vc}$ on each approval edge. Consider the following Lagrangian from the convex program in \cite[Section~2.3]{gjz}, with nonnegativity imposed in the domain:
+\begin{align*}
+ L={}&\sum_{vc}b_{vc}\log(b_{vc}/x_c)
+   +\sum_v\lambda_v\Big(\sum_c b_{vc}-1\Big)\\
+ &-\sum_c\mu_c\Big(\sum_v b_{vc}-p x_c\Big)+\sum_c\nu_c(x_c-1).
+\end{align*}
+Sums involving $b$ use only approval edges. A zero numerator contributes zero, including at $x_c=0$; a positive numerator at $x_c=0$ contributes $+\infty$. Minimize in $z=(b,x)\ge0$ and maximize in $y=(\lambda,\mu,\nu)$ with $\nu\ge0$. From any solution take
+\[
+ b_{vc}=w_c x_c/\phi_v,\quad \lambda_v=\log\phi_v,\quad
+ \mu_c=1+\log w_c,\quad \nu_c=-p\log w_c .
+\]
+Then $\sum_c b_{vc}=1$, $\sum_v b_{vc}=p x_c$, and $\nu_c(1-x_c)=0$, giving maximality in $y$. For minimality in $z$, fix $x_c=t>0$. Each edge term is strictly convex in its payment and has derivative $\log(b_{vc}/t)+1+\lambda_v-\mu_c$, so its unique minimizer is $t w_c/\phi_v$. After minimizing over payments, the candidate's cost, up to a constant, is $t(p-w_c S_c)$. The same formula holds at zero, where only zero payments have finite cost. When $x_c>0$ the coefficient vanishes. When $x_c=0$ we have $w_c=1$ and $S_c\le p$. Thus the original $z$ minimizes $L$ for this $y$.
+
+Apply the saddle inequalities to the two solutions:
+\[
+ L(z^1,y^1)\le L(z^2,y^1)\le L(z^2,y^2)\le L(z^1,y^2)\le L(z^1,y^1).
+\]
+All are equal. In particular $z^2$ minimizes at $y^1$, and $y^1$ maximizes at $z^2$. For $x^2_c>0$ uniqueness of the minimizing payment gives $w^2_c/\phi^2_v=w^1_c/\phi^1_v$ on every incident edge; exchanging the solutions covers $x^1_c>0$ as well. Maximality in $\nu^1_c$ gives $w^1_c<1\Rightarrow x^2_c=1$. Now sum the ratio identity multiplied by $x^2_c$ over the candidates approved by $v$ with $x^2_c>0$. Its left side sums to one, so
+\[
+ \sum_{c\in A_v}w^1_c x^2_c=\phi^1_v=\sum_{c\in A_v}w^1_c x^1_c.
+\]
+Every term with $w^1_c<1$ cancels since both selections are one. All remaining weights are one, proving the theorem.
+
+\section{Computational verification}
+The finite certificates are the rational $(w,x)$ vectors in \texttt{EXAMPLES} in \texttt{check.py}. The checker tests feasibility and all payment conditions before comparing every unordered pair in each election. It checks utilities, the ratio identities by cross multiplication, and saturation in both directions. Example~1 of \cite{gjz} gives $(3/2,3/2,1)$ for three splits of a unit between two candidates. Three alternating committees on a four-cycle give $(1,1,1,1)$. In a two-voter election with disjoint singleton approvals and $n=k=2$, both candidates are selected: weights $(1,1)$ and $(1/3,3/4)$ give distinct weighted utilities but the same $(1,1)$ unweighted. The three lists exhaust $3+3+1=7$ pair comparisons, not the space of committees. From the problem directory, run
+\begin{verbatim}
+python3 check.py
+\end{verbatim}
+Compare with \path{results/run_check.txt}. No search or numerical optimality test is needed for the general theorem.
+
+\section{Remarks}
+This compares solutions conditional on their existence; it does not require Assumption~1 of the source's existence theorem. It proves neither uniqueness of the weights nor uniqueness of the payments. This result has not been peer reviewed.
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

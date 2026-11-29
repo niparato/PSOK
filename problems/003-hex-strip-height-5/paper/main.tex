@@ -1,0 +1,122 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Six moves across a Hex strip of height five},pdfauthor={PSOK contributors}}
+\newtheorem{theorem}{Theorem}
+\title{Six moves across a Hex strip of height five}
+\author{PSOK contributors}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+On the doubly infinite Hex strip of height five, Blue can force a crossing
+with six placements but not with five. A finite game-tree check gives a
+six-move strategy from the center of a $5\times7$ window. A simulation
+inside that window allows Red to play anywhere on the infinite board.
+For the lower bound, the opening cell fixes a single $5\times5$ window
+that would contain every branch of a five-move strategy.
+\end{abstract}
+
+\section{Introduction}
+In the strip game of Casco, Pacifico and Sanhueza~\cite[Definitions 2 and 5, Sections 5--6]{strip},
+the cells are $(r,c)\in\{0,1,2,3,4\}\times\mathbb Z$. Neighbors differ
+by $(0,1),(1,0),(1,-1)$ or their negatives. Blue goes first; each player
+permanently claims one empty cell on each turn. Blue must connect the two
+boundary rows by a path of Blue cells. Red tries to prevent this; there
+are no finite side boundaries for Red to join.
+
+Let $\delta$ be the least number of Blue placements sufficient against
+all Red replies. All stones count, even those off the final path. The
+distinct parameter $\lambda$ bounds only the length of a path Blue can
+force. The authors obtain $\lambda=5$ and $6\le\delta\le7$ on this strip
+and ask for the exact value of $\delta$. We attain the lower endpoint.
+
+\section{Main result}
+\begin{theorem}
+On $H(5\times\infty)$, $\delta(5\times\infty)=6$. In fact, with columns
+numbered from zero in a fixed seven-column window, Blue can open at
+$(2,3)$ and play exclusively in that window.
+\end{theorem}
+
+\section{Proof}
+\paragraph{Five placements cannot suffice.}
+A crossing visits every row. If five stones suffice, every one of them,
+including the opening $(r,c)$, must belong to a path visiting one cell
+per row, in row order. Going down one row changes the column by zero or
+minus one. Thus on every winning branch all five stones lie in columns
+\[
+                  c-(4-r),\ldots,c+r .
+\]
+This interval depends on the opening, not on Red's replies. Against Red
+restricted to this window a putative five-move strategy could never
+leave it: a stone outside could not belong to the required path. It
+would therefore win on the $5\times5$ board, where Red cannot complete a
+side-to-side crossing in four turns. This contradicts Campbell's lower
+bound of six placements on that board~\cite[Theorem 15]{campbell}.
+
+\paragraph{The finite computation.}
+Let $B,R$ be the two sets of occupied cells on $5\times7$, and $t$ the
+number of Blue placements remaining. The checker returns true for a
+Blue crossing. Otherwise compute $d$, the minimum number of empty cells
+on a crossing avoiding $R$ (infinity if none exists). This is a shortest
+path calculation from the top row, including the cost of the starting
+cell, with cost zero for Blue and one for empty. No continuation can
+cross in fewer than $d$ Blue moves. Return false if $d>t$, the budget is
+zero or there are no empty cells. On all other states the recurrence is
+\begin{align*}
+ W_B(B,R,t)&=\bigvee_{x\notin B\cup R} W_R(B\cup\{x\},R,t-1),\\
+ W_R(B,R,t)&=\bigwedge_{x\notin B\cup R} W_B(B,R\cup\{x\},t).
+\end{align*}
+A side-to-side Red win is impossible before the deadline: it takes at
+least seven Red stones. The disjunction chooses a legal Blue move; the
+conjunction requires a continuation for every legal Red move. Induction
+on the remaining plies proves both tests, including short-circuiting at
+a decisive child. The checker computes $W_R(\{(2,3)\},\varnothing,5)$
+as true.
+
+\paragraph{Transferring the strategy.}
+Play a shadow game on the window, keeping exactly the real Blue stones
+and a superset of the real Red stones in the window. Copy each real Red
+move if it occupies a shadow vacancy. If it lies outside the window or
+on a fictitious Red stone, occupy any other shadow vacancy instead.
+There is room: before Blue's sixth placement at most ten of the 35 cells
+are occupied. Each prescribed shadow Blue move is then legal on the real
+board, and preserves the invariant. A shadow crossing gives the very
+same real crossing. In particular this reduction does not treat a pass
+as a legal move of the finite game.
+
+\section{Computational verification}
+The finite evidence is an all-openings transcript, not a stored strategy
+tree. In \path{results/check_5x7_k6.txt} the independent checker reports
+one win (the center) and 34 holds; it calls Blue ``Black''. Its source,
+\path{../../hex/check/src/main.rs}, generates neighbors by coordinate
+steps and computes $d$ by deque-based 0--1 shortest paths. It uses no
+rotation symmetry. Cached bounds require an exact match of both boards
+and the side to play; a win transfers only to a larger or equal budget,
+a loss only to a smaller or equal one.
+
+\newpage
+From the repository root, with Cargo and a POSIX shell, run
+\begin{verbatim}
+cd problems/003-hex-strip-height-5
+(cd ../../hex/check && cargo build --release)
+../../hex/check/target/release/hexcheck 5 7 6 8 22
+(cd ../../hex/solver && cargo build --release)
+sh strip.sh
+\end{verbatim}
+The archived independent run took about 35 minutes. The last command
+cross-checks the fast solver's openings up to rotation for widths
+5 through 12. At six moves it finds no winning opening at widths 5 or 6;
+at widths 7 through 12 the wins are in row 2, columns $3\le c\le W-4$.
+It repeats width 7 with the selective move filters disabled.
+
+\section{Remarks}
+Only the center win is needed for the upper bound. Its uniqueness on the
+finite board is not a uniqueness claim on the strip, nor does the
+argument determine the move count for other heights. This result has not
+been peer reviewed.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

@@ -1,0 +1,26 @@
+minimal crossings: 48 of size 5, 58 of size 6
+opening 0, deadline 13: White holds
+opening 1, deadline 13: White holds
+opening 2, deadline 13: White holds
+opening 3, deadline 13: White holds
+opening 4, deadline 13: White holds
+opening 5, deadline 13: White holds
+opening 6, deadline 13: White holds
+opening 7, deadline 13: White holds
+opening 8, deadline 13: White holds
+opening 9, deadline 13: White holds
+opening 10, deadline 13: White holds
+opening 11, deadline 13: White holds
+opening 12, deadline 7: White holds
+opening 13, deadline 13: White holds
+opening 14, deadline 13: White holds
+opening 15, deadline 13: White holds
+opening 16, deadline 13: White holds
+opening 17, deadline 13: White holds
+opening 18, deadline 13: White holds
+opening 19, deadline 13: White holds
+opening 20, deadline 13: White holds
+opening 21, deadline 13: White holds
+opening 22, deadline 13: White holds
+opening 23, deadline 13: White holds
+opening 24, deadline 13: White holds

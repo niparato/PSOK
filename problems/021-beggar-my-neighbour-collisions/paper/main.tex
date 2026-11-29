@@ -1,0 +1,117 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\raggedbottom
+\hypersetup{pdftitle={A terminating collision and a single-entry cycle in Beggar-My-Neighbour},pdfauthor={PSOK contributors}}
+\title{A terminating collision and a single-entry cycle in Beggar-My-Neighbour}
+\author{PSOK contributors}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Two balanced standard 52-card deals first reach the same trick-boundary state after one and
+two tricks and terminate after 25 and 26 tricks. In the 12-card, single-rank game, exactly one
+of the 495 balanced deals with A leading reaches a specified two-trick cycle, with a transient
+of one trick. These examples distinguish failure of injectivity from entry into a loop.
+\end{abstract}
+
+\section{Introduction}
+In the $(N,R)$ game of Andorno et al.\ \cite{landscape}, suits do not matter: there are four
+cards of each special rank $1,\ldots,R$ and $N-4R$ common cards $C$. Initially each player has
+half the deck and A leads. Players reveal their top cards alternately until a special of rank
+$r$ challenges the opponent to play up to $r$ cards. A new special transfers the challenge;
+otherwise, after $r$ common cards the challenger collects the pile in play order at the bottom
+and leads again. A player unable to supply a required card loses; a last card can still issue
+a successful challenge.
+
+A nonterminal state records both ordered decks and the leader before a trick. Section~13 and
+Figure~15 of \cite{landscape} ask for trajectories that merge and then end, and for a cycle
+accessible by just one transient path. Standard deals in the records of Casella et al.\
+\cite{casella} already exhibit a terminating merger. Also, the 12-card cyclic deal below is
+known \cite{casella}, including its one-step entry \cite[Eq.~(10.2) and Fig.~12]{landscape}.
+We give a short standard collision and establish \emph{uniqueness} of the 12-card entry among
+reachable states.
+
+\section{Main result}
+\begin{theorem}
+In $(52,4)$ two balanced A-leading deals have different immediate predecessors of the same
+nonterminal state, with 24 tricks left until termination. Terminating collisions also exist
+for every $(4m,1)$, $m\ge2$. In $(12,1)$ there is a two-state cycle with exactly one off-cycle
+state leading to it in the graph reachable from balanced A-leading deals.
+\end{theorem}
+
+\section{Proof}
+Write decks top first. For the standard collision use the following two deals, both with A leading:
+\begin{center}\begin{tabular}{c@{\quad}ll}
+ & A & B\\
+1 & \texttt{4C1CC1CCCCC42CC33C21C4CCCC} & \texttt{CCCCCCC3CC2C3CCC2CCCCCC41C}\\
+2 & \texttt{4CC4C1CC1CCCCC42CC33C21C4C} & \texttt{1CCCCCCCCC3CC2C3CCC2CCCCCC}
+\end{tabular}\end{center}
+A takes \texttt{4CCCC} in deal 1. In deal 2, B takes \texttt{41C} and then A takes
+\texttt{CCC4CCCC}. In both cases the result is
+\begin{verbatim}
+C1CC1CCCCC42CC33C21C4CCCC4CCCC/CCC3CC2C3CCC2CCCCCC41C/A
+\end{verbatim}
+in A/B/leader notation. The previous leaders differ. Forward replay checks the 24-trick common
+tail to the end; no census of standard deals is needed.
+
+For the single-rank family write $C^j$ for $j$ common cards. Start respectively at
+\[
+(1C^{2m-3}11,\ C^{2m-2}1C),\qquad
+(C^{2m-2}11,\ C^{m-2}1C^{m-1}1C).
+\]
+In the first deal A takes $1C$. In the second, B first takes $C^{2m-3}1C$, leaving A with
+$C^{m-2}11$ and B with $C^{m-1}1C^{2m-2}1C$. A next takes $C^{2m-3}111C$. The decks are now
+the same as in the first play: A leads with $C^{2m-3}111C$ against $C^{2m-3}1C$. After the
+initial commons from both decks, the trick ends with $111C$; B is out of cards.
+
+For the single entry the state sequence is
+\begin{verbatim}
+1CC1CC/C1CC1C/A -> CC1CC1C/1CC1C/A -> 1CC1C/CC1CC1C/B
+\end{verbatim}
+and the next state is the middle one. To test uniqueness, concatenate the two initial six-card
+decks. Choosing the four positions of the special cards is a bijection between the allowed
+deals and the $\binom{12}{4}=495$ choices. For each, simulate tricks until termination or the
+first repetition of a full state. Determinism implies that no new state can occur after
+repetition. Apart from the displayed deal no trajectory visits either cycle vertex or its
+transient. This exhausts the reachable graph, not all deck splits and leaders.
+
+There is also a direct check of the entry. Call the two cycle states $U,V$ in order. A pile
+just taken at $U$ must be a suffix of \texttt{CC1CC1C}. Since payment is one common card, the
+trick cannot have continued past an earlier \texttt{1C}. The only possible piles are
+\texttt{1C}, \texttt{C1C} and \texttt{CC1C}. In each case A played the special; undoing the
+trick gives, respectively, the displayed balanced deal, $V$, and \texttt{C1CC1/CC1CC1C/A}. The
+third state is unbalanced and its leader's deck does not end in \texttt{1C}, so it cannot be
+initial or the result of a trick. The balanced predecessor also lacks that suffix and cannot
+itself be entered. Interchanging the players gives the predecessors of $V$, but the
+corresponding balanced deal has B leading and is not initial. This leaves exactly the claimed
+entry.
+
+\section{Computational verification}
+The deal strings are the certificates. From the problem directory run:
+\begin{verbatim}
+python3 verify_bmn.py
+python3 bmn.py 12 1
+python3 bmn52.py 50 12 1
+\end{verbatim}
+The first program implements tricks using two queues, a pile, a challenger and an outstanding
+payment count. It checks the standard deck compositions, first common state, distinct
+predecessors, identical remaining states and both terminal times. On 12 cards it checks the
+sequence above and follows all 494 other deals, treating a simulation cap as failure, not
+termination. See \path{results/verify.txt}. The second program enumerates the small reachable
+graph: 1,489 nonterminal states, 187 with multiple predecessors (163 of these terminate), and
+four cycles; see \path{results/run_12_1.txt}. The last command reproduces the bounded
+candidate search in \path{results/run_52_4.txt}: it tries alternative predecessors on sampled
+trajectories, checking reconstructed tricks forward. Only the forward witness, not
+completeness of that discovery procedure, is used here.
+
+\section{Remarks}
+Terminal outcomes are not counted as collision vertices. Single entry depends on which starts
+are allowed; arbitrarily split decks need not obey the uniqueness statement. No single-entry
+cycle for the standard 52-card deck is claimed. This manuscript has not been peer reviewed.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

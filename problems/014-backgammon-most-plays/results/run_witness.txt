@@ -1,0 +1,7 @@
+1-1: 84 turns, 2226 distinct boards
+game 2 after turn 35: only 21/20, one move required
+2-2: 118 turns, 2138 distinct boards
+3-3: 118 turns, 2052 distinct boards
+4-4: 104 turns, 1965 distinct boards
+5-5: 148 turns, 1869 distinct boards
+6-6: 122 turns, 1761 distinct boards

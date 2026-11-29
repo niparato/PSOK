@@ -1,0 +1,137 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\raggedbottom
+\hypersetup{pdftitle={Two inequivalent second-place labelings of dual cyclic polytopes},pdfauthor={PSOK contributors}}
+\title{Two inequivalent second-place labelings of dual cyclic polytopes}
+\author{PSOK contributors}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Reversing the first four images of the identity and cycling them one place give the same
+completely labeled pair count when followed by adjacent swaps, in every pair of positive even
+dimensions. In the $6\times6$ game these inequivalent labelings both score 60 (59 ordinary
+equilibria), second only to 76. This disproves the proposed uniqueness of the second-place
+labeling. A threshold enumeration gives the first two scores and their symmetry classes at 15
+sizes through $12\times12$.
+\end{abstract}
+
+\section{Introduction}
+In the construction of Ickstadt, Theobald and von Stengel \cite[Secs.~2.1, 5.4]{its}, the
+best-response polytopes $P,Q$ are dual cyclic of dimensions $d,n$, each with $m=d+n$ facets.
+Facet $i$ of $P$ has label $i$, and facet $j$ of $Q$ has label $\rho(j)$. A vertex pair is
+completely labeled if its incident facets together supply every label. Write $f(\rho)$ for the
+number of such pairs. If positive, one pair can serve as the artificial equilibrium, leaving
+$f(\rho)-1$ ordinary Nash equilibria; zero is a score, not a negative equilibrium count.
+
+Let $\pi=(2,1,4,3,6,5,\ldots)$ in one-line notation. Theorems~5 and~6 of \cite{its} prove
+optimality for $d=4,6$ but not uniqueness; the source also reports a permutation search at
+$8\times8$. Alongside Conjecture~1 on the maximum it proposes that for $n\ge d\ge6$ the second
+score belongs uniquely, up to symmetry, to $\mu$ of its equation~(30). We distinguish the
+equality of two scores, which holds in all even dimensions, from their rank, which we certify
+in a bounded range.
+
+\section{Main result}
+Let $\mu$ and $\nu$ agree with $\pi$ from position five onwards, with first four images
+$(4,3,2,1)$ and $(2,3,4,1)$ respectively. Equivalence allows independent rotations and
+reflections on each facet cycle.
+\begin{theorem}
+For positive even $d,n$, $f(\mu)=f(\nu)$. In even dimensions $4\le d\le n\le12$ the unique
+maximizing class is that of $\pi$. Except at $4\times4$, the second score is attained by
+exactly the two classes of $\mu$ and $\nu$; at $4\times4$ there are seven second-place
+classes. In particular the $6\times6$ second score is 60, attained in two classes that remain
+distinct under player exchange.
+\end{theorem}
+The following entries are (maximum, second distinct score); the artificial pair is included.
+\[
+\begin{array}{c|rrrrr}
+d\backslash n&4&6&8&10&12\\\hline
+4&(16,12)&(30,24)&(48,40)&(70,60)&(96,84)\\
+6&& (76,60)&(154,124)&(272,224)&(438,368)\\
+8&&&(384,308)&(810,656)&(1520,1248)\\
+10&&&&(2004,1620)&(4334,3524)\\
+12&&&&&(10672,8668)
+\end{array}
+\]
+
+\section{Proof}
+A vertex of $P$ is a binary word $s$ of weight $d$. Gale evenness requires each run of ones
+between two zeros to have even length. Since $d$ is even, the two end runs then have even
+total length as well. Set $u_j=s_{\rho(j)}$. The only possible partner has word $1-u$, so
+every run of zeros between two ones in $u$ must have even length. To test either word, use
+separator 0 for $s$, 1 for $u$. Start in $N$ (no separator yet). On a separator go to $E$
+unless the open run is odd ($O$), in which case enter failure $X$. On a nonseparator
+interchange $E,O$ and leave $N$ unchanged. Failure is absorbing; an unclosed final run does
+not by itself give failure.
+
+After a four-bit prefix $A$ of $s$, the two states and the weight of $A$ determine which tails
+complete a pair: the tail of $s$ is unchanged and that of $u$ has its adjacent bits swapped
+for both labelings. Of the 16 prefixes only the following four distinguish the $u$ states:
+\[
+\begin{array}{c|ccc}
+ A&s&u\ (\mu)&u\ (\nu)\\\hline
+0011&E&E&O\\0110&E&O&E\\1011&E&X&E\\1110&E&E&X
+\end{array}
+\]
+Exchange the first two prefixes, exchange the last two, and fix all other prefixes and every
+tail. The table and the transitions show that this involution preserves weight and both states
+when changing from $\mu$ to $\nu$. It therefore bijects the completely labeled pairs,
+independently of tail length.
+
+Let $H$ be the unordered adjacent pairs on the $m$-cycle. The count $h(\rho)=|H\cap\rho(H)|$
+is invariant under the two dihedral actions and inversion. For $m\ge8$ the first block
+contributes three for $\mu$, two for $\nu$, the tail contributes its $m/2-2$ swapped pairs,
+and neither boundary edge contributes. Thus $h=7,6$ at $6\times6$. Even if arbitrary facet
+automorphisms are allowed here, adjacency is recoverable: enumerating all six-subsets of
+twelve satisfying Gale evenness gives pair co-occurrence counts $35,20,25,24,24,24$ at cyclic
+distances one through six. Only neighbours have count 35.
+
+For the ranks, enumerate all $P$ words of weight $d$ satisfying Gale evenness. Output rotation
+normalizes $\rho(m)=m$ without changing score. Assign the remaining images successively,
+trying every unused image. For each $P$ word read the corresponding complement bit at each
+assignment. A closed odd run is irreversible, so the number of surviving words bounds the
+score of \emph{every} descendant. Prune only when this bound is strictly below $f(\mu)$. After
+reading the fixed final image the survivors are exactly the completely labeled pairs. Thus
+every normalized permutation scoring at least the threshold is reported, including every tie.
+Canonicalize by the lexicographic minimum over all left and right dihedral actions; equality
+of minima is equivalent to sharing an orbit. For each size only one score above the threshold
+occurs. At $6\times6$ there are four normalized maximizers, and 24 and 48 normalized
+permutations in the two runner-up classes respectively.
+
+\clearpage
+\section{Computational verification}
+The four-bit prefixes and permutations are short certificates for the tie and its
+inequivalence. The lists \path{results/run_6_6.txt} and its analogues at the other sizes
+record threshold-search hits; \path{results/classes.txt} records the classification. To replay
+the prefix comparison, check the two permutations independently (zero-based images), and
+regenerate the $6\times6$ rank from the problem directory, run:
+\begin{verbatim}
+python3 prefix_states.py
+python3 verify_eq.py 6 6 3 2 1 0 5 4 7 6 9 8 11 10 \
+                       1 2 3 0 5 4 7 6 9 8 11 10
+clang++ -O3 -std=c++17 -pthread -o bin/eqnum eqnum.cpp
+./bin/eqnum 6 6 > bin/check_6_6.txt
+python3 classify.py bin/check_6_6.txt
+\end{verbatim}
+The prefix check compares the multisets of viable state/weight triples over all 16 words. The
+independent Python checker constructs both vertex families and their automorphisms, checking
+candidate facet permutations against the full families; it tests orbit membership including
+inversion in equal dimensions. It is not a rank search. The C++ enumerator recounts each hit
+by forming its partner masks directly, but shares the vertex list and Gale predicate. To
+rebuild and classify all 15 logs after compilation, use \verb|sh run_all.sh| (replaces the
+recorded run files). The lists attest the reported hits; absence of a better omitted labeling
+depends on the exhaustive prefix argument, not on log counts alone.
+
+\section{Remarks}
+The tie does not imply second place in untested dimensions. At $2\times4$, for example, $\pi$
+and $\mu$ both attain the upper bound six: every $P$ vertex is an adjacent pair and the two
+omitted positions in the partner have opposite parity. Their $h$ values are three and six.
+This caveat about small dimensions does not settle general uniqueness of the maximum for
+$d\ge8$. This manuscript has not been peer reviewed.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

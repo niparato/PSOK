@@ -1,0 +1,7 @@
+CORE: 13824 rankings, including all eligible early removals; (marks,pieces): {(0, 0): 7296, (2, 1): 3456, (3, 1): 192, (4, 2): 2304, (5, 2): 2304, (6, 2): 384}
+5 CORE + cost-free redistribution + two stages: (54, 97, 33)
+distinct favorites partition verified; all 12 strict envy violations infeasible
+empty first trimming partition verified; all 12 strict envy violations infeasible
+L receives U partition verified; all 12 strict envy violations infeasible
+L receives V partition verified; all 12 strict envy violations infeasible
+first-round witness, domination edges: [(0, 2), (1, 2)]

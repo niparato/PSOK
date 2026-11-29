@@ -1,0 +1,9 @@
+first (2,3) reply (5,0): Black wins | nodes 48654885148 | 11242.3s
+first (2,3) reply (3,3): Black wins | nodes 49529310455 | 11710.7s
+first (2,3) reply (5,3): Black wins | nodes 54168429765 | 12733.1s
+first (2,3) reply (4,2): Black wins | nodes 67888352078 | 14848.1s
+first (2,3) reply (4,1): Black wins | nodes 104921695899 | 24444.8s
+first (2,3) reply (5,2): Black wins | nodes 129592678118 | 31816.6s
+first (2,3) reply (4,3): Black wins | nodes 131267951115 | 33225.6s
+first (2,3) reply (5,1): Black wins | nodes 159286691988 | 37252.7s
+n=6 k=10 first (2,3) nomust=true noab=false: Black wins against every reply | 37252.9s total

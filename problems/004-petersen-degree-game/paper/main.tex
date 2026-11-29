@@ -1,0 +1,62 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Six Maker moves on the Petersen graph},pdfauthor={PSOK contributors}}
+\newtheorem{theorem}{Theorem}
+\title{Six Maker moves on the Petersen graph}
+\author{PSOK contributors}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+In the Maker-first 1-degree game on the Petersen graph, Maker can claim all three edges at a vertex by her sixth move, and Breaker can prevent an earlier win. This confirms the conjecture following Observation~10 of Gy\H{o}rffy. A Boolean search on the 15 edges decides the winner using 105,074 cached positions; a separate minimax computation gives the exact time to win.
+\end{abstract}
+
+\section{Introduction}
+In the 1-degree game of Gy\H{o}rffy \cite[Definition~2, $t=1$]{gyorffy}, Maker and Breaker alternately claim one unclaimed edge, with Maker moving first. Maker wins by taking the entire set of edges incident to some vertex (its star). Breaker wins by claiming at least one edge at every vertex. These conditions exclude one another, and one must hold when no free edge remains.
+
+On cubic graphs a star has three edges, but Maker need not be able to collect all three. Breaker wins on $K_4$, $K_{3,3}$, the Wagner graph and the cube \cite[Observation~9 and Lemma~6]{gyorffy}. Maker wins on the hexagonal lattice, the M\"obius ladder $M_5$ and the graph derived from Knox's counterexample hypergraph \cite[Observation~10]{gyorffy}. The same observation conjectures a Maker win on the Petersen graph. We determine both the winner and the number of Maker moves needed against a delaying opponent.
+
+\section{Main result}
+Write the Petersen graph as two sets of five vertices $u_i,v_i$, with indices modulo five. Its edges are $u_i u_{i+1}$, $u_i v_i$, and $v_i v_{i+2}$ for $0\le i<5$.
+\begin{theorem}
+From the empty Petersen graph board Maker can force a complete star in at most six of her moves. Breaker can keep every star incomplete through Maker's fifth move.
+\end{theorem}
+
+\section{Proof}
+Let $D(M,B,p)$ be the least number of further Maker moves sufficient to force a win, with $M,B$ the disjoint sets of claimed edges and $p$ the player to move. Set $D=\infty$ if no win can be forced. Score a complete Maker star by zero, and a Breaker edge at every vertex by infinity. At any remaining position let $F=E\setminus(M\cup B)$. Backward induction gives
+\begin{align*}
+ D(M,B,\mathrm{M})&=1+\min_{e\in F}D(M\cup\{e\},B,\mathrm{B}),\\
+ D(M,B,\mathrm{B})&=\max_{e\in F}D(M,B\cup\{e\},\mathrm{M}).
+\end{align*}
+Indeed $F$ contains exactly the legal choices, and taking an edge decreases $|F|$ by one. Maker selects the fastest forced win, while even one infinite child lets Breaker prevent a win. Thus the recurrence accounts for every reply, not just plays in which Breaker cooperates. Caching is exact: the owners and the turn determine both the incident edges still needed and every legal continuation.
+
+The tuple-board computation in the next section evaluates $D(\varnothing,\varnothing,\mathrm{M})=6$. For example, after Maker takes $u_0u_1$, Breaker can answer $u_1u_2$, leaving five further Maker moves necessary; after $u_2u_3$ only four more are needed. It is the maximum over replies and then the minimum over openings, not the length of a sample play, that gives the theorem.
+
+\section{Computational verification}
+The certificate here is a reproducible evaluation of the finite game rather than a stored strategy tree. Both programs construct the graph above. In \texttt{degree\_game.py} each star is a bit mask. A Maker node is winning if any free edge completes a star or leaves a winning child; at a Breaker node all replies must leave a Maker win. The two turn-specific caches together contain 105,074 entries for the Petersen graph. The Boolean tests stop once a witness to an existential test or a counterexample to a universal test is found.
+
+Independently, \texttt{check.py} represents a board by its 15 edge owners and computes the minimum and maximum in the proof. It uses \texttt{None} for infinity and returns one immediately for a move completing a star, since no move can win faster. The common test graphs give the following checks on the two evaluations.
+\begin{center}
+\begin{tabular}{lcc}\toprule
+Graph & Boolean winner & Further Maker moves at the root\\\midrule
+Cube $Q_3$ & Breaker & $\infty$\\
+M\"obius ladder $M_5$ & Maker & 5\\
+Petersen & Maker & 6\\\bottomrule
+\end{tabular}
+\end{center}
+From the repository root, run with Python~3 (standard library only):
+\begin{verbatim}
+cd problems/004-petersen-degree-game
+python3 degree_game.py
+python3 check.py
+\end{verbatim}
+The expected transcripts are \path{results/run_degree_game.txt} and \path{results/run_check.txt}, respectively.
+
+\section{Remarks}
+The value six counts Maker's moves, not both players' moves. The computation settles this finite board; it gives neither a classification of cubic graphs nor a general bound on the length of winning play. This result has not been peer reviewed.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

@@ -1,0 +1,68 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{The maximum number of distinct plays of a backgammon roll}
+\hypersetup{pdftitle={The maximum number of distinct plays of a backgammon roll},pdfauthor={PSOK contributors}}
+\author{PSOK contributors}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+A single roll in standard backgammon can produce at most 2,226 distinct final positions. Only double ones can attain the bound. We compute an upper bound for each double by counting integer flows on chains of points, and match all six bounds by legal games from the initial position. The other rolls and the exceptional cases involving entry, bearing off or incomplete use of a double have at most 680 outcomes.
+\end{abstract}
+\section{Introduction}
+The question in the 2002 discussion ``Most possible plays'' \cite{rgb} is how many choices a player can have after a single roll. Choices that leave the same board are one play, even if the checker movements were different. With double ones Kees van den Doel found a position with 2,220 plays. Douglas Zare put one checker on each of the points
+\[
+ 24,23,21,20,18,17,15,14,12,11,9,8,6,5,3
+\]
+and obtained 2,226; Ian Shaw confirmed the count for the example. Zare noted the upper bound $\binom{18}{4}=3060$ from distributing four moves among fifteen checkers and suggested that 2,226 was optimal. We determine the maximum for each double, including reachability from the opening.
+
+\section{Main result}
+Count the positions of both players on the 24 points and on the bar (the remaining checkers have been borne off). A legal play uses as many of the dice as possible, four equal moves for a double if possible, and the higher die when only one of two unequal dice can be used and either is playable.
+\begin{theorem}
+Over positions reachable from the standard start, the maxima are
+\[
+\begin{array}{c|rrrrrr}
+\text{roll}&1\text{-}1&2\text{-}2&3\text{-}3&4\text{-}4&5\text{-}5&6\text{-}6\\ \hline
+\text{positions}&2226&2138&2052&1965&1869&1761 .
+\end{array}
+\]
+No unequal roll attains any of these values.
+\end{theorem}
+
+\section{Proof}
+\paragraph{Four moves on the board.} Number points so that a move of size $d$ goes from $p$ to $p-d$. Suppose all four moves of $d$-$d$ can be used, no entry is required and no legal play bears off. For initial counts $D_p$ of our checkers and departures $f_p$ from $p$, the final counts satisfy
+\[
+ D'_p=D_p-f_p+f_{p+d},\qquad \sum_p f_p=4
+\]
+with zero inflow from above point 24. Thus $D'$ determines $f$ from the top down. Conversely a flow determines our final counts and exactly which opposing blots are hit: a blot at $q$ is hit if $f_{q+d}>0$. Feasible departures are nonnegative integers with $f_p\le D_p+f_{p+d}$, zero for $p\le d$, and no entry into a point initially occupied by two or more opponents. These conditions suffice: execute departures in descending point order. Ignoring opposing checkers therefore gives an upper bound; it need not itself be a reachable position.
+
+\paragraph{Maximizing over all placements.} Split the board into chains of points congruent modulo $d$. At each movable point, for a fixed placement so far, store the vector $v_{i,u}$ of counts of partial flows with incoming flow $i$ and $u$ moves already used. Begin each chain with $v_{0,0}=1$ alone. Placing $a$ checkers at the current point gives the transition
+\[
+ v'_{f,u+f}\mathrel{+}=v_{i,u}\qquad(0\le f\le\min(4-u,a+i)).
+\]
+Try every $a$ from zero to the remaining budget of fifteen, capped at four: more than four has the same transition and costs more checkers. The last point cannot move, so its initial checkers can be omitted. Sum over incoming flows there to make a polynomial whose coefficient of $z^u$ counts the chain flows using $u$ moves. The coefficient of $z^4$ in the product over chains counts all full flows, since chains share no edge or point. Discarding higher degrees does not affect it.
+
+The computer keeps each vector with its total number of checkers used. A second vector at the same stage with at least as many flows in every coordinate and no greater cost can replace the first. Every continuation of the cheaper vector with the discarded vector's remaining placements stays within budget. The transitions, summation and polynomial multiplication have nonnegative coefficients, so every retained continuation is at least as good. This dominance test applies also when combining complete chains. Induction over points and then chains shows that no better placement is lost. Maximizing the fourth coefficient gives the six upper bounds in the theorem.
+
+\paragraph{Other cases.} Fix the position and roll; maximal use fixes the number $m$ of moves. With unequal dice there are at most $2\cdot15^2$ two-move sequences, or at most $2\cdot15$ single moves, or the forced pass. For a double with $m\le3$, label the fifteen checkers and distribute the $m$ moves among them. Fixed move size fixes each trajectory (including hits and removal), giving at most $\binom{m+14}{14}\le680$ final boards. If $b>0$ checkers are on the bar and entry is open, the first $\min(b,4)$ moves are forced entries, and the same bound applies to the remaining at most three moves. Closed entry allows only a pass.
+
+If a play can bear off, at most three checkers started outside the six home points: each must enter before the first removal. With the bar case disposed of, record departures outside home by the identity of one of those at most three initial checkers, and departures inside home by source point. The nine counts determine all flows, hits and removals: outside trajectories advance by $d$, and each home source has only one destination, including off. Restrictions on oversize dice merely disallow some records. This encoding covers even plays from that position that do not bear off. There are at most $\binom{m+8}{8}\le495$ records. All exceptional bounds lie below 1,761. It remains to realize the computed bounds.
+
+\section{Computational verification}
+The upper-bound calculation is \texttt{doubles.py}, using \texttt{step} and \texttt{prune} from \texttt{pareto.py}. For the lower bounds the certificates are \path{results/game1.txt} through \path{results/game6.txt}. Each row lists both dice and the source points in die order, using 25 for the bar. Starting from the ordinary opening, \texttt{witness.py} checks an unequal first roll, enumerates every legal source at each step, and checks that the recorded sequence survives maximum-use and higher-die filtering over both orders of unequal dice. It gives priority to entry, tests blocks and hits, and allows oversize bearing off only from the farthest occupied point with all checkers home. It changes perspective after each turn. At the terminal test roll it counts distinct boards, not distinct sequences.
+
+The six replays have respectively $84,118,118,104,148,122$ turns before the test roll. Each count equals its upper bound; game~1 realizes Zare's own-checker placement. From the problem directory run, with Python~3 and assertions enabled:
+\begin{verbatim}
+python3 doubles.py
+python3 witness.py
+\end{verbatim}
+The comparison outputs are \path{results/run_doubles.txt} and \path{results/run_witness.txt}. Ancillary checks are \texttt{python3 pareto.py} (the same recurrence for ones), \texttt{python3 flows.py 20} (example counts and local search) and \texttt{python3 brute.py 300} (random boards checked against move enumeration). These sampled boards are not used to establish maximality.
+
+\section{Remarks}
+Reachability requires only a legal history, not optimal choices or likely rolls. We do not classify all maximizing positions, nor does the result count orderings of individual checker moves. This result has not been peer reviewed.
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

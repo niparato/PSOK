@@ -1,0 +1,19 @@
+minimal paths <= 7: 306
+opening (0,0): BLOCKED
+opening (0,1): BLOCKED
+opening (0,2): BLOCKED
+opening (0,3): BLOCKED
+opening (0,4): BLOCKED
+opening (0,5): BLOCKED
+opening (1,0): BLOCKED
+opening (1,1): BLOCKED
+opening (1,2): BLOCKED
+opening (1,3): BLOCKED
+opening (1,4): BLOCKED
+opening (1,5): BLOCKED
+opening (2,0): BLOCKED
+opening (2,1): BLOCKED
+opening (2,2): BLOCKED
+opening (2,3): BLOCKED
+opening (2,4): BLOCKED
+opening (2,5): BLOCKED

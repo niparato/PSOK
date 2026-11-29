@@ -1,0 +1,310 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[hmargin=1.33in,vmargin=1.17in]{geometry}
+\usepackage{booktabs}
+\usepackage[hidelinks,pdfauthor={PSOK contributors},pdftitle={A five-item lower bound for randomized list update}]{hyperref}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{doi:#1}}}
+\newcommand{\OPT}{\operatorname{OPT}}
+\newcommand{\E}{\mathbb E}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\raggedbottom
+\title[A five-item lower bound for list update]{A five-item lower bound for randomized list update in the partial cost model}
+\author{PSOK contributors}
+\date{}
+\ifdefined\XeTeXversion
+  \AtBeginDvi{\special{dvipdfmx:config z 0}}
+\fi
+\begin{document}
+\begin{abstract}
+For randomized list update against an oblivious adversary, we prove a lower
+bound of \(17285/11502=3/2+16/5751\) on the competitive ratio in the
+partial cost model. Five items suffice, and the bound allows an additive
+constant. A distribution on 156 request words costs an offline comparator
+\(5751/512\) in expectation per phase. An exact dynamic program on the
+1,047 observable prefixes certifies an expected online cost of at least
+\(17285/1024\) per phase after a boundary potential is included. The
+potential telescopes under repetition. The resulting ratio exceeds
+Amb\"uhl's five-item bound of \(3/2+1/864\).
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+Fix a list of \(L\) distinct items in a given order. A request names one
+item. Accessing position \(i\), counted from one, costs \(i-1\).
+Immediately after access the requested item may be moved any distance
+toward the front for free. Each other adjacent transposition costs one.
+These are the partial access cost and free exchange conventions
+of Amb\"uhl, G\"artner and von Stengel~\cite{ags}. The algorithm sees
+one request at a time. The offline optimum \(\OPT(\sigma)\) starts from
+the same order and knows the finite request sequence \(\sigma\).
+For an oblivious adversary the inequality defining \(c\)-competitiveness is
+\begin{equation}\label{eq:compet}
+             \E A(\sigma)\le c\,\OPT(\sigma)+b
+             \qquad\text{for every fixed }\sigma .
+\end{equation}
+Here the expectation is over the algorithm's random choices. The constant
+\(b\) may depend on the algorithm and the list length.
+
+Amb\"uhl, G\"artner and von Stengel obtained a lower bound of
+\(1.50084\) with five items~\cite{ags}. Amb\"uhl's dissertation
+improved it to \(3/2+1/864\)~\cite[\S2.5, pp.~38 and 41]{thesis}.
+The construction below retains the request words and offline endpoints
+of the nine leaves in his Table~2.3. We specify our own leaf
+probabilities and continuations, then assess successive phases
+relative to the changing offline order. This gives the larger bound
+\(3/2+16/5751\), without restrictions on the online algorithm's memory.
+
+\section{Main result}
+\begin{theorem}\label{thm:main}
+Let \(L\ge5\) be fixed. Every randomized list update algorithm satisfying
+\eqref{eq:compet} in the partial cost model with free forward moves and
+unit-cost paid adjacent exchanges has
+\[
+                  c\ \ge\ \frac{17285}{11502}
+                    =\frac32+\frac{16}{5751}.
+\]
+This holds even when the total number of requests is announced in advance.
+\end{theorem}
+
+\section{Proof}
+\subsection{The phase distribution}
+Work first with five items. At each boundary name the items \(1,\ldots,5\)
+in the comparator's current order. The online list inherits these names
+without moving. Choose a row of Table~\ref{tab:core} with probability
+\(m/64\) and issue the word \(w\). A comparator serves \(w\) and reaches
+the indicated order \(q\) at cost \(c_w\). These nine endpoint costs
+are verified below. The row is private to the generator. In particular,
+issuing \(425\) does not by itself reveal the comparator's order.
+
+\begin{table}[ht]
+\centering
+\caption{The initial word and the state \(M\) for its continuation.
+The last column is the expected additional cost after \(w\).}\label{tab:core}
+\begin{tabular}{ccrrrr}
+\toprule
+\(w\)&\(q\)&\(m\)&\(c_w\)&\(M\)&\(v(M)\)\\ \midrule
+4&41235&24&3&0&0\\
+425&51234&6&8&37&\(23/4\)\\
+425&52134&2&8&49&\(65/8\)\\
+4253&12345&12&10&63&\(33/4\)\\
+4253&13524&2&10&26&\(7/2\)\\
+4253&35241&10&10&63&\(33/4\)\\
+4254&24135&1&9&48&\(57/8\)\\
+4254&24513&5&9&26&\(7/2\)\\
+4254&45123&2&9&15&\(7/2\)\\ \bottomrule
+\end{tabular}
+\end{table}
+
+At every state \(M\), request the front item of \(q\) twice. If
+\(M=0\), the phase ends. Otherwise use Table~\ref{tab:states} to look
+up \(r,s,\ell\). Write \(x=q_{r+1}\), so \(r\) items precede it.
+Toss a fresh fair coin. On the short branch, request \(x\) once,
+keep \(q\), and enter state \(s\). On the long branch, request \(x\)
+three times, move it to the front on the first access, and enter state
+\(\ell\) with this new order.
+
+\begin{table}[ht]
+\centering
+\caption{The two successors of each continuation state. Labels are
+identifiers. Both branches cost \(r\) before the next state.}\label{tab:states}
+\begin{tabular}{rrrrr@{\qquad}rrrrr}
+\toprule
+\(M\)&\(r\)&\(s\)&\(\ell\)&\(v(M)\)&\(M\)&\(r\)&\(s\)&\(\ell\)&\(v(M)\)\\ \midrule
+0&--&--&--&0 &37&1&32&32&\(23/4\)\\
+1&1&0&0&1 &24&2&1&0&\(5/2\)\\
+8&2&1&0&\(5/2\) &26&1&24&24&\(7/2\)\\
+10&1&8&8&\(7/2\) &48&3&26&32&\(57/8\)\\
+32&3&10&0&\(19/4\) &49&1&48&48&\(65/8\)\\
+33&1&32&32&\(23/4\) &15&1&8&8&\(7/2\)\\
+56&2&33&32&\(29/4\) &63&1&56&56&\(33/4\)\\ \bottomrule
+\end{tabular}
+\end{table}
+
+There are at most seven coin tosses per phase. Thus \(v(0)=0\) and
+\(v(M)=r+[v(s)+v(\ell)]/2\) determine all continuation costs.
+Averaging the last column together with the core cost gives
+\begin{equation}\label{eq:price}
+          F=\sum_{\mathrm{rows}}\frac{m}{64}\,[c_w+v(M)]
+             =\frac{5751}{512}.
+\end{equation}
+The final \(q\) becomes the reference order for the next phase. All coins
+and row choices can be sampled before the algorithm is run. Even if two
+different generator histories specify the same request sequence, each
+history describes a feasible offline service, hence upper bounds
+\(\OPT\) on that sequence.
+
+\subsection{The cost of a single response}
+Let \(d(s,t)\) be the number of unordered pairs in opposite orders in two
+permutations. This is their paid adjacent-swap distance. Let \(P_s(x)\)
+be the items preceding \(x\) in \(s\). Allow paid swaps after observing
+the current request and before paying the access cost, as well as after
+access. This additional freedom for the online player preserves any
+lower bound.
+\begin{lemma}\label{lem:cost}
+The minimum cost to serve \(x\) from \(s\) and finish in \(t\) is
+\[
+            a_x(s,t)=d(s,t)+|P_s(x)\cap P_t(x)|.
+\]
+\end{lemma}
+\begin{proof}
+Count costs by pairs. A reversed pair avoiding \(x\) requires a paid
+swap. An item preceding \(x\) initially contributes at least one,
+through the access or a paid swap before access. An item following
+\(x\) initially and preceding it finally requires a paid swap, since a
+free move cannot change this pair in that direction. These charges sum
+to the asserted expression.
+
+Consider the partial order of precedences common to \(s\) and \(t\).
+The common predecessors of \(x\) form a down-set. A linear extension
+\(z\) may start with just this set, followed by \(x\), then finish in any
+compatible order. Every pair ordered alike in \(s,t\) keeps its order in
+\(z\), so \(d(s,z)+d(z,t)=d(s,t)\). Move by paid shortest paths from
+\(s\) to \(z\), access \(x\) there, and move to \(t\). The resulting cost
+attains the lower bound.
+\end{proof}
+
+\subsection{Observations and terminal values}
+For a real function \(H\) on \(S_5\), define \(TH(s)\) as the minimum
+expected one-phase cost plus \(H\) of the final online permutation,
+expressed in the new comparator labels. If the actual final orders
+are \(t,q\), this permutation is \(\rho_q(t)\), obtained by replacing
+each symbol in \(t\) by its one-based position in \(q\).
+
+Build a tree whose nodes are the distinct observable prefixes \(u\).
+A node can carry terminal mass as well as children. Let \(p_u\) be the
+unconditional probability of reaching \(u\), and \(p^*_{u,q}\) the mass
+ending there with comparator order \(q\). Let \(B_u(s)\) be the
+continuation value weighted by the probability of the prefix. Backward
+induction gives
+\begin{equation}\label{eq:dp}
+ B_u(s)=\sum_q p^*_{u,q}H(\rho_q(s))
+       +\sum_{x:ux\ {\rm exists}}\ \min_{t\in S_5}
+                  \{p_{ux}a_x(s,t)+B_{ux}(t)\}.
+\end{equation}
+Then \(TH(s)=B_{\emptyset}(s)\). The order of minimization matters.
+The player may respond to the observed \(x\), but the choice of \(t\)
+is common to all histories with that same extended prefix. Formula
+\eqref{eq:dp} includes even players told the boundary and the reference
+order at the start of each phase. Any earlier private memory may be
+fixed before applying the recurrence, since the new row and coins are
+independent of it.
+
+\begin{lemma}\label{lem:computation}
+There exists \(H:S_5\to\mathbb Q\) with oscillation \(6307/1024\) for which
+\[
+                    TH(s)-H(s)\ \ge\ \frac{17285}{1024}
+                    \qquad(s\in S_5).
+\]
+\end{lemma}
+The finite certificate and its verification are given in
+Section~\ref{sec:check}.
+
+\subsection{Repetition}
+For each of \(N\) successive phases, condition on all history at its
+start. With \(S,S'\) denoting the two relative orders and \(A_j\) the
+cost of the phase, Lemma~\ref{lem:computation} implies
+\(\E[A_j+H(S')-H(S)\mid\text{history}]\ge17285/1024\). This applies to
+each fixing of the online random tape, independently of the sampled
+input. Sum the inequalities and bound the two surviving potential
+terms by the oscillation. With \eqref{eq:compet} and \eqref{eq:price},
+\[
+       N\frac{17285}{1024}-\frac{6307}{1024}
+           \ \le\ \E A\ \le\ c\,N\frac{5751}{512}+b .
+\]
+Letting \(N\) tend to infinity proves the claimed ratio.
+
+If the horizon is given to the algorithm, pad after the last phase
+with copies of the comparator's front item to a total length of
+\(41N\). Each phase has at most \(4+7\cdot5+2=41\) requests. The
+announced horizon is now independent of all the sampled outcomes,
+padding costs the comparator zero, and the online cost accrued through
+the phases still gives the same lower bound. Finally, for \(L>5\)
+request only the first five initial items. Projecting any online service
+onto these items can only decrease paid swap and access costs, and each
+free move projects to a legal free move. The comparator leaves the other
+items at the end. This proves Theorem~\ref{thm:main}.
+
+\section{Computational verification}\label{sec:check}
+The certificate consists of Tables~\ref{tab:core} and~\ref{tab:states}
+and the following integer vector. Read the entries of \(2048H\)
+row by row in lexicographic permutation order from \(12345\) to \(54321\).
+Verifying one application of \eqref{eq:dp} to this vector suffices.
+\begin{center}
+\scriptsize
+\begin{tabular}{*{10}{r}}
+0 & 1536 & -2048 & -2752 & 832 & -1216 & -272 & 1264 & -1808 & -2072\\
+1000 & -536 & -4096 & -4800 & -3640 & -3904 & -5064 & -4608 & 568 & -1480\\
+424 & -1112 & -3048 & -2648 & -1894 & 154 & -3942 & -4646 & -582 & -2630\\
+-3278 & -1262 & -5326 & -6894 & -3310 & -5358 & -5990 & -6694 & -7374 & -8942\\
+-8262 & -9326 & -2630 & -4678 & -3694 & -5742 & -6726 & -7790 & -1720 & -184\\
+-3768 & -4032 & -448 & -2016 & -3341 & -1325 & -5389 & -6957 & -3373 & -5421\\
+-5816 & -6080 & -6925 & -8493 & -7648 & -8757 & -2016 & -4064 & -3637 & -5685\\
+-6112 & -7221 & -6144 & -6848 & -5688 & -5952 & -7112 & -6656 & -7526 & -8230\\
+-8910 & -10478 & -9798 & -10862 & -7352 & -7616 & -8461 & -10029 & -9184 & -10293\\
+-8680 & -8224 & -10014 & -11078 & -9388 & -10518 & -1000 & -3048 & -1144 & -2680\\
+-5096 & -4640 & -2846 & -4894 & -3910 & -5958 & -6942 & -8006 & -2220 & -4268\\
+-3862 & -5910 & -6316 & -7446 & -7144 & -6688 & -8478 & -9542 & -7852 & -8982\\
+\end{tabular}
+\end{center}
+The potential can also be reconstructed without the table. Write \(e=12345\)
+and start with \(H_0(s)=-d(s,e)\). Remove the arbitrary additive constant
+after each application of the phase operator by setting
+\[
+ H_{j+1}(s)=TH_j(s)-TH_j(e).
+\]
+Three iterations give the displayed \(H=H_3\). In units of \(1/1024\), the
+worst corrected costs \(\min_s(TH_j(s)-H_j(s))\) for \(j=0,1,2,3\)
+are respectively \(17029,17029,17189,17285\). The improvement comes from
+accounting for which relative orders can occur after an expensive or
+inexpensive phase.
+
+Every prefix mass is a multiple of \(1/8192\). Multiplying
+\eqref{eq:dp} by \(8192\cdot2048\) makes the entire backward pass
+integral. Subtract \(H(s)\) from the root values. The 120 resulting
+slacks above \(17285/1024\) have multiplicities
+\[
+\begin{array}{c|rrr}
+\text{slack} & 0 & 1/64 & 189/2048\\
+\text{number of initial orders} &54&6&60 .
+\end{array}
+\]
+The smallest and largest entries of the displayed vector are
+\(-11078\) and \(1536\). This gives the asserted oscillation and
+completes the verification of Lemma~\ref{lem:computation}.
+
+The independent checker reads the tables and potential from
+\path{SOLUTION.md}. It expands the distribution into 156 distinct
+words and 1,047 prefixes, and evaluates each minimum in
+\eqref{eq:dp} directly on the legal moves. Two shortest-path
+computations on the adjacent-swap graph, one on either side of the
+access and free forward move, implement Lemma~\ref{lem:cost}
+independently of its formula. A forward pass from the identity checks
+the core endpoint costs. For every full word of comparator cost \(C\)
+and endpoint \(q\), this pass also finds minimum offline cost
+\(C+d(q,t)\) for every endpoint \(t\), giving \(156\cdot120=18{,}720\)
+exact equalities.
+
+From the problem directory containing \path{SOLUTION.md}, run
+\begin{verbatim}
+python3 -B check.py
+\end{verbatim}
+It uses the standard library (Python 3.10 or later). A run on one
+x86-64 core with Python 3.14 took \(0.93\) seconds. The script also
+tests a comparison distribution, writes the per-permutation fractions
+to \path{results/original.csv} and \path{results/revised.csv}, and
+prints \texttt{PASS}. The expected console output is in
+\path{results/run.txt}. The file labelled \texttt{original} uses a
+separate choice of continuation states and potential in this computation.
+
+\section{Remarks}
+The ratio in Theorem~\ref{thm:main} exceeds the dissertation bound by
+\(299/184032\). The randomized
+algorithm COMB gives the upper bound \(1.6\). Whether an unrestricted
+algorithm can improve on COMB remains open, although \(1.6\) is optimal
+within the projective subclass~\cite{projective}. The proof here uses partial
+access costs. Adding one unit to every request changes both sides of
+the ratio. This result has not been peer reviewed.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

@@ -1,0 +1,2 @@
+PASS; contained=4829, pairs=11657206, {'separated_by_bins': 11634667, 'separated_by_axis': 22539}
+69.87930796051680 < S < 69.87930796051681 < 99862/1429

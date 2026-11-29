@@ -1,0 +1,51 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{The shortest forced connection on the $6\times6$ Hex board}
+\hypersetup{pdftitle={The shortest forced connection on the 6 by 6 Hex board},pdfauthor={PSOK contributors}}
+\author{PSOK contributors}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For Campbell's length-limited Hex game we obtain $\lambda(6)=8$, rather than the conjectured 9. With 306 minimal paths of at most seven cells, White can prevent Black from occupying any target for the entire game. At length eight there are 560 targets; opening at $(2,3)$, Black can complete one by move ten, without first making a longer connection. These are two different finite game-tree decisions.
+\end{abstract}
+\section{Introduction}
+On the empty $n\times n$ Hex board Black moves first, and players alternately occupy one empty cell. Black's sides are top and bottom; White's are left and right. In Campbell's $\mathrm{Hex}(n,L)$ \cite{campbell}, Black wins by connecting its sides with a path of at most $L$ black cells, counting both ends. A longer black connection alone does not stop play. White need only prevent a black win (a draw suffices). The least $L$ for which Black can force this win is $\lambda(n)$. Campbell conjectured $\lambda(6)=9$ (Conjecture~19). Casco, Pacifico and Sanhueza \cite{cps} discuss 9 as a candidate for both the path length and the ordinary game-length parameter $\delta(6)$. We separate path length from move count and test two different stopping rules.
+
+\section{Main result}
+Call Campbell's rule D1. Under D2 the first ordinary black connection ends the game: it succeeds only if some path in that position has at most $L$ cells. Use coordinates $(r,c)\in\{0,\ldots,5\}^2$ with top row $r=0$ and neighbor differences $\pm(1,0),\pm(0,1),\pm(1,-1)$.
+\begin{theorem}
+At $L=7$ White can prevent a D1 win for every black opening, without a move deadline. At $L=8$ Black can force a D2 win from $(2,3)$ by its tenth stone inclusive. Consequently the least forceable length on this board is eight under either rule.
+\end{theorem}
+Indeed the target property is increasing in $L$, and a D2 win is a D1 win. The lower bound needs the more permissive game, the upper bound only the more restrictive one.
+
+\section{Proof}
+\paragraph{Target sets.} Number cells by $6r+c$. A target is the cell set of an inclusion-minimal black connection of length at most $L$. Every short path contains a target: delete loops, shortcut chords, and trim to the last top and first subsequent bottom cell. Conversely a chordless simple path touching those sides only at its ends is inclusion-minimal. Start a depth-first enumeration at every top cell, extending to each unused non-top neighbor adjacent to no earlier path cell except its predecessor. Stop at the first bottom cell or when the limit is reached. The construction tries the successive vertices of every such path and never lists a nonminimal one. At $L=7$ it yields 112 paths of six cells and 194 of seven; at $L=8$ there are 560 of at most eight. White connecting its own sides would block all targets, so its own connection need not be tested separately to decide black forceability.
+
+\paragraph{Turns and terminals.} Use disjoint bit sets $b,w$ for black and white stones. For each target avoiding $w$, its \emph{need} is its set of cells outside $b$. Ignore targets whose need exceeds the remaining black moves: one black move can shrink the need by at most one while spending one move. These deletions are permanent. Use a cap of 18 black stones at seven (all possible turns), and ten at eight. At a black turn any single-cell need is an immediate winning move. Otherwise Black requires one winning child, whereas at a white turn Black requires success against every reply. Having no feasible target is failure. Under D1 a long connection is not a terminal. Under D2 a newly completed short path was recognized at the preceding black choice; if only a long connection has arisen, that branch fails. The checker floods $b$ from the top before examining future threats when at least nine black stones are present: fewer cannot connect without a path of at most eight. Thus a later shortcut cannot rescue a failed first connection.
+
+\paragraph{Forced cells and a potential bound.} A cell in every feasible need must be taken by Black now or White can occupy it. If there are two such cells and no immediate win, Black cannot save both; if White is to move, even one suffices to block. At a white turn two distinct single-cell needs ensure a win next move, and one forces White's reply there. These tests express consequences of the full move rules, not restrictions to plausible moves.
+
+At a white turn give each feasible need of size $d$ weight $2^{-d}$ and sum to $\Phi$. If $\Phi<1$, White can keep Black from completing a path. Occupy a cell of largest incident weight $s$, killing that much weight. At the next move Black can at most double the remaining weights incident to its chosen cell; their total before doubling is at most $s$. The sum cannot exceed its previous value, including after further infeasible targets are removed. A completed path would have weight one. The implementation uses the exact integer scale $256\Phi$ for $d\le8$.
+
+\paragraph{Which white replies must be searched?} A successful call returns a set $S$ containing all future black moves of one winning strategy. At a black choice unite the move with the successful child's support; a one-move win needs only its winning cell. At a white turn, suppose reply $x$ has been tested and the child has support $S$. The same black strategy works against any alternative reply outside $S$: on $S$ the alternative has added no new obstacle. In a shadow game treat that reply as $x$, copy black moves, and treat a later white move already occupied in the shadow as a pass. This reasoning can be read inductively with a pass allowed at white nodes: a pass adds no obstacle to any successful reply's support, or leaves an immediate threat unanswered. A white move in the support is simulated when legal; a move outside need not be copied. Black plays the same sequence in both boards, so the first-connection and stone-budget tests are preserved, not just final target containment.
+
+Thus after several successful replies only cells in the \emph{intersection} of their supports still need testing. For a success return their \emph{union}, since Black might have to use any of the strategies. Include the winning threat cell when testing a forced defence, to cover replies ignoring it; with multiple threats their cells give a support directly. A single refuting reply suffices for failure. Apart from these deductions the routine tries empty cells, ordering by incident weight but not excluding low scores. Each recursive trial occupies a cell. Induction from the terminal cases therefore justifies the search and its supports. Cached entries are accepted only for identical masks; their sizes determine turn and remaining budget within a fixed run.
+
+\section{Computational verification}
+The certificate here is reproducible by recomputation: \path{check_hex.cpp} constructs the targets and solves both decisions; the two transcripts record the root values, not a stored strategy tree. From the problem directory, with a C++20 compiler, run
+\begin{verbatim}
+c++ -std=c++20 -O3 check_hex.cpp -o check_hex
+./check_hex 7
+./check_hex 8
+\end{verbatim}
+At seven the half-turn $(r,c)\mapsto(5-r,5-c)$ exchanges the two black sides and preserves lengths, so the 18 openings in rows zero through two cover all 36. All return \texttt{BLOCKED} in \path{results/check_L7.txt}. At eight, \path{results/check_L8.txt} gives \texttt{WIN} at $(2,3)$ and \texttt{BLOCKED} at $(2,2)$. The checker additionally calls the black-turn decision after each of the 35 actual first white replies to $(2,3)$; all succeed. Only this one winning opening is needed for the upper bound.
+
+\section{Remarks}
+The loss at $(2,2)$ concerns D2 within ten black moves, not unrestricted D1. For ordinary Hex the winning strategy yields only $\delta(6)\le10$, not an exact value. D2 asks for at least one short path at first connection, not that every minimal path then be short. We do not identify D2 with Definition~1 of \cite{cps} or establish a result for that stronger universal requirement. This result has not been peer reviewed.
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

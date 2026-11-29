@@ -1,0 +1,5 @@
+PASS squared four-arm boundaries (all endpoint partitions, all port edges and neighbour-sharing patterns): {(2, 0, '0122'): 32, (2, 0, '0123'): 1320, (3, 0, '0123'): 2424, (4, 0, '0123'): 4777, (3, 1, '0120'): 79, (3, 1, '0121'): 79, (3, 1, '0122'): 79, (3, 1, '0123'): 4777}
+boundary completions: 13567
+PASS other finite reducible boundaries: {('chain', 2, 3): 3, ('chain', 2, 4): 3, ('chain', 3, 3): 5, ('chain', 3, 4): 5, ('same-end', 3): 1, ('same-end', 4): 1, 'parallel-long': 5, 'parallel-short': 3, 'two F endpoints': 48}
+PASS degree-2,3,4 charge cases: [(14, 6), (217, 17), (610, 31)]
+PASS density example mad=32/13; 8191 subsets; closed threshold 42/17

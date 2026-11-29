@@ -1,0 +1,11 @@
+(12,1): 495 deals, 1489 reachable states, 187 merge points (163 with a terminating future), 28 deals lying on another trajectory
+  shortest collision (two balanced deals, trajectories until the end):
+    [1CCC11]/[CCCC1C]A -> [CCC111C]/[CCC1C]A -> END
+    [CCCC11]/[C1CC1C]A -> [C11]/[CC1CCCC1C]B -> [CCC111C]/[CCC1C]A -> END
+    common state [CCC111C]/[CCC1C]A
+  loops reached: 4
+  loop 2 tricks: 1 deals (0 start on it), 1 entry points, branching False
+    non-branching entry: deal [1CC1CC]/[C1CC1C]A
+  loop 8 tricks: 7 deals (1 start on it), 4 entry points, branching True
+  loop 16 tricks: 15 deals (2 start on it), 9 entry points, branching True
+  loop 18 tricks: 15 deals (2 start on it), 10 entry points, branching True

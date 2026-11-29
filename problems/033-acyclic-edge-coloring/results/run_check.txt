@@ -1,0 +1,5 @@
+PASS D>=14, including unbounded D: rational charge >= 7/2; rate/ordering bands: 122
+PASS maximum D-1 strict; D>=15 saturated strict; D=14 equality (n,k): [(4, 4), (5, 5), (6, 6), (7, 7), (14, 14)]
+PASS remote degrees 4..7 strict at equality. Only (14,14) can survive.
+PASS D=13 illustrative construction: 104 vertices, 181 edges, 78 two-colour forests
+PASS swap/restore: all 10 representative colour pairs and 91 admissible contracted boundary matchings

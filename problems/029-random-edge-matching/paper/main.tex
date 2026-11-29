@@ -1,0 +1,189 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A greedy mixture for online bipartite matching with random edge arrivals},pdfauthor={PSOK contributors}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\OPT}{\mathsf{OPT}}
+\newcommand{\ALG}{\mathsf{ALG}}
+\newcommand{\V}{\mathrm V}
+\raggedbottom
+\title{A greedy mixture for online bipartite matching\protect\\ with random edge arrivals}
+\author{PSOK contributors}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+When the edges of an unknown unweighted bipartite graph arrive at independent uniform times, an online algorithm can select a matching of expected size at least $0.56146804856$ times the maximum matching size. The algorithm chooses ordinary greedy with probability $10/37$ and otherwise reserves some early endpoints for use in a third arrival window. A coupling on the two sides of the bipartition assigns a price to each endpoint, including endpoints of edges outside a fixed optimum. An exact rational calculation gives the least bound in the resulting survival-probability expansion at index six. The guarantee improves on the $0.5535$ bound of Feng, Li and Yang when their triangle-free result is restricted to bipartite inputs.
+\end{abstract}
+
+\section{Introduction}
+Fix a finite simple undirected bipartite graph $G=(V,E)$. Each edge $e$ has unit value and appears once, at a time $t_e$ drawn independently and uniformly from $[0,1]$. The algorithm sees the time and the two endpoint identities on arrival. Its decision is immediate and irrevocable, and the accepted edges must form a matching $M$ at every time. In the notation of Feng, Li and Yang~\cite{FLY}, write $\ALG=|M|$ and $\OPT=\nu(G)$ for the size of a maximum matching. The competitive ratio is the infimum of $\E[\ALG]/\OPT$ over graphs with $\OPT>0$. The expectation includes the algorithm's coins. The input graph, its size and its bipartition may all be unknown.
+
+Ordinary greedy accepts an edge if both endpoints are free. Its final matching is maximal, giving the familiar factor $1/2$ by charging each optimum edge to a matched endpoint. Guruganesh and Singla~\cite{GS} obtained a ratio strictly above $1/2$ in the random-order setting. Feng, Li and Yang~\cite[Theorem~1.2]{FLY} give a $0.5535$ guarantee for triangle-free graphs using a three-phase reservation algorithm. Their Appendix~B.3 gives a basis bound with
+\[
+ F_n=\frac{14}{25}+\frac{(29/32)^n-(7/11)^n}{2n}
+       -\frac{3}{50}(29/32)^n-\frac{3}{22}(7/11)^n .
+\]
+Their monotonicity argument for $n\ge14$ and exact evaluation of the first fourteen terms give $\min_n F_n=F_{13}=0.55351918094\ldots$.
+
+We mix their three-phase rule with ordinary greedy. Bipartiteness controls the effect of inserting a reserved vertex on the matching status of a vertex on the opposite side. This allows a simultaneous price bound for the two endpoints of each early edge. Optimizing over graphs is then replaced by bounding an explicit sequence indexed by the powers in a survival probability. The resulting guarantee for bipartite inputs exceeds $F_{13}$ by $0.00794886762\ldots$.
+
+\section{Main result}
+Fix
+\[
+ a=\frac18,\qquad b=\frac{13}{40},\qquad
+ p=\frac{13}{27},\qquad s=\frac{10}{37},\qquad w=1-s.
+\]
+Before the first arrival, choose ordinary greedy with probability $s$. With probability $w$ use the following specialization of the reservation rule of~\cite{FLY}, starting with an empty output $M$, an empty auxiliary matching $T$, and an empty set $X$.
+\begin{enumerate}
+\item At $t<a$, add an edge to $T$ whenever both endpoints are free in $T$. For each such edge independently, with probability $p$ reject it from $M$ and add both endpoints to $X$. Otherwise add it to $M$.
+\item At $a\le t<b$, accept every edge whose endpoints are both free in $T$, adding it to both $T$ and $M$.
+\item At $b\le t\le1$, freeze $T$ and put $Y=V\setminus\V(T)$, where $\V(T)$ is the set of matched vertices. Accept an edge with free endpoints in $M$ if it joins $X$ to $Y$ or has both endpoints in $Y$.
+\end{enumerate}
+All remaining edges are rejected. Membership of a newly seen vertex in $Y$ can be decided from the stored matched vertices. Arrival-time ties have probability zero.
+
+\begin{theorem}\label{thm:main}
+On every finite simple unweighted bipartite graph, the above algorithm satisfies
+\[
+ \E[\ALG]\ \ge\ \rho\,\OPT,\qquad
+ \rho=\frac{20421985367039}{36372480000000}.
+\]
+The same guarantee holds with a uniformly random edge order and a known edge count $m$.
+\end{theorem}
+For the order-only version, generate and sort $m$ independent uniform times in advance and present them to the algorithm in successive order. The permutation of the edge labels induced by independent clocks is uniform and independent of their order statistics. Hence the simulated stream has the required joint law.
+
+\section{Proof}
+\subsection{Conditioning on the initial matching}
+Run ordinary greedy on the full stream as a common reference. Write $T_t$ for its edges accepted strictly before $t$ and partition the vertices into
+\[
+ V_1=\V(T_a),\qquad V_2=\V(T_b)\setminus V_1,\qquad Y=V\setminus\V(T_b).
+\]
+Up to $b$ the auxiliary matching in the reservation branch agrees with the reference independently of the coins. Let $H$ specify the accepted edges of $T_b$ and their times. Given $H$, let $\tau_x$ be the matching time of $x$ in $T_b$, with $\tau_x=\infty$ for $x\in Y$. A clock on any remaining edge $uv$ must exceed $\min(b,\tau_u,\tau_v)$. Conversely these inequalities suffice to reproduce $H$ by induction in arrival order. Thus, for almost every such history, the conditional joint density is a product of uniform densities on the intervals from the indicated lower bounds to $1$. This follows by restricting the original constant density to the corresponding rectangle of unobserved clocks.
+
+Fix a shadow edge $h=x_1x_2$ accepted at $\sigma<a$. Fix the other reservation coins. In the final window, denote by $D$ the graph of available late edges when $h$ was retained. Reserving $h$ adds $x_1,x_2$ and edges from these vertices to $Y$. Each such candidate survives into the window with probability
+\[
+ q=\frac{1-b}{1-\sigma}\ \ge\ A,\qquad
+ A=\frac{27}{40},\qquad B=\frac{13}{40},\qquad C=A-B .
+\]
+Conditional on survival, the clocks of all late edges are independent uniforms on $[b,1]$. We may fix the retained graph $D$ and use a common uniform ordering of the old edges and all new candidates, independent of the survival decisions on the new candidates. Skipping absent candidates yields the correct coupled runs.
+
+\subsection{Two endpoints and their prescribed neighbors}
+For each $x_i$ prescribe at most one neighbor $y_i\in Y$, with $k\in\{0,1,2\}$ prescriptions. When both exist, $y_1$ and $y_2$ lie in opposite parts and $x_1y_2,x_2y_1$ are impossible. In the run with $h$ reserved, let $N$ count the matched $x_i$ and $R$ the matched prescribed neighbors. In $D$ let $K$ count the matched prescribed neighbors.
+
+\begin{lemma}\label{lem:recovery}
+For every common order and every choice of survival indicators for the nonprescribed candidates,
+\[
+              \E[AN+BR+CK]\ \ge\ Ak .
+\]
+The remaining expectation is over the independent survival indicators of the prescribed edges.
+\end{lemma}
+\begin{proof}
+First consider adding one vertex $x$ and its incident edges to an ordered bipartite graph. Until the first edge at $x$ is selected in the enlarged run, all old decisions agree. Immediately afterwards one old vertex, its partner, has different matched status. A later edge selected in only one run must join the discrepant old vertex to one free in both runs, transferring the discrepancy to the latter. Its sign and its bipartition side switch together. Thus no old vertex opposite $x$ can lose matched status. Further, if $x$ has weight $A$ and every old vertex has weight in $[0,A]$, the total matched weight cannot fall. Any loss on old vertices is confined to one vertex and $x$ compensates for it.
+
+For $k=1$, initially omit the new vertex without a prescription. Write $x,y$ for the prescribed pair. If $K=1$, matching $x$ earns $A$. If $x$ stays free then all decisions on old vertices agree, so $y$ earns $B+C=A$. Suppose $K=0$. If $x$ matches when $xy$ is absent, restoring $xy$ either preserves the run or first changes it by accepting $xy$, in both cases matching $x$. Otherwise, with $xy$ absent both $x$ and $y$ finish free. Whenever $xy$ survives they match at that edge, giving expected weight at least $q(A+B)\ge A$. Reinsert the omitted vertex with weight $A$. The preceding comparison preserves the lower bound for every realization. The case $k=0$ follows from nonnegativity.
+
+For $k=2$ induct on the length of the candidate list after discarding absent nonprescribed edges. The list always contains both prescribed candidates before their random deletions. With just these two disjoint candidates the expected weight is $2q(A+B)\ge2A$. For a longer list let $f$ come first, and set $K_i=\mathbf1\{y_i\text{ matched in }D\}$. Treat three possibilities.
+\begin{enumerate}
+\item If $f$ is old it is selected in both graphs. Delete its endpoints and their incident edges. Each removed prescription target contributes $B+C=A$. Apply the induction hypothesis with two remaining prescriptions, or the already proved case with fewer.
+\item If $f=x_1z$ is new and nonprescribed, then $z\ne y_1,y_2$ and the enlarged run earns $A$ at $x_1$. Its remaining run is on $D-z$ with $x_2$ added. Let $K'_2$ be the indicator at $y_2$ in $D-z$. The one-prescription case gives expected reserved-side weight from $x_2,y_2$ of at least $A-CK'_2$. Adding $z$ to $D-z$ cannot lower the indicator at $y_2$, since $z$ is opposite $y_2$. Hence $K'_2\le K_2$. Restoring the baseline term $C(K_1+K_2)$ gives at least $2A+CK_1$.
+\item If $f=x_1y_1$, its survival gives the preceding deletion with $z=y_1$ and earns an additional $B$ at $y_1$, for at least $2A+B+CK_1$. If it disappears, keep only the prescription at $x_2$ and retain the baseline credit $CK_1$. This gives at least $A+CK_1$. The second prescription still survives independently with probability $q$, so the average is at least $A+q(A+B)+CK_1\ge 2A$.
+\end{enumerate}
+Interchanging subscripts covers new edges at $x_2$.
+\end{proof}
+
+\subsection{A price budget for the three phases}
+Write $\E_H$ for conditional expectation given $H$ in the reservation branch. Let $m_y$ be the conditional probability of matching $y\in Y$ in the last window, and $\widehat N_h$ the number of endpoints of $h$ matched in that window. Multiply Lemma~\ref{lem:recovery} by $p$ and use $pC=(1-p)B$. Averaging over the common order, survival indicators and reservation coins, including the coin at $h$, gives
+\begin{equation}\label{eq:pair}
+       A\E_H\widehat N_h+B\sum_i m_{y_i}\ \ge\ pAk .
+\end{equation}
+Indeed the term in the sum at a target receives weight $pB$ in the reserved run and $(1-p)B$ in the retained run.
+
+Set $d_y=Bm_y$ on $Y$, $d_x=0$ on $V_2$, and on $V_1$ set
+\[
+ d_x=\max\bigl(\{0\}\cup\{pA-d_y:y\in Y,\ xy\in E\}\bigr).
+\]
+Each $V_1Y$ edge has combined price at least $pA=B$. Each $YY$ edge has both endpoints free at $b$ and hence arrives in the last window. At least one endpoint then matches, giving combined price at least $B$. For each endpoint $x_i$ of an early edge with $d_{x_i}>0$, prescribe a maximizing $y_i$. The choices depend only on $H$. Equation~\eqref{eq:pair} bounds $d_{x_1}+d_{x_2}$ by $A\E_H\widehat N_h$. Summing over disjoint early edges and adding all $Y$ prices charges at most $A+B=1$ per accepted $XY$ edge and $2B\le1$ per accepted $YY$ edge, in conditional expectation.
+
+The prices $t_v=(1-p)/2,1/2,0$ on $V_1,V_2,Y$, respectively, sum to the conditional expected size before $b$. In the ordinary greedy run give each matched vertex $g_v=1/2$ and each other vertex zero. For the mixture form
+\begin{equation}\label{eq:budget}
+ z_v=sg_v+w(t_v+d_v),\qquad \sum_{v\in V}\E z_v\le\E[\ALG] .
+\end{equation}
+These nonnegative prices are used only in the analysis.
+
+\subsection{Coverage of one edge}
+For a fixed $e=uv$, let $U_t$ indicate that both endpoints are free in $T_t$, and let $S_i$ indicate that ordinary greedy selects $e$ in window $i$. Set
+\[
+ R_0=wp,\qquad c=\frac{1-R_0}{2}+wpA=\frac{831}{1480}.
+\]
+The prices just derived give the following bounds for $z_u+z_v$.
+\begin{center}
+\begin{tabular}{@{}lclc@{}}\toprule
+Endpoints & Lower bound & Endpoints & Lower bound\\\midrule
+$V_1,V_1$ & $1-R_0$ & $V_2,V_2$ & $1$\\
+$V_1,V_2$ & $1-R_0/2$ & $V_2,Y$ & $1/2$\\
+$V_1,Y$ & $c$ & $Y,Y$ & $wB+s(1+S_3)/2$\\\bottomrule
+\end{tabular}
+\end{center}
+In the last entry maximality of ordinary greedy guarantees one matched endpoint, and it matches both if $S_3=1$. We have $U_a=1$ exactly when neither endpoint belongs to $V_1$, and $U_b=1$ exactly when both endpoints belong to $Y$. A selected edge has endpoints in the same class. Splitting the three equal-class rows according to its selection yields the common bound
+\begin{align}
+ z_u+z_v\ \ge\ {}&c-(c-1/2)U_a-w(A-1/2)U_b\notag\\
+                   &+(1-R_0-c)S_1+S_2/2+sS_3/2 .\label{eq:cover}
+\end{align}
+
+Let $r_e(t)$ be the probability that $u,v$ remain free in ordinary greedy before $t$ on $G-e$. With the other clocks shared, the two runs agree until the arrival of $e$. Thus $\E U_t=(1-t)r_e(t)$ and the probability of selecting $e$ in any interval $I$ equals $\int_I r_e(t)\,dt$.
+
+We recall the power expansion used in~\cite[Lemma~3.1]{FLY}. For a finite graph $J$ and $W\subseteq V(J)$, let $P(J,W,t)$ denote the probability all of $W$ is free just before $t$ under greedy. Condition on the first selected edge $f$ meeting $W$, or on the event that $W$ stays free throughout. For $W$ free at $t$, the first such edge has clock $z\ge t$ and requires $W\cup\V(f)$ free before $z$ in $J-f$. Independence of its clock gives
+\[
+ P(J,W,t)=P(J,W,1)+
+ \sum_{f:\,\V(f)\cap W\ne\varnothing}\int_t^1
+                         P(J-f,W\cup\V(f),z)\,dz .
+\]
+Starting with an edgeless graph, induction produces a finite expansion with nonnegative coefficients in $(1-t)^{n-1}$, $n\ge1$, since the integral of $(1-z)^{j-1}$ is $(1-t)^j/j$. The coefficients sum to one by evaluation at zero. Taking $J=G-e$, $W=\{u,v\}$ gives the claim for $r_e$.
+
+\subsection{The minimum over all indices}
+The expected right side of~\eqref{eq:cover} is affine in $r_e$. For the basis function $(1-t)^{n-1}$, put $u_0=1-a$ and $v_0=1-b$. The value obtained by integration in the three windows is
+\begin{align*}
+ L_n={}&c-(c-1/2)u_0^n-w(A-1/2)v_0^n\\
+       &+ (1-R_0-c)\frac{1-u_0^n}{n}
+        +\frac{u_0^n-v_0^n}{2n}+\frac{s v_0^n}{2n}.
+\end{align*}
+Substituting the parameters gives
+\begin{equation}\label{eq:integer}
+ J_n=1480n(L_n-c)
+  =129+13(47-7n)(7/8)^n-27(20+7n)(27/40)^n .
+\end{equation}
+Define $h_n=\lfloor1480000n(L_n-\rho)\rfloor$. Exact evaluation yields
+\begin{center}
+\begin{tabular}{@{}rrrrrrrr@{}}\toprule
+$n$     &1&2&3&4&5&6&7\\
+$h_n$   &91952&39243&15061&4854&1063&0&37\\\midrule
+$n$     &8&9&10&11&12&13&14\\
+$h_n$   &584&1519&2899&4813&7324&10447&14154\\\bottomrule
+\end{tabular}
+\end{center}
+At $n=6$ direct substitution gives $L_6=\rho$. For $n\ge14$ the sequences $(7n-47)(7/8)^n$ and $(20+7n)(27/40)^n$ decrease. The differences of successive terms, after removing positive factors, have signs $7n-96$ and $71+91n$, respectively. Hence $J_n\ge J_{14}>13$ there, and $c>\rho$ gives $L_n>\rho$. Since each component is at least $\rho$, averaging in~\eqref{eq:cover} gives $\E(z_u+z_v)\ge\rho$. Sum this inequality over the edges of a maximum matching. Its endpoints are distinct, so nonnegativity and~\eqref{eq:budget} give $\rho\OPT\le\sum_v\E z_v\le\E[\ALG]$, proving Theorem~\ref{thm:main}.
+
+\section{Computational verification}
+The certificate \path{results/revised.csv} records $n,L_n,L_n-\rho,h_n$ as integers or exact rational numbers for $1\le n\le14$. The tail proof requires two positive differences at $14$, their positive slopes after division by the exponential factors, and $L_{14}>c>\rho$. A read-only checker evaluates~\eqref{eq:integer} with denominator $1480n\,40^n$, compares all four columns, tests the tail, and independently evaluates the previous $F_n$ comparison.
+
+\begin{samepage}
+\noindent From the problem directory run
+\begin{verbatim}
+python3 -B paper/verify.py
+python3 -B check.py
+\end{verbatim}
+\end{samepage}
+Both commands use the standard library of Python 3.10 or later. The first takes about $0.03$ seconds and the second about $0.44$ seconds in a single-process run. The latter derives the window integrals directly and checks the nine endpoint/selection cases of~\eqref{eq:cover}. It regenerates several CSV tables under \path{results/}. A successful full run ends in \texttt{PASS}, as recorded in \path{results/run.txt}.
+
+As a separate check, \path{small_graphs.py} reads the vertex prices in \path{results/graph-prices.csv} for nine small graphs at each of two parameter settings. For a graph with $m$ edges it sums over the multinomial counts of arrivals in the three windows and recursively averages over the uniformly ordered remaining edges and the early coins. At each leaf it counts the matched vertices and divides by two. The calculation compares the resulting expected size with the total tabulated prices and the edgewise price sums with the claimed lower bound. There are eighteen budget checks and eighty-two edge checks across the two settings. These finite examples test the accounting independently of the proof for arbitrary graphs.
+
+\section{Remarks}
+The proof uses bipartiteness in the comparison after deleting a neighbor $z$ and in the absence of cross edges between the two prescribed pairs. Extending the bound to every triangle-free graph remains open. The index six identifies a tight constraint in the scalar estimate. Finding a graph attaining this estimate, or determining the optimal competitive ratio, is a separate question. The bipartite upper bound $0.7043$ of~\cite[Theorem~1.4]{FLY} leaves a gap. The result presented here has not been peer reviewed.
+
+\raggedright
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

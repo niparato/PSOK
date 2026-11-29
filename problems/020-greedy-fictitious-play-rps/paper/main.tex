@@ -1,0 +1,65 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Greedy fictitious play with one-step memory in rock--paper--scissors}
+\hypersetup{pdftitle={Greedy fictitious play with one-step memory in rock-paper-scissors},pdfauthor={PSOK contributors}}
+\author{PSOK contributors}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Starting both players at rock, break a tie between best responses by avoiding the preceding response. For greedy fictitious play the unique optimal steps are $2/3$ in round one and $1/t$ in every round $t\ge2$. For payoffs $-1,0,1$ the duality gap after $T$ rounds is exactly $2/(3T)$. A three-state induction proves the formula; rational line searches check all of the first 100,000 rounds.
+\end{abstract}
+\section{Introduction}
+Markakis and Santorinaios \cite{ms} study a zero-sum matrix game with row and column strategies $z=(x,y)$. Given pure best responses $i$ maximizing $(Ay)_i$ and $j$ minimizing $(x^\top A)_j$, update by
+\[
+ z\longmapsto(1-\eta)z+\eta(e_i,e_j).
+\]
+Greedy fictitious play chooses $\eta\in[0,1]$ to minimize the updated duality gap $\psi(x,y)=\max_i(Ay)_i-\min_j(x^\top A)_j$. Almost greedy fictitious play instead minimizes on $[\delta,1]$. In rock--paper--scissors, the source observes that lexicographic tie-breaking can stall at the second iteration: a previously chosen best response remains tied, but another step toward it is not an improvement. Section~5 conjectures a $1/T$ rate and a specific step sequence if the players remember their previous responses. We prove the exact gap along that trajectory.
+
+\section{Main result}
+Order the actions as rock, paper, scissors, and set
+\[
+ A=\begin{pmatrix}0&-1&1\\1&0&-1\\-1&1&0\end{pmatrix}.
+\]
+Both players start at rock. Each chooses a pure best response, excluding its own last choice if it is tied with another best response. Any residual tie could be settled lexicographically.
+\begin{theorem}
+In the greedy update both players respond in the repeating order paper, scissors, rock. The line minimizer is unique in every round, with $\eta_1=2/3$ and $\eta_t=1/t$ for $t\ge2$. For the post-update profile $z_T$, $\psi(z_T)=2/(3T)$. For $0<\delta\le1$ the constrained trajectory agrees through round $T\ge1$ exactly when $\delta\le\min(2/3,1/T)$.
+\end{theorem}
+
+\section{Proof}
+Skew symmetry gives $x^\top A=-(Ax)^\top$. At equal strategies both best-response lists thus coincide. The players start equal and have identical response histories by induction, so $x_t=y_t$ and $\psi=2\max_i(Ax_t)_i$. Initially paper is the unique best response. On the line from rock to paper the payoff vector is $(-\eta,1-\eta,2\eta-1)$. The middle coordinate exceeds the first and crosses the increasing last coordinate at $2/3$. Thus the unique minimizer gives $x_1=(1,2,0)/3$.
+
+Let $u=(1,1,1)^\top$ and $h_t=3t x_t-t u$. We claim the following invariant, including the response used to reach the state:
+\[
+\begin{array}{c|ccc}
+ t\bmod 3 &1&2&0\\ \hline
+ h_t &(0,1,-1)^\top&(-1,0,1)^\top&(1,-1,0)^\top\\
+ \text{response}&\text{paper}&\text{scissors}&\text{rock}
+\end{array}
+\]
+The first update establishes the first column. In this column $Au=0$ gives $Ax_t=(-2,1,1)^\top/(3t)$. Paper and scissors tie; excluding paper leaves scissors. Along the next line the payoffs are
+\[
+ (1-\eta)(-2,1,1)^\top/(3t)+\eta(1,-1,0)^\top .
+\]
+For $\eta>0$ paper is strictly below scissors. Scissors decreases while rock increases, crossing it at $\eta=1/(t+1)$ and height $1/(3(t+1))$. This is the unique minimum of the maximum, including both endpoints. With this step $h_{t+1}=h_t+3e_{\rm scissors}-u=(-1,0,1)^\top$. Cyclically relabeling all three actions, including the remembered response, preserves $A$. It proves the other two transitions and exhausts the cases. No residual tie occurs. Each column gives $\max_i(Ax_t)_i=1/(3t)$ and hence the asserted gap.
+
+The constrained minimizer gives the same update if the unique greedy step is feasible; if it is excluded the update differs, since the target response is distinct from the current strategy. The smallest step through round $T$ is $\min(2/3,1/T)$, including $T=1$. This proves the horizon statement without any numerical search.
+
+\section{Computational verification}
+The table for $h_t$ is a symbolic certificate for all rounds. Independently, \texttt{agfp.py} computes responses from both strategies using fractions and searches the whole line, not just the predicted step. The gap is the sum of two maxima of three affine functions of $\eta$. The checker includes both endpoints and every pairwise intersection of unequal-slope lines within each triple that lies in $[0,1]$. Between consecutive candidates both maxima are affine, so an interior minimum there would make both endpoints minimizers. A unique best candidate therefore certifies a unique minimum over the interval. After the search the script checks the step, uniqueness, updated gap, and number of best responses before applying the memory rule (one initially, two thereafter).
+
+From the problem directory, using Python~3, run
+\begin{verbatim}
+python3 agfp.py 2000
+python3 agfp.py 100000
+\end{verbatim}
+The transcripts are \path{results/run_2000.txt} and \path{results/run_100000.txt}. Only selected rounds are printed, but every round is tested. At round 100,000 the step is $1/100000$ and the gap is $1/150000$. The induction, not the length of the transcript, extends the statement to all $T$.
+
+\section{Remarks}
+For payoffs normalized to $[0,1]$ by $(A+uu^\top)/2$ the additive constant cancels in the gap and the gap halves to $1/(3T)$; responses and steps do not change. This argument is for the specified common pure start and memory rule, not for arbitrary games or perturbed best responses. Approximate arithmetic can split an exact tie: Table~1 of \cite{ms} agrees approximately in the first four steps but gives a near-zero fifth step rather than $1/5$. This result has not been peer reviewed.
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

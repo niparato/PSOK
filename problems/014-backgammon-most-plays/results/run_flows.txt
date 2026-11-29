@@ -1,0 +1,3 @@
+Zare's position: 2226
+van den Doel's position (posted: 2220): 2220
+best local search: 2226 [24, 22, 21, 19, 18, 16, 15, 13, 12, 10, 9, 7, 6, 4, 3]

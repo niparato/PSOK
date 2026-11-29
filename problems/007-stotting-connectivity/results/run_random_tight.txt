@@ -1,0 +1,9 @@
+n=5: tight    classic Maker   stotting Breaker x12
+n=5: tight+1  classic Maker   stotting Maker   x12
+n=6: tight    classic Maker   stotting Breaker x12
+n=6: tight+1  classic Maker   stotting Breaker x10
+n=6: tight+1  classic Maker   stotting Maker   x2
+n=7: tight    classic Maker   stotting Breaker x12
+n=7: tight+1  classic Maker   stotting Breaker x12
+n=8: tight    classic Maker   stotting Breaker x12
+n=8: tight+1  classic Maker   stotting Breaker x12

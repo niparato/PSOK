@@ -1,0 +1,3 @@
+grid:2:14 (28 vertices): P (second player wins) | 9603700 states, 0.9s
+grid:2:15 (30 vertices): P (second player wins) | 27441950 states, 3.2s
+grid:3:10 (30 vertices): P (second player wins) | 296193467 states, 34.2s

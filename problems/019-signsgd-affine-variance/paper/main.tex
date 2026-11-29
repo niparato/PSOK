@@ -1,0 +1,95 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Gradient divergence of SignSGD under an affine variance bound},pdfauthor={PSOK contributors}}
+\newtheorem{theorem}{Theorem}
+\DeclareMathOperator{\sgn}{sign}
+\raggedbottom
+\title{Gradient divergence of SignSGD under an affine variance bound}
+\author{PSOK contributors}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For three smooth component losses on the line we give an example with $D_0=0$ and affine variance constant $D_1=46827/5000<18$ in which the mean gradient magnitude tends to infinity almost surely. This answers the existence question in Zhang's Remark~5. For $n\ge3$ and $p=\lceil n/2\rceil-1$, the scalar threshold for this path event is $n^2/p$: divergence is possible above it and impossible below it. At equality it is possible for every $D_0>0$ but not for $D_0=0$. In two dimensions a different construction works for even $n\ge4$ and every $D_1>2n$, including $D_1=13$ at $n=4$.
+\end{abstract}
+
+\section{Introduction}
+Zhang~\cite[Assumptions 2.1--2.2]{zhang} considers a lower-bounded mean loss $\ell=n^{-1}\sum_{i=1}^n\ell_i$ with $L$-Lipschitz component gradients satisfying, for every $x$,
+\begin{equation}\label{eq:bound}
+ \sum_i\|\nabla\ell_i(x)\|^2\le D_1\|\nabla\ell(x)\|^2+D_0,\qquad D_0\ge0.
+\end{equation}
+Only the mean loss must be bounded below. With $D_1=n$, subtracting $n\|\nabla\ell\|^2$ bounds the sum of the squared deviations from the mean gradient. We study the sign update of Algorithm~1.1 with $\beta_1=\beta_2=\varepsilon=0$:
+\[
+ x_{k+1}=x_k-\eta_k\sgn(\nabla\ell_{I_k}(x_k)),\qquad
+ \eta_k=\eta_0/\sqrt{k},\quad k\ge1.
+\]
+Here $\eta_0>0$, the indices are independent and uniform, and the sign is taken coordinatewise with $\sgn(0)=0$.
+
+Example~(2.5) of~\cite{zhang} uses one large component gradient opposing many small ones. Remark~5 asks for further counterexamples with $n<D_1<2n^2$. In that example the mean gradient is constant on the right tail, so escape to infinity does not by itself imply gradient divergence. We use a quadratic mean on both tails and distribute the large gradients among as many components as a strict minority allows.
+
+\section{Main result}
+Write $E=\{\|\nabla\ell(x_k)\|\to\infty\}$ and $H=n^2/p$, where $p=\lceil n/2\rceil-1$ and $n\ge3$.
+\begin{theorem}
+On the line, for every $D_1>H$ there are losses satisfying~\eqref{eq:bound} with $D_0=0$ and a deterministic initialization for which $\mathbb P(E)=1$. The same holds for $D_1=H$ and any $D_0>0$. For $D_1<H$ with finite $D_0$, or $D_1=H$ with $D_0=0$, every scalar instance and deterministic initialization satisfy $\mathbb P(E)=0$.
+
+In two dimensions, for every even $n\ge4$ and $D_1>2n$, there is an instance with $D_0=0$ and $\mathbb P(E)=1$.
+\end{theorem}
+In the examples the mean loss also tends to infinity. Since $n<H<2n^2$, the first construction gives constants strictly inside the requested interval.
+
+\section{Proof}
+\paragraph{A biased walk on the line.}
+Let $q=n-p$, take $a>0$ and set $B=(1+qa)/p$. Use $p$ copies of $Bx^2/2$ and $q$ copies of $-ax^2/2$. Then $pB-qa=1$, so $\ell=x^2/(2n)$, and each gradient is $\max(B,a)$-Lipschitz. For every $x\ne0$ the squared-gradient ratio in~\eqref{eq:bound} equals
+\begin{equation}\label{eq:ratio}
+ n^2(pB^2+qa^2)=n^2\big((1+qa)^2/p+qa^2\big).
+\end{equation}
+At zero both sides vanish for $D_0=0$. As $a$ decreases to zero this ratio decreases to $H$; any prescribed upper bound above $H$ is feasible. Scaling all losses by a positive constant can reduce the Lipschitz constant without affecting signs or this ratio.
+
+The origin is absorbing. Choose $x_1$ outside the countable set of finite signed sums of step lengths; in particular $\eta_0=1$ and $x_1=\pi$ work since the step lengths are algebraic. Set $y_k=|x_k|$. Let $\xi_k$ be $+1$ for a negative quadratic coefficient and $-1$ otherwise. These are independent with mean $\mu=(q-p)/n>0$. An outward step increases $y_k$ by $\eta_k$, and an inward step decreases it by at most $\eta_k$ even if it crosses zero. Thus $y_{k+1}\ge y_k+\eta_k\xi_k$. The centered independent series $\sum_j\eta_j(\xi_j-\mu)/\sqrt j$ converges almost surely by summability of variances. Kronecker's lemma gives
+\[
+ \frac{1}{\sqrt k}\sum_{j<k}\eta_j(\xi_j-\mu)\longrightarrow0.
+\]
+Since $\sum_{j<k}\eta_j\sim2\eta_0\sqrt k$, we obtain $\liminf y_k/\sqrt k\ge2\eta_0\mu$ almost surely. Eventually $y_k>\eta_k$, so crossings cease and the increment inequality becomes equality. Consequently $y_k/\sqrt k\to2\eta_0\mu$, proving divergence of $|\ell'|=y_k/n$ and of $\ell$.
+
+\paragraph{Attaining equality with additive slack.}
+Let $h(x)=x/(1+x^2)$. Replace the two types of component gradients by $(x+qa h(x))/p$ and $-a h(x)$, with the same multiplicities. Integrating gives smooth losses with Lipschitz gradients since $|h'|\le1$. The mean gradient remains $x/n$. The excess of the squared-gradient sum over $H|\ell'|^2$ is
+\[
+ (2qa/p)xh(x)+(q^2/p+q)a^2 h(x)^2
+ \le 2qa/p+(q^2/p+q)a^2/4.
+\]
+For any $D_0>0$ choose $a>0$ small enough that this is at most $D_0$. All signs agree with those of the previous example at every point, so the same draws produce exactly the same divergent trajectory.
+
+\paragraph{Why a smaller constant rules out the path event.}
+Write $g=\ell'$. If $g(x)>0$ but negative component gradients outnumber positive ones, at most $p$ components are positive and their sum strictly exceeds $ng(x)$. By Cauchy--Schwarz the squared-gradient sum is strictly greater than $Hg(x)^2$. For $D_1<H$ this rules out such a vote whenever $g(x)>K=\sqrt{D_0/(H-D_1)}$. For $D_1=H,D_0=0$ the same is true with $K=0$. At these points the conditional mean increment of $x_k$ is nonpositive, including when the vote is tied.
+
+On $E$, boundedness of $g$ on compact sets implies $|x_k|\to\infty$. Steps have size at most $\eta_0$, so the trajectory eventually escapes to just one end. If even one such trajectory escapes to the right, then $|g(x)|\to\infty$ on the entire right tail: the first iterate above each large real $x$ lies within $\eta_0$ of it, its time tends to infinity with $x$, and the gradient difference is at most $L\eta_0$. Continuity fixes the sign on that tail; a negative sign would force $\ell$ below every lower bound by integration. Hence there is a deterministic $R$ with $g(x)>K$ for $x\ge R$.
+
+From any deterministic time $N$ stop the process at the first $k\ge N$ with $x_k<R$. The stopped process is a supermartingale bounded below by $\min(x_1-N\eta_0,R-\eta_0)$, and integrable at each finite time. It converges almost surely to a finite limit. In particular the probability of staying above $R$ from $N$ onward while escaping to the right is zero. Take the countable union over $N$ and apply the reflected argument to left escape. This proves $\mathbb P(E)=0$, without asserting bounded iterates.
+
+\paragraph{Tied votes in the plane.}
+For $B>a>0$, use $n/2$ copies of $(Bu^2-av^2)/2$ and $n/2$ of $(Bv^2-au^2)/2$. The mean is $(B-a)(u^2+v^2)/4$. The ratio is $2n(B^2+a^2)/(B-a)^2$ off the origin and tends to $2n$ as $a/B\downarrow0$. For $n=4,B=5,a=1$ it is $13$. Take $\eta_0=1$ and $(u_1,v_1)=(\pi,\pi)$ so neither coordinate hits zero. Each step increases one absolute coordinate by $\eta_k$ and reduces the other by at most $\eta_k$. Hence $Z_k=|u_k|+|v_k|$ is nondecreasing.
+
+Conditionally on the past, $u_k$ changes by equally likely increments $\pm\eta_k$. Stop it at $\tau=\inf\{k:|u_k|>R\}$, with $R>|u_1|$. Summing the conditional second-moment increments gives
+\[
+ \mathbb E\sum_{j<K\wedge\tau}\eta_j^2
+ =\mathbb E[u_{K\wedge\tau}^2]-u_1^2\le(R+1)^2.
+\]
+Since $\sum_j\eta_j^2=\infty$, monotone convergence forces $\tau<\infty$ almost surely. Apply this to every integer $R>|u_1|$. Then $|u_k|$ is unbounded, and monotonicity gives $Z_k\to\infty$. Both mean loss and mean gradient norm therefore tend to infinity.
+
+\section{Computational verification}
+Take $n=3$, $p=1$ and $a=1/100$. The gradient coefficients are $51/50$ once and $-1/100$ twice. Their squared sum times nine is exactly $46827/5000$, certifying the bound by~\eqref{eq:ratio}. With $\eta_0=1$, $x_1=\pi$, the proved limit of $|x_k|/\sqrt k$ is $2/3$. The ratio is constant off zero, so this check needs no discretization or search.
+
+From the repository root run
+\begin{verbatim}
+cd problems/019-signsgd-affine-variance
+python3 signsgd.py
+\end{verbatim}
+The script uses only the Python standard library. Its \texttt{ratio\_Q} computes the ratio by exact fractions for $n=3,\ldots,7$ and $a=1/100,1/1000$. Compare \path{results/run.txt}, including $4518027/500000$ for $n=3$, $a=1/1000$. It also samples five seeds for $10^6$ steps with $\eta_0=0.1$, $x_1=1$; for $n=3$, $a=0.01$ the final absolute positions are $67.2$--$67.9$, versus the leading term $66.7$. The reported function minima are sample minima only. The tests on $200000$ random slope vectors per $n$ from three through nine concern strict opposing votes. Neither these samples nor the simulated paths are exhaustive checks or proofs of divergence; the equality and planar cases are analytic.
+
+\section{Remarks}
+The scalar exclusion concerns a limit, not an unbounded subsequence or a divergent expectation. The planar construction leaves open what happens in higher dimensions for even $n$ with $n<D_1\le2n$ and odd $n$ with $n<D_1<H$. The sign dynamics do not justify extending the result to Adam with positive $\beta_2$ or $\varepsilon$. This result has not been peer reviewed.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

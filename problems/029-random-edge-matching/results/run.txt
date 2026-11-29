@@ -1,0 +1,9 @@
+original tail decrease factors 13/15 11/2700 11/1350
+original tail decrease factors 2/3 11/18 11/270
+original edge cases 9 first 14 degrees verified, tail n>=14; c = 101/180 rho = 101/180
+revised tail decrease factors 7/8 13/5920 91/11840
+revised tail decrease factors 27/40 7263/11840 2457/59200
+revised edge cases 9 first 14 degrees verified, tail n>=14; c = 831/1480 rho = 20421985367039/36372480000000
+Six-case ceiling: 9 contiguous intervals, all 96 homogeneous coefficients positive; 1/2+123/2000 = 1123/2000
+Small-graph prices: 9 graphs, 2 settings, 82 edge inequalities and 18 independently computed expected budgets
+PASS

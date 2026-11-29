@@ -1,0 +1,3 @@
+original words 193 prefixes 1306 offline endpoint equalities 23160 online states 120 delta 18431/1024 offline 6133/512 partial ratio 18431/12266 full ratio 3967/3282
+revised words 156 prefixes 1047 offline endpoint equalities 18720 online states 120 delta 17285/1024 offline 5751/512 partial ratio 17285/11502 full ratio 32301/26518
+PASS

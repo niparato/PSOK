@@ -1,0 +1,7 @@
+optimal ratio [1.24583431786719873254681070095662289695413806356649729786161667878704685985439232972115726 +/- 6.18e-90] old-rule ratio [1.24583466453796413688856144163792541629914440403402060890115583652921682201287843 +/- 8.70e-81]
+16 cells x 31 nonempty supports: {'invertible': 483, 'singular': 13} no negative minimum
+positive exact equality profile verified; family uniqueness checks: True
+16 cells x 31 nonempty supports: {'invertible': 483, 'singular': 13} no negative minimum
+positive exact equality profile verified; family uniqueness checks: False
+lower bound, 7 deviations, 8 profiles x 12 breakpoints: 324 / 312
+truthfulness slope test: both deviations, all three extreme symmetric weights verified

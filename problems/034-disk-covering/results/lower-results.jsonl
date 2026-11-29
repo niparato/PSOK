@@ -1,0 +1,96 @@
+{"n": 45, "b": 3, "reason": "arc length"}
+{"n": 45, "b": 4, "reason": "arc length"}
+{"n": 45, "b": 5, "reason": "arc length"}
+{"n": 45, "b": 6, "reason": "arc length"}
+{"n": 45, "b": 7, "reason": "arc length"}
+{"n": 45, "b": 8, "reason": "arc length"}
+{"n": 45, "b": 9, "reason": "arc length"}
+{"n": 45, "b": 10, "reason": "arc length"}
+{"n": 45, "b": 11, "reason": "arc length"}
+{"n": 45, "b": 12, "reason": "arc length"}
+{"n": 45, "b": 13, "reason": "arc length"}
+{"n": 45, "b": 14, "reason": "arc length"}
+{"n": 45, "b": 15, "reason": "arc length"}
+{"n": 45, "b": 16, "reason": "arc length"}
+{"n": 45, "b": 17, "reason": "arc length"}
+{"n": 45, "b": 18, "reason": "arc length"}
+{"n": 45, "b": 19, "reason": "area"}
+{"n": 45, "b": 20, "reason": "area"}
+{"n": 45, "b": 21, "reason": "coupled arcs", "max_depth": 6, "counts": {"split": 13, "J": 11, "monotone": 20, "tangent": 9}, "total_area_gap_lower": "[7.45614632370606988252510377656513072242027762326696756341e-7 +/- 1.41e-64]"}
+{"n": 45, "b": 22, "reason": "coupled arcs", "max_depth": 9, "counts": {"split": 183, "J": 44, "monotone": 62, "tangent": 444}, "total_area_gap_lower": "[6.74295581851179415659651739131499182861964729048583875112e-7 +/- 9.66e-65]"}
+{"n": 45, "b": 23, "reason": "coupled arcs", "max_depth": 3, "counts": {"split": 5, "J": 10, "tangent": 4, "monotone": 2}, "total_area_gap_lower": "[7.53758438911558024095826282186811492321220685732061896936e-7 +/- 1.26e-64]"}
+{"n": 45, "b": 24, "reason": "area"}
+{"n": 45, "b": 25, "reason": "area"}
+{"n": 45, "b": 26, "reason": "area"}
+{"n": 45, "b": 27, "reason": "area"}
+{"n": 45, "b": 28, "reason": "area"}
+{"n": 45, "b": 29, "reason": "area"}
+{"n": 45, "b": 30, "reason": "area"}
+{"n": 45, "b": 31, "reason": "area"}
+{"n": 45, "b": 32, "reason": "area"}
+{"n": 45, "b": 33, "reason": "area"}
+{"n": 45, "b": 34, "reason": "area"}
+{"n": 45, "b": 35, "reason": "area"}
+{"n": 45, "b": 36, "reason": "area"}
+{"n": 45, "b": 37, "reason": "area"}
+{"n": 45, "b": 38, "reason": "area"}
+{"n": 45, "b": 39, "reason": "area"}
+{"n": 45, "b": 40, "reason": "area"}
+{"n": 45, "b": 41, "reason": "area"}
+{"n": 45, "b": 42, "reason": "area"}
+{"n": 45, "b": 43, "reason": "area"}
+{"n": 45, "b": 44, "reason": "area"}
+{"n": 57, "b": 3, "reason": "arc length"}
+{"n": 57, "b": 4, "reason": "arc length"}
+{"n": 57, "b": 5, "reason": "arc length"}
+{"n": 57, "b": 6, "reason": "arc length"}
+{"n": 57, "b": 7, "reason": "arc length"}
+{"n": 57, "b": 8, "reason": "arc length"}
+{"n": 57, "b": 9, "reason": "arc length"}
+{"n": 57, "b": 10, "reason": "arc length"}
+{"n": 57, "b": 11, "reason": "arc length"}
+{"n": 57, "b": 12, "reason": "arc length"}
+{"n": 57, "b": 13, "reason": "arc length"}
+{"n": 57, "b": 14, "reason": "arc length"}
+{"n": 57, "b": 15, "reason": "arc length"}
+{"n": 57, "b": 16, "reason": "arc length"}
+{"n": 57, "b": 17, "reason": "arc length"}
+{"n": 57, "b": 18, "reason": "arc length"}
+{"n": 57, "b": 19, "reason": "arc length"}
+{"n": 57, "b": 20, "reason": "arc length"}
+{"n": 57, "b": 21, "reason": "area"}
+{"n": 57, "b": 22, "reason": "area"}
+{"n": 57, "b": 23, "reason": "area"}
+{"n": 57, "b": 24, "reason": "area"}
+{"n": 57, "b": 25, "reason": "area"}
+{"n": 57, "b": 26, "reason": "area"}
+{"n": 57, "b": 27, "reason": "area"}
+{"n": 57, "b": 28, "reason": "area"}
+{"n": 57, "b": 29, "reason": "area"}
+{"n": 57, "b": 30, "reason": "area"}
+{"n": 57, "b": 31, "reason": "area"}
+{"n": 57, "b": 32, "reason": "area"}
+{"n": 57, "b": 33, "reason": "area"}
+{"n": 57, "b": 34, "reason": "area"}
+{"n": 57, "b": 35, "reason": "area"}
+{"n": 57, "b": 36, "reason": "area"}
+{"n": 57, "b": 37, "reason": "area"}
+{"n": 57, "b": 38, "reason": "area"}
+{"n": 57, "b": 39, "reason": "area"}
+{"n": 57, "b": 40, "reason": "area"}
+{"n": 57, "b": 41, "reason": "area"}
+{"n": 57, "b": 42, "reason": "area"}
+{"n": 57, "b": 43, "reason": "area"}
+{"n": 57, "b": 44, "reason": "area"}
+{"n": 57, "b": 45, "reason": "area"}
+{"n": 57, "b": 46, "reason": "area"}
+{"n": 57, "b": 47, "reason": "area"}
+{"n": 57, "b": 48, "reason": "area"}
+{"n": 57, "b": 49, "reason": "area"}
+{"n": 57, "b": 50, "reason": "area"}
+{"n": 57, "b": 51, "reason": "area"}
+{"n": 57, "b": 52, "reason": "area"}
+{"n": 57, "b": 53, "reason": "area"}
+{"n": 57, "b": 54, "reason": "area"}
+{"n": 57, "b": 55, "reason": "area"}
+{"n": 57, "b": 56, "reason": "area"}

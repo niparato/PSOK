@@ -1,0 +1,261 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amssymb,pict2e}
+\usepackage[letterpaper,hmargin=1.49in,vmargin=1.12in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={PSOK contributors},pdftitle={An algebraic packing of 4829 unit squares}}
+\newtheorem{theorem}{Theorem}
+\newcommand{\tile}{\polyline(-.613247,-.352035)(.352035,-.613247)(.613247,.352035)(-.352035,.613247)(-.613247,-.352035)}
+\newcommand{\bandrow}[4]{\multiput(#1,#2)(1.035967,0){56}{\tile}%
+                         \multiput(#3,#1)(0,1.035967){#4}{\tile}}
+\title{An algebraic packing of 4829 unit squares}
+\author{PSOK contributors}
+\date{}
+\begin{document}
+\begin{abstract}
+We construct a packing of 4829 unit squares in a square of side \(S\),
+where \(69.87930796051680<S<69.87930796051681\).
+The packing retains the \(59\times59\) grid and two tilted strips of
+Karimi's V5 construction. Choosing the tilt to put one more boundary
+constraint at equality reduces its geometric side \(99862/1429\) by more
+than \(0.00312730\). We give coordinates in terms of a real quartic root,
+prove separation for entire rows by projection, and verify all
+\(11\,657\,206\) pairs independently from a table of centers.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+Let \(s(n)\) denote the least \(S\) such that \(n\) closed squares of
+side one with pairwise disjoint interiors are contained in \([0,S]^2\).
+Each square can be translated and rotated independently. Boundary contacts
+are allowed. For \(n=4829\) the grid bound is \(s(n)\le70\). In a grid
+of side 70, discarding 71 squares leaves considerable freedom along the
+edges. Karimi's two-strip construction uses this freedom by retaining a
+square grid in one corner and filling the two adjacent strips with tilted
+squares \cite{karimi-v5}.
+
+The row for \(n=4829\) in \path{union_audit.csv} of Karimi's
+25 November 2026 union table selects V5 and gives \(69.88243528\)
+\cite{karimi-union}. In the V5 deposit, the corresponding row of
+\path{records.csv} uses \(K=70\), eleven rows in each strip, zero initial
+phases, and the common half-angle tangent \(t_0=7/53\). There are two
+ways to read a side from these data. The listed certificate uses the
+rational side \(873530441/12500000\), precisely the decimal printed in
+the union table. The geometric side determined by the grid and strip
+thickness is
+\[
+ 59+11\frac{1-t_0^2}{1+t_0^2}+\frac{2t_0}{1+t_0^2}
+ =\frac{99862}{1429}.
+\]
+At this latter side the V5 row lengths still accommodate all 4829
+squares. This can also be checked in the row-end formula
+\eqref{row:end} below with \(T=t_0\). We use the smaller of the two
+reference sides for the comparison.
+
+The latitude in the V5 angle is limited by the far wall. One can
+decrease the strip thickness by varying the common angle until the end
+of a 67-square row reaches this wall. The row which does so can be
+identified exactly. Its equation and the thickness constraint determine
+the following algebraic side length.
+
+\section{Main result}
+\begin{theorem}\label{thm}
+Let \(T\) be the unique zero in \((0.13291,0.13292)\) of
+\[
+ P(t)=5-18t-148t^2+18t^3-113t^4,
+ \qquad
+ c=\frac{1-T^2}{1+T^2},\quad b=\frac{2T}{1+T^2}.
+\]
+Then \(S=59+11c+b\) satisfies
+\[
+ s(4829)\le S,\qquad 69.87930796051680<S<69.87930796051681.
+\]
+In particular \(99862/1429-S>0.00312730\).
+\end{theorem}
+
+\section{Proof}
+\subsection{Coordinates}
+Use the orthonormal vectors \(u=(c,-b)\) and \(v=(b,c)\) as the edge
+directions of the tilted squares. Set
+\[
+ p=1/c,\qquad e=(c+b)/2,\qquad d=11c+b.
+\]
+The grid \(G\) consists of the \(59^2\) axis-parallel unit squares with
+centers \((i+1/2,S-j-1/2)\), \(0\le i,j<59\). Define the remaining
+two groups, initially in horizontal strips, by
+\begin{align*}
+ k_j&=\lfloor j/4\rfloor, & \rho_j&=jb-k_jp,\\
+ X_{ij}&=e+\rho_j+ip,     & Y_j&=e+jc\qquad(0\le j\le10).
+\end{align*}
+For group \(H\) use centers \((X_{ij},Y_j)\), \(0\le i<56\).
+For group \(V\) apply the quarter turn and translation
+\((x,y)\mapsto(S-y,x)\) to the entire squares centered at
+\((X_{ij},Y_j)\), \(0\le i<m_j\), with
+\[
+ (m_0,\ldots,m_{10})=(67,67,66,66,67,67,66,66,67,67,66).
+\]
+Thus \(H\) has \(616\) squares, \(V\) has \(732\), and \(G\) supplies
+the remaining \(3481\).
+
+\begin{figure}[htbp]
+\centering
+\begingroup
+\setlength{\unitlength}{2.30pt}
+\begin{picture}(70,70)
+\linethickness{.13pt}
+\multiput(0,10.879308)(1,0){60}{\line(0,1){59}}
+\multiput(0,10.879308)(0,1){60}{\line(1,0){59}}
+\bandrow{0.61325}{0.61325}{69.26606}{67}
+\bandrow{0.87446}{1.57853}{68.30078}{67}
+\bandrow{1.13567}{2.54381}{67.33550}{66}
+\bandrow{1.39688}{3.50909}{66.37022}{66}
+\bandrow{0.62213}{4.47437}{65.40494}{67}
+\bandrow{0.88334}{5.43965}{64.43965}{67}
+\bandrow{1.14455}{6.40494}{63.47437}{66}
+\bandrow{1.40576}{7.37022}{62.50909}{66}
+\bandrow{0.63101}{8.33550}{61.54381}{67}
+\bandrow{0.89222}{9.30078}{60.57853}{67}
+\bandrow{1.15343}{10.26606}{59.61325}{66}
+\linethickness{.45pt}
+\put(0,0){\framebox(69.879308,69.879308){}}
+\end{picture}
+\qquad
+\setlength{\unitlength}{15pt}
+\begin{picture}(6.6,7.2)
+\linethickness{.45pt}
+\multiput(.61325,.61325)(1.035967,0){5}{\tile}
+\multiput(.87446,1.57853)(1.035967,0){5}{\tile}
+\multiput(1.13567,2.54381)(1.035967,0){5}{\tile}
+\multiput(1.39688,3.50909)(1.035967,0){5}{\tile}
+\multiput(.62213,4.47437)(1.035967,0){5}{\tile}
+\multiput(.88334,5.43965)(1.035967,0){5}{\tile}
+\put(0,0){\line(1,0){6.5}}
+\put(0,0){\line(0,1){6.2}}
+\end{picture}
+\endgroup
+\caption{The full packing (left) and the first five squares in each of
+the bottom six rows of \(H\) (right). At row \(j=4\) the starting
+position shifts back by one horizontal pitch \(p\).}
+\end{figure}
+
+\subsection{Bounds on the parameters}
+The isolating interval gives the derivative bound
+\[ P'(t)\le-18+54(0.13292)^2<0. \]
+Put \(N=10^{18}\), \(L=132913295147223604\) and \(U=L+1\).
+Substitution in \(N^4P(z/N)\) at \(z=L,U\) gives signs \(+,-\),
+respectively. Thus \(L/N<T<U/N\). As \(t\) increases on this interval
+the cosine \(c(t)\) decreases and the sine \(b(t)\) increases.
+Bounding \(S\) from below by \(59+11c(U/N)+b(L/N)\) and from above
+by \(59+11c(L/N)+b(U/N)\) gives the stated decimal enclosure by
+rational arithmetic. Subtracting the upper endpoint from \(99862/1429\)
+proves the claimed improvement.
+
+\subsection{The ends of the rows}
+The horizontal and vertical half-extents of every tilted square are
+\(e\). A row of \(m\) squares in the unrotated strip has vertical
+range \([jc,jc+2e]\) and horizontal range
+\begin{equation}\label{row:end}
+ [\rho_j,R_j(m)], \qquad R_j(m)=c+b+\rho_j+(m-1)p .
+\end{equation}
+The height of all eleven rows is \(10c+2e=d\). For all remaining
+strict comparisons the following coarse rational enclosures suffice:
+\[
+ .96527<c<.96529,\qquad .26120<b<.26123,\qquad
+ 1.03595<p<1.03599.
+\]
+Write \(j=4q+r\), \(0\le r<4\). Then
+\(\rho_j=q(4b-p)+rb\ge0\) since \(4b>p\).
+Within each block the offsets increase by \(b\). The last offsets of
+the three blocks occur at \(j=3,7,10\), and the largest is
+\(\rho_7=7b-p<p\), since \(4b>p\), \(3b<p\) and \(7b<2p\).
+For group \(H\) we have
+\[
+ 59-R_7(56)=59-c-8b-54p>0.001 .
+\]
+Hence the whole bottom strip lies in \([0,59]\times[0,d]\).
+
+Among the 67-square rows in \(V\), the largest offset belongs to row
+9: their indices have residues 0 and 1 modulo 4, and \(4b-p>0\).
+A 66-square row loses a whole pitch, more than any difference of
+offsets. Consequently the maximum right end before rotation is
+\(R_9(67)=c+10b+64p\). Clearing positive denominators gives
+\[
+ c(1+T^2)^2\bigl(S-R_9(67)\bigr)
+   =c(1+T^2)^2\bigl(59+10c-9b-64/c\bigr)=P(T)=0 .
+\]
+After rotation \(V\) fits in \([59,S]\times[0,S]\). The grid occupies
+\([0,59]\times[d,S]\). The three containing rectangles have disjoint
+interiors.
+
+\subsection{Separation within a strip}
+For two squares of one unrotated strip put
+\(h=j-j'\) and \(\ell=(i-k_j)-(i'-k_{j'})\). Their center difference
+is \(\Delta=(hb+\ell p,hc)\), so
+\[
+ u\cdot\Delta=\ell,\qquad v\cdot\Delta=h+\ell b/c.
+\]
+If \(\ell\ne0\), the first projection separates the centers by at
+least one. Otherwise different centers have \(h\ne0\), and the second
+projection gives the same conclusion. Each square projects onto an
+interval of length one in both directions. This proves interior
+disjointness even at unit separation. The quarter turn preserves it,
+and the grid squares have disjoint interiors by construction.
+This completes the proof of Theorem~\ref{thm}.
+
+\section{Computational verification}
+The certificate \path{results/coordinates.csv} records one square
+per row. Its group specifies the orientation. For each of \(x,y\) it
+lists four integers \((a_0,a_1,a_2,a_3)\) giving the coordinate as
+\((a_0+a_1c+a_2b+a_3p)/2\). The checker \path{check.py} reads these
+centers directly. Its separation test uses none of the row-offset
+inequalities from the proof.
+
+For each square it stores the projection of twice its center onto each
+axis in \(\{(1,0),(0,1),u,v\}\). The half-width of the doubled square
+along such an axis is either \(1\) or \(c+b\). On each coordinate axis a doubled center projection \(z\)
+with half-width \(w\) must satisfy \([z-w,z+w]\subseteq[0,2S]\). Two squares with projected doubled centers
+\(z,z'\) and half-widths \(w,w'\) have disjoint interiors if
+\(\lvert z-z'\rvert\ge w+w'\) on any of the four axes. These include
+the edge normals of both squares in every possible pairing.
+
+All comparisons reduce to signs of integer polynomials evaluated at
+\(T\). Multiplication by the common positive denominator
+\((1-T^4)(1+T^2)\) gives degree at most six in a projected coordinate.
+Three pseudo-division steps reduce this to a cubic modulo \(P\), with
+the same extra factor \(113^3\) for every comparison. A zero remainder
+proves exact contact. Otherwise termwise interval evaluation on
+\([L/N,U/N]\) resolves the sign in every case encountered. No floating
+point tolerance enters the test.
+
+To count pairs without storing a quadratic table, the program indexes
+each square by the unit grid cells met by its axis-aligned bounding
+box, including upper endpoints in the floor calculation. Different
+cell lists with no common cell certify separation immediately. For
+pairs sharing a cell the program applies the projection test. The
+resulting accounting is
+\[
+ \binom{4829}{2}=11\,634\,667+22\,539=11\,657\,206 .
+\]
+The first summand is the number separated by the grid, the second by
+explicit projection. All 4829 squares pass containment.
+
+From the problem directory run
+\begin{verbatim}
+python3 -B check.py
+\end{verbatim}
+The program uses the Python standard library. It prints the enclosure
+for \(S\) and the totals in \path{results/check.txt}, and writes counts
+by block to \path{results/blocks.jsonl}. A single-process run with
+Python 3.14 took 0.8 seconds, with peak resident memory about 20 MiB.
+
+\section{Remarks}
+The boundary equation certifies one particular arrangement. It gives
+no global optimality statement, even within the class of two-strip
+packings with separate angles or different phases. The elementary
+area bound \(s(4829)\ge\sqrt{4829}\) leaves a gap to the construction.
+The exact value of \(s(4829)\) remains open. The numerical comparison
+here is with the two dated deposits cited above. This manuscript has
+not been peer reviewed.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
