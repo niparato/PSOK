@@ -8,7 +8,7 @@
 [![Python](https://img.shields.io/badge/Python-3.12-3776AB?style=flat&logo=python&logoColor=white)](#再現のしかた)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green?style=flat)](LICENSE)
 
-**論文で未解決とされた問いを、計算と証明で決着させた記録です**
+
 
 [English](README_en.md)
 
