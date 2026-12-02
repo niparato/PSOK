@@ -1,0 +1,12 @@
+PASS: Fano/doubling tables, quaternion identities, full norm polynomial,
+      both polarized identities and all 288 reflection coefficients.
+PASS: all nine displayed products and all 27 I_3 coefficients;
+      quotient dimensions 5/8; 32/64 structured witnesses.
+PASS: direct I_1 / I_2 restrictions for C / H; all 2 / 96 larger
+      coordinate matchings excluded (not an arbitrary-real upper-bound test).
+PASS: 117600 coordinate four-column matchings; 0 restrictions.
+PASS: graph span 7, common row intersection 1; imaginary images 0+H;
+      all bilinear coefficients of both output changes and graph reductions.
+ALL INDEPENDENT EXACT CHECKS PASSED.
+The upper bound over arbitrary real subspaces still requires the reviewed proof;
+the finite searches alone do not establish Q_R(O) <= 3.

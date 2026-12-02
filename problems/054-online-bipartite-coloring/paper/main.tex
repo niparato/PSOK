@@ -1,0 +1,25 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\title{Online Graph Coloring for k-Colorable Graphs --- a result}
+\author{PSOK contributors}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every fixed bipartite graph and vertex arrival order with $n\ge1$, RandomizedLST uses at most $1.027\log_2 n+21$ colors in expectation over its random choices.
+\end{abstract}
+\section{Introduction}
+The source \cite{source} asks: Does the RandomizedLST color bound hold? The source gives a $1.034\log_2 n+O(1)$ expected upper bound in Theorem 5.15 and conjectures the coefficient 1.027.
+\section{Main result}
+For every fixed bipartite graph and vertex arrival order with $n\ge1$, RandomizedLST uses at most $1.027\log_2 n+21$ colors in expectation over its random choices.
+\section{Proof}
+A binary merge reduction bounds the level tail by a one-variable invariant. The finite rational certificate checks all grid splits and diagonal maxima; monotonicity and interpolation extend the grid inequality to all real splits and induction extends it to all levels. Summing the resulting tail gives the constant 21. Definitions and the interpolation proof are in ../SOLUTION.md.
+For the oblivious input model the guarantee is $1.027\log_2 n+21$ expected colors. The certificate takes $N=4000$, $r=77137/20000$ and $D=2^{80}$. It verifies the dilation at all 8,001 combined knots and the merge inequality on all 3,999,999 relevant splits. Between knots the dilation difference is affine; in each unit square the merge expression is bilinear, with a certified diagonal surplus controlling the interior. These facts cover all real splits rather than sampling them. Small graphs and trees are separate regression checks.
+\section{Computational verification}
+Run \texttt{py -3.12 check.py} and \texttt{py -3.12 indep\_check.py} from the parent directory. The outputs are in \texttt{../results/}. The finite computations do not replace the analytic arguments in the full proof.
+\section{Remarks}
+The scope and remaining questions are described in \texttt{../SOLUTION.md}. This work has not been reviewed by a person.
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

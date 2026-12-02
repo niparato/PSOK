@@ -1,0 +1,36 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\title{Exact randomized competitiveness for parking permits}
+\author{PSOK contributors}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every positive integer $K$, the optimal randomized competitive ratio over all $K$-type menus and finite rain sequences is exactly $S_K$. Starts are arbitrary and the adversary is oblivious.
+\end{abstract}
+\section{Introduction}
+A menu has durations $D_1<\cdots<D_K$ and prices $C_i>0$. An online algorithm sees each day's rain bit before purchasing any permits starting that day. Every rainy day must be covered. Coester and Turoczy \cite{source} proved a lower bound $S_K$ and asked if it is tight, with no additive term and uniformly over menus. The prior upper bound was larger.
+\section{Main result}
+For every positive integer $K$, the optimal randomized competitive ratio over all $K$-type menus and finite rain sequences is exactly $S_K$. Starts are arbitrary and the adversary is oblivious.
+\section{Proof}
+Discard a type dominated by a longer, no more expensive one. The remaining prices increase, and the number of types can only decrease. Put $S_0=0$ and $a_i=S_i-S_{i-1}$. Let $H(b)$ be the fractional coverage at future day $b$ from purchases made through the current day $t$, and put $P_i=H(t+D_{i-1})$, $D_0=0$. On an uncovered rain, increase a clock $y$ and buy type $i$ at rate $w_i/C_i$, where
+\[w_i=S_i(1-P_{i+1})-S_{i-1}(1-P_i).\]
+Stop when coverage of $t$ is one. Ordered profiles give $w_i=a_i(1-P_{i+1})+S_{i-1}(P_i-P_{i+1})\ge0$ and $\sum_i w_i=S_K$. The system is Lipschitz before its first hit and the coverage derivative is at least $S_K/C_K$, so the update is well defined.
+
+For a type-$k$ interval ending at $e$, let $V$ and $U$ be the coverage of $e$ from types at most $k$ and larger types. Both are nondecreasing while the clock runs within that interval. Telescoping the rates of purchases reaching $e$ gives
+\[C_k\frac{dV}{dy}\ge a_k(1-U)+S_{k-1}V.\]
+If more than $C_k$ clock accrued, choose a point just before its current day's coverage reaches one and after $C_k$ clock. Then $U\le U_*$ and integrating gives $V_*\ge(1-U_*)a_k(e^{S_{k-1}}-1)/S_{k-1}=1-U_*$ for $k>1$; the case $k=1$ follows directly. This contradicts $V_*+U_*<1$. Thus the clock in every permit interval is at most its price. Any offline cover therefore has cost at least the total clock, while the fractional cost is exactly $S_K$ times that clock.
+
+At each uncovered rain purchase type $i$ with probability proportional to that day's fractional increment $x_{i,t}$. Purchases are disjoint in time. Induction on days shows the probability of being covered equals the fractional coverage and hence every integral purchase has marginal $x_{i,t}$. Expected cost equals fractional cost.
+
+For the matching lower bound use finite separated inputs recursively. At height $h$ suppose online mean cost is at least $a$ and offline mean at most $b\le C_h$. Set $B=mb$, $M=m^2$, $q=1-a/B$, $C_{h+1}=B$ and $D_{h+1}=2MD_h$. Place independent child instances in $M$ separated slots, continuing independently with probability $q$. Offline cost is at most $b(1-q^m)/(1-q)$. Backward induction gives online cost at least $B(1-q^M)$ if the parent can only be bought at a child boundary. Delaying an arbitrary within-child parent purchase until the next child costs at most one additional $C_h$ permit, so unrestricted online cost is at least $B(1-q^M)-C_h$. Letting $m$ grow yields the recurrence $S_{h+1}=S_h+S_h/(e^{S_h}-1)$ for the lower-bound ratio. The construction starts with one rainy day at $h=1$. Quantifiers and the limit are detailed in \texttt{../SOLUTION.md}.
+\section{Computational verification}
+The two programs enumerate finite weather strings and purchase strategies, check the interval budget and randomized coverage, and use exact rational bounds for exponentials; they also check finite lower-bound games by backward induction. All weather strings up to the stated horizon and all admissible decisions at each enumerated state are generated, so the finite tests are exhaustive for those bounds. They test rather than replace the general proof.
+\section{Remarks}
+The theorem determines the uniform worst-case ratio, not an instance-specific optimal strategy. This work has not been reviewed by a person.
+\begin{thebibliography}{1}
+\bibitem{source} Christian Coester and Alex Turoczy, Primal-Dual Online Algorithms for the Parking Permit Problem, arXiv:2607.08262v1 (2026).
+\end{thebibliography}
+\end{document}

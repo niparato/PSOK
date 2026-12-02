@@ -1,0 +1,4 @@
+Quaternion identities and polarized octonion norm identities verified.
+Three-product witness verified; 32/64 structured candidates work.
+No coordinate four-product restriction in 117600 matchings.
+Quaternion graph dimensions and imaginary row images verified.

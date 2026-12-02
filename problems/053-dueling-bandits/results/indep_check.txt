@@ -1,0 +1,10 @@
+PASS: independent integer/Fraction checks; no random sampling or floating point.
+  arithmetic groups: 1
+  bracket distributions: 4074
+  exact batch tails: 44
+  certificate grid points: 663040
+  first-passage distributions: 4
+  full policy horizon distributions: 48
+  screen budget traces: 3
+  retained-count phase traces: 4
+Finite tests support the claim; general concentration and reach arguments require the written proof.

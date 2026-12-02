@@ -1,0 +1,12 @@
+Constants: eight J16 tests, U16 bounds, optimizer identities and root enclosure passed.
+Finite grid n=3, k=2: 81 instances, all threshold masks evaluated.
+Finite grid n=4, k=2: 1539 instances, all threshold masks evaluated.
+Finite grid n=5, k=3: 4860 instances, all threshold masks evaluated.
+Finite grid n=6, k=3: 43740 instances, all threshold masks evaluated.
+Prefixes: 67354 exact laws across 946 capacity systems passed.
+Bernoulli comparisons: 2010 exact splitting tests passed.
+Prophet/threshold checks: 1574 instances, including all 1049 original comparisons and exact alpha* interval tests.
+Lower bound: 8 finite instances, 2160 full threshold rules including zeros passed.
+PASS: every independent finite check survived; calculations used only integers/Fraction.
+Scope: universal inequalities and asymptotic limits are reviewed analytically, not inferred from tests.
+Coverage: {'grid': {(3, 2): 81, (4, 2): 1539, (5, 3): 4860, (6, 3): 43740}, 'prefix_laws': 67354, 'splittings': 2010, 'reward_instances': 1574, 'lower_instances': 8, 'lower_policies': 2160}

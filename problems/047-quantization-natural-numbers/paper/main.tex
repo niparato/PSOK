@@ -1,0 +1,32 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\title{Quantization on the natural numbers}
+\author{PSOK contributors}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every $k\ge2$, every such permutation and every $n\ge k+2$, every optimal codebook begins with $1,\ldots,n-3$. Its error is $2^{3-n}/3$ and its two possible endings are those in Theorem 1.3 of \cite{source}.
+\end{abstract}
+\section{Introduction}
+Gomez and coauthors \cite{source} consider weights on positive integers: $w_1,\ldots,w_{k-1}$ permute $2^{-1},\ldots,2^{-(k-1)}$ and $w_j=2^{-j}$ for $j\ge k$. Their Conjecture 1.5 asks whether every optimal $n$-point quantizer, for $n\ge k+2$, begins with the singleton centers $1,\ldots,n-3$. Their Theorem 1.3 gives the last three centers and value assuming this prefix.
+\section{Main result}
+For every $k\ge2$, every such permutation and every $n\ge k+2$, every optimal codebook begins with $1,\ldots,n-3$. Its error is $2^{3-n}/3$ and its two possible endings are those in Theorem 1.3 of \cite{source}.
+\section{Proof}
+Sorted representatives partition the integer support into consecutive runs, and completing the square shows the best representative of each nonempty run is its mean. An optimal codebook has $n$ nonempty cells: otherwise adding an atom at positive distance from all representatives strictly improves the cost. Existence and the reduction to runs, including the infinite tail, are proved in \texttt{../SOLUTION.md}.
+
+Put $q=n-2$. The geometric tail starting at $m\ge k$ has mass $2^{1-m}$, mean $m+1$, and cost $2^{2-m}$. The run split with singleton prefix $1,\ldots,q$, followed by $[q+1,q+2]$ and $[q+3,\infty)$ has cost $D=2^{3-n}/3$; its midpoint boundaries are in the stated gaps.
+
+Suppose a cell containing some $j\le q-1$ is not a singleton. Its first two atoms lie in $[1,q]$. Since $q\ge k$, the weights in that interval are precisely the distinct powers $2^{-1},\ldots,2^{-q}$ in some order. Their two smallest possible values are $2^{-q}$ and $2^{1-q}$. The cost of any common representative for two atoms at distance at least one is at least
+\[\frac{uv}{u+v}\ge\frac1{2^q+2^{q-1}}=D.\]
+At least one atom outside that pair has positive error because the support is infinite and the codebook finite, so the total cost is strictly greater than $D$. This contradicts the construction. Hence each initial cell is a singleton and its centroid is the corresponding integer. Theorem 1.3 of \cite{source} then gives the two endings and $V_n=D$.
+\section{Computational verification}
+Both checkers use exact rational arithmetic to enumerate bounded run partitions and test the cost and tail identities. The finite dynamic program explores every predecessor split in its certified range, while the independent implementation checks the same claims from the distribution. These finite searches are tests; the two-atom argument proves the result for every allowed $k,n$. Run \texttt{py -3.12 check.py} and \texttt{py -3.12 indep\_check.py}; logs are in \texttt{../results/}.
+\section{Remarks}
+The result relies on the stated permutation hypothesis and does not cover arbitrary weights. This work has not been reviewed by a person.
+\begin{thebibliography}{1}
+\bibitem{source} Juan Gomez, Haily Martinez, Mrinal K. Roychowdhury, Alexis Salazar and Daniel J. Vallez, Quantization for a set of discrete distributions on the set of natural numbers, arXiv:2305.02372v1 (2023).
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,25 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\title{Ramsey-type results for Maker-Breaker games --- a result}
+\author{PSOK contributors}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For $b=2$, $G=4K_{1,4}$ and $H=2P_3$, every three-edge-coloring of $G$ has a monochromatic $H$, but Breaker wins the $(1:2)$ Maker--Breaker game on $G$ with target $H$.
+\end{abstract}
+\section{Introduction}
+The source \cite{source} asks: Does the Ramsey arrow imply a Maker win? Proposition 1.4 of the source proves the implication for bias one; the conjecture extends it to all positive integer biases.
+\section{Main result}
+For $b=2$, $G=4K_{1,4}$ and $H=2P_3$, every three-edge-coloring of $G$ has a monochromatic $H$, but Breaker wins the $(1:2)$ Maker--Breaker game on $G$ with target $H$.
+\section{Proof}
+In each four-edge star some color appears twice, and among four stars two such colors agree, giving two disjoint paths. Breaker guards two stars after the opening. If Maker scores the opening star, Breaker reduces the remaining untouched star to three free edges and guards it. If she enters that star first, Breaker reduces both active stars to two free edges and, when Maker scores one, takes both remaining edges in the other. Thus Maker scores at most one star. The independent checker exhausts all colorings and game continuations.
+The checker enumerates all $3^{16}=43,046,721$ colorings of the 16 edges. Its game recursion enumerates every legal Maker continuation and checks the stated Breaker reply in each reached state; thus the finite searches exhaust their respective spaces. The pigeonhole and guarding arguments above prove the result without relying on the searches.
+\section{Computational verification}
+Run \texttt{py -3.12 check.py} and \texttt{py -3.12 indep\_check.py} from the parent directory. The outputs are in \texttt{../results/}. The finite computations do not replace the analytic arguments in the full proof.
+\section{Remarks}
+The scope and remaining questions are described in \texttt{../SOLUTION.md}. This work has not been reviewed by a person.
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

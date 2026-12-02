@@ -1,0 +1,34 @@
+Exhaustive small-partition cross-check: 793 partitions.
+n= 4: unique optimum verified; tail=8; cutoff d=14
+n= 5: unique optimum verified; tail=10; cutoff d=17
+n= 6: unique optimum verified; tail=12; cutoff d=20
+n= 7: unique optimum verified; tail=14; cutoff d=23
+n= 8: unique optimum verified; tail=18; cutoff d=28
+n= 9: unique optimum verified; tail=20; cutoff d=30
+n=10: unique optimum verified; tail=22; cutoff d=33
+n=11: unique optimum verified; tail=24; cutoff d=35
+n=12: unique optimum verified; tail=26; cutoff d=37
+n=13: unique optimum verified; tail=28; cutoff d=40
+n=14: unique optimum verified; tail=30; cutoff d=42
+n=15: unique optimum verified; tail=32; cutoff d=44
+n=16: unique optimum verified; tail=34; cutoff d=47
+n=17: unique optimum verified; tail=36; cutoff d=49
+n=18: unique optimum verified; tail=38; cutoff d=51
+n=19: unique optimum verified; tail=40; cutoff d=53
+n=20: unique optimum verified; tail=42; cutoff d=56
+n=21: unique optimum verified; tail=44; cutoff d=58
+n=22: unique optimum verified; tail=46; cutoff d=60
+n=23: unique optimum verified; tail=48; cutoff d=62
+n=24: unique optimum verified; tail=50; cutoff d=64
+n=25: unique optimum verified; tail=52; cutoff d=66
+n=26: unique optimum verified; tail=54; cutoff d=69
+n=27: unique optimum verified; tail=56; cutoff d=71
+n=28: unique optimum verified; tail=58; cutoff d=73
+n=29: unique optimum verified; tail=60; cutoff d=75
+n=30: unique optimum verified; tail=62; cutoff d=77
+Global exact search: alpha_n optimal exactly at 4..7 within 4..30.
+Eight-point witness exact improvement: 1092145824090862231/2571446300511615477350400
+All rational tables/constants and local comparisons through 200 verified.
+In particular Proposition 12 is contradicted at n=200 under its stated definitions.
+Asymptotic and all-n steps: analytic, not certified merely by these samples.
+PASS: every independent finite check survived (exact arithmetic only).

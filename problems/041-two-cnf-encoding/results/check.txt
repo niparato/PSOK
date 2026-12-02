@@ -1,0 +1,5 @@
+Normalized and restored clause sets: 4096
+Realizable ordered closed triples: 21 (all palette products tested)
+Common-neighbor graph counts verified: 33867
+Projected pair/word gadgets verified: 2916
+Exact word counts, widths and parameter estimates passed.

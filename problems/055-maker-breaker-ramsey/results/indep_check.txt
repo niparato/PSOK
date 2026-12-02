@@ -1,0 +1,7 @@
+Counterexample: 20 vertices, 16 edges, 216 copies; all 65,536 edge subsets checked.
+Ramsey: all 43,046,721 labelled 3-colourings contain H.
+Policy: all 16 openings; 6,784 labelled states, 24,192 Maker moves, 540 terminal states; all replies legal.
+Unrestricted minimax: Breaker wins; 536 symmetry states.
+Six-vertex search: all 32,768 labelled graphs classified into 156 types; 150 nonstar targets. Only positive Ramsey counts: 2K2, b=2: 13; P4, b=2: 2. All 15 are Maker wins, including partial Breaker replies.
+Archived regressions: 2,607 lemma antecedents on all 1,024 boards; 15,360 exact star Ramsey/game comparisons; subdivision, contrasting star, and joined-centre opening all pass.
+PASS: the claimed counterexample survives every independent finite check.

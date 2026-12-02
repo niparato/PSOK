@@ -1,0 +1,31 @@
+PASS: 3 routers, <=4 packets: 7314 inputs, worst ratio 1
+PASS: 4 routers, <=4 packets: 46375 inputs, worst ratio 1
+PASS: five-packet search: 24948 inputs, worst ratio 1
+PASS: 36 three-destination batch inputs, worst ratio 4/3
+PASS: paper Proposition 1, h=4..64; schedules and matching OPT load bound
+PASS: family n=1, h=2: 4 packets, 4 hops per schedule; G=3, certificate=5, ratio>=3/5
+PASS: family n=1, h=4: 8 packets, 8 hops per schedule; G=7, certificate=9, ratio>=7/9
+PASS: family n=2, h=4: 24 packets, 36 hops per schedule; G=10, certificate=11, ratio>=10/11
+PASS: family n=2, h=12: 72 packets, 108 hops per schedule; G=34, certificate=27, ratio>=34/27
+PASS: family n=3, h=7: 84 packets, 168 hops per schedule; G=24, certificate=20, ratio>=6/5
+PASS: family n=3, h=24: 288 packets, 576 hops per schedule; G=92, certificate=54, ratio>=46/27
+PASS: family n=4, h=11: 220 packets, 550 hops per schedule; G=48, certificate=32, ratio>=3/2
+PASS: family n=4, h=40: 800 packets, 2000 hops per schedule; G=193, certificate=90, ratio>=193/90
+PASS: family n=5, h=16: 480 packets, 1440 hops per schedule; G=85, certificate=47, ratio>=85/47
+PASS: family n=5, h=60: 1800 packets, 5400 hops per schedule; G=349, certificate=135, ratio>=349/135
+PASS: family n=6, h=22: 924 packets, 3234 hops per schedule; G=138, certificate=65, ratio>=138/65
+PASS: family n=6, h=84: 3528 packets, 12348 hops per schedule; G=572, certificate=189, ratio>=572/189
+PASS: family n=7, h=29: 1624 packets, 6496 hops per schedule; G=210, certificate=86, ratio>=105/43
+PASS: family n=7, h=112: 6272 packets, 25088 hops per schedule; G=874, certificate=252, ratio>=437/126
+PASS: family n=8, h=37: 2664 packets, 11988 hops per schedule; G=304, certificate=110, ratio>=152/55
+PASS: family n=8, h=144: 10368 packets, 46656 hops per schedule; G=1267, certificate=324, ratio>=1267/324
+PASS: family n=9, h=46: 4140 packets, 20700 hops per schedule; G=423, certificate=137, ratio>=423/137
+PASS: family n=9, h=180: 16200 packets, 81000 hops per schedule; G=1763, certificate=405, ratio>=1763/405
+PASS: family n=10, h=56: 6160 packets, 33880 hops per schedule; G=570, certificate=167, ratio>=570/167
+PASS: family n=10, h=220: 24200 packets, 133100 hops per schedule; G=2374, certificate=495, ratio>=2374/495
+PASS: family n=11, h=67: 8844 packets, 53064 hops per schedule; G=748, certificate=200, ratio>=187/50
+PASS: family n=11, h=264: 34848 packets, 209088 hops per schedule; G=3112, certificate=594, ratio>=1556/297
+PASS: family n=12, h=79: 12324 packets, 80106 hops per schedule; G=960, certificate=236, ratio>=240/59
+PASS: family n=12, h=312: 48672 packets, 316368 hops per schedule; G=3989, certificate=702, ratio>=3989/702
+PASS: 24 family cases; 184548 labelled packets and 1043406 hops per schedule, plus 4 reverse-copy runs
+ALL INDEPENDENT EXACT CHECKS PASSED. The universal trace and limiting argument still require the mathematical review, not finite testing.

@@ -1,0 +1,3 @@
+Checked all coloring branches against the level law on 427 ordered bipartite graphs with 1 through 5 vertices.
+Profile found at iteration 35
+Verified dilation, small-mass inequality, all split and diagonal inequalities, and logarithmic coefficient.

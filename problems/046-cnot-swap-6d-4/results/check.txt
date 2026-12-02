@@ -1,0 +1,16 @@
+No path counterexample for six wires; projected distance 25
+d=2: projected ball 117, central edges 0
+  exact full-matrix path cost: 8
+d=3: projected ball 11069, central edges 12
+  maximum births per interior layer: [1, 1]
+  exact full-matrix path cost: 14
+d=4: projected ball 786050, central edges 144
+  maximum births per interior layer: [1, 1, 1]
+  exact full-matrix path cost: 20
+(5, 3, 5) [2, 2, 2] verified UNSAT
+(4, 5, 5, 5) [2, 8, 8, 2] verified UNSAT
+(5, 4, 5, 5) [2, 10, 20, 2] verified UNSAT
+(5, 5, 4, 5) [2, 20, 10, 2] verified UNSAT
+(5, 5, 5, 4) [2, 8, 8, 2] verified UNSAT
+(5, 5, 5, 5, 5) [14, 84, 60, 84, 14] verified UNSAT
+All checks passed. Exact cost 6d-4 for every distance d > 1.

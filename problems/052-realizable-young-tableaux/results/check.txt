@@ -1,0 +1,2 @@
+8 x 10 tableau verified. Ten tied comparisons; weighted sum cancels exactly.
+Checked all 1024 subsets: none nonempty with equal row and column counts.

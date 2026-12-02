@@ -1,0 +1,32 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb}
+\title{A sub-$3^n$ bound for hazard-free formulas}
+\author{PSOK contributors}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Every Boolean function of $n\ge1$ variables has a hazard-free formula of at most $(h+2)3^n/\sqrt{m+1}=o(3^n)$ leaves, where $m=\lfloor n/3\rfloor$ and $h=\min\{j\ge0:9^j\ge m+1\}$. The question of a $2^{n+o(n)}$ upper bound remains open.
+\end{abstract}
+\section{Introduction}
+Arazi and Shpilka \cite{source} ask in Question 7.1 whether every Boolean function has a hazard-free formula with $2^{(1+o(1))n}$ leaves. Their universal bound is $2\cdot3^n-1$; we improve it by a factor tending to infinity, without resolving the question. A hazard-free formula evaluates every pattern in $\{0,\mathfrak u,1\}^n$ to the common Boolean value of its resolutions when they agree and to $\mathfrak u$ otherwise. AND and OR are minimum and maximum in the order $0<\mathfrak u<1$; NOT exchanges $0,1$ and fixes $\mathfrak u$.
+\section{Main result}
+For every Boolean function on $n\ge1$ variables the minimum leaf count is at most $(h+2)3^n/\sqrt{m+1}$ with $m,h$ as in the abstract. Constants count as one leaf and NOT gates do not add leaves.
+\section{Proof}
+A pattern is an implicant if all its resolutions are 1, and is prime if no fixed coordinate can be erased while retaining that property. Every implicant is contained in a prime. Distinct primes are incomparable. For each prime form the conjunction of its fixed literals, and take the disjunction of these terms. On a pattern with extension value 1, a prime contains it. On a pattern with value 0, each prime conflicts with a fixed coordinate. On a pattern with value $\mathfrak u$, no prime contains it, but a 1-resolution is contained in a prime; hence the disjunction has value $\mathfrak u$. Thus the formula is hazard-free.
+
+Let $M$ be the number of primes and $w_{n,k}=\binom nk2^k$. A uniformly random maximal chain is formed by a random order of coordinates and random fixed bits. It contains a prescribed pattern with $k$ fixed entries with probability $1/w_{n,k}$. As it meets at most one prime, $M\le\max_k w_{n,k}$. The normalized maximum $\max_k w_{n,k}/3^n$ does not increase with $n$, since adding a coordinate replaces each layer probability by a weighted average of two preceding ones. At $n=3m$ the maximum is $a_m=\binom{3m}{2m}4^m/27^m$, and $a_0=1$ while
+\[
+\frac{a_{m+1}}{a_m}=\frac{2(3m+1)(3m+2)}{9(m+1)(2m+1)}\le\frac{2m+1}{2m+2}\le\sqrt{\frac{m+1}{m+2}}.
+\]
+Therefore $M\le B=3^n/\sqrt{m+1}$.
+
+Arrange all primes in a trie in a fixed coordinate order. At each node, disjoin the occupied child formulas, adjoining the corresponding literal for a fixed child; unstable edges add no literal. Distributivity of minimum over maximum preserves the disjunction of terms. Each terminal costs one leaf and each fixed edge costs one leaf. At depth $i$ there are at most $2\cdot3^{i-1}$ fixed edges and at most $M$ such edges. Splitting at depth $n-h$ gives at most $M+3^{n-h}-1+hM\le(h+2)B$ leaves. Here $h\le n$ and $3^h\ge\sqrt{m+1}$. If there are no primes, the function is zero and one leaf suffices. Minimality of $h$ shows $(h+2)/\sqrt{m+1}\to0$, completing the proof.
+\section{Computational verification}
+From the parent directory run \texttt{py -3.12 check.py} and \texttt{py -3.12 indep\_check.py}; outputs are in \texttt{results/}. The first enumerates all $2^{2^n}$ truth tables for $1\le n\le4$, all ternary inputs and all prime patterns; the independent program also handles $n=0$ and enumerates maximal chains. Exhaustiveness follows by enumeration of every truth table, input, and permutation and assignment defining a chain. Both test finite arithmetic ranges; the proof above establishes the bound for all $n$ rather than extrapolating the checks.
+\section{Remarks}
+The improvement does not change the exponential base from 3 to 2. This work has not been peer reviewed.
+\begin{thebibliography}{9}
+\bibitem{source} L. L. Arazi and A. Shpilka, \emph{On the Complexity of Hazard-Free Formulas}, arXiv:2411.09026v3.
+\end{thebibliography}
+\end{document}

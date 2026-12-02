@@ -1,0 +1,5 @@
+(1, 1, 1): n=7, m=12, 18 gates verified; 264/5040 orders pass
+(1, 1, 2): n=8, m=15, 22 gates verified; 520/40320 orders pass
+(1, 2, 2): n=9, m=18, 26 gates verified; 1040/362880 orders pass
+(2, 2, 2): n=10, m=21, 30 gates verified; 0/3628800 orders pass
+Counterexample verified.

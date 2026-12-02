@@ -1,0 +1,7 @@
+PASS: 30 strict graph arcs; all 7 events, 35 rival gaps,
+      endpoints and durations; switchers=[0, 0, 1, 0, 1, 0, 1]; Mv=64v.
+PASS: characteristic z(z-1)^3(z-64)(z^2-9z/64+1/64);
+      order-six recurrence; coefficient sum=3430277889/68719476736 < 1/2.
+PASS: 63 strict linear forms; entire radius-1/4096 H-box;
+      all 64 corners; midpoint lift and nonzero normalized reference path.
+PASS: every finite certificate survives. Infinite-time stability is reviewed in REVIEW.md.

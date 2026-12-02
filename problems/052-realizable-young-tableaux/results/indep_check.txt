@@ -1,0 +1,7 @@
+﻿PASS: 8x10 standard Young tableau; 3160 ordered rank pairs checked.
+PASS: five printed score lists, ten doubleton ties, five formal polynomials and column cancellations.
+PASS: rational incidence rank 9, nullity 1; positive integer weights [1, 1, 1, 1, 1, 1, 1, 1, 2, 2].
+PASS: exact positive zero-sum certificate proves non-realizability, with no floating point.
+PASS: all 1024 subsets checked against disjoint sets and row/column marginals;
+      32 column-balanced, 1 fully balanced (empty only).
+CLAIM SURVIVES: non-realizable tableau has no nonempty Conjecture 4.1 witness.

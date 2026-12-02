@@ -1,0 +1,2 @@
+PASS: 73 exact bandit trees, 6112 positive-probability histories; zero/early/late index checks [855, 1368, 1453].
+PASS: stopped moments, Gibbs loss and expected bound; 5120 budget/sum grid cases.

@@ -1,0 +1,4 @@
+Enumerated all partitions of offsets -2,...,13 into at most three intervals; certificate verified.
+n=2001: on actual reciprocal data every rival residual cut loses, including a tail allowance.
+n=2002: on actual reciprocal data every rival residual cut loses, including a tail allowance.
+All exact checks passed.

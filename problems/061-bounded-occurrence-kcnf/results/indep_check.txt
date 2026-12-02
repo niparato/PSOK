@@ -1,0 +1,26 @@
+Gap subsets through width 10; every g, factorial/guard/blocker bound through width 60 OK
+Actual G_0..G_4 and six leaf-split formulas: degrees, widths, MU, deletions OK
+All clauses/subsets on four variables, width 1: 256 cases, min 2
+All clauses/subsets on four variables, width 2: 22720 cases, min 5
+All clauses/subsets on four variables, width 3: 7616 cases, min None
+Width four: full 4/5-variable and saturated rooted 6/7-variable searches match
+Uniform mixed-sink cone signatures, width 4: 49 states OK
+Uniform mixed-sink cone signatures, width 5: 189 states OK
+Uniform mixed-sink cone signatures, width 6: 469 states OK
+Uniform mixed-sink cone signatures, width 7: 1319 states OK
+Uniform mixed-sink cone signatures, width 8: 3646 states OK
+Price-2/3 cones, tight signatures, actual tile truth table, packing and mark arithmetic OK
+q=5: MU(1) 373, two-by-two 558; 19 actual bases checked
+q=6: MU(1) 197, two-by-two 250; 24 actual bases checked
+q=7: MU(1) 137, two-by-two 182; 28 actual bases checked
+q=8: MU(1) 113, two-by-two 150; 31 actual bases checked
+q=9: MU(1) 97, two-by-two 126; 34 actual bases checked
+q=10: MU(1) 89, two-by-two 110; 36 actual bases checked
+q=11: MU(1) 85, two-by-two 106; 38 actual bases checked
+q=12: MU(1) 81, two-by-two 102; 39 actual bases checked
+q=13: MU(1) 77, two-by-two 98; 40 actual bases checked
+q=14: MU(1) 73, two-by-two 94; 41 actual bases checked
+q=15: MU(1) 69, two-by-two 90; 42 actual bases checked
+q=16: MU(1) 65; 55 retained histogram states
+PASS: all independently recomputed finite claims survived.
+Scope: finite computations and explicit witnesses only; the paper conjecture remains partially open.

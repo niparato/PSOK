@@ -1,0 +1,16 @@
+Independent exact review checks (partial results only)
+  exact prior/moment/score/density/binomial/rate certificates: OK
+  ball support (w,r)=(2,1): 11/150; 136 normalized encoders
+  ball support (w,r)=(3,1): 11/150; 816 normalized encoders
+  ball support (w,r)=(3,2): 1/250; 816 normalized encoders
+  ball support (w,r)=(4,1): 11/150; 3876 normalized encoders
+  ball support (w,r)=(4,2): 1/250; 3876 normalized encoders
+  ball support (w,r)=(4,3): 0; 3876 normalized encoders
+  rectangle factors/replay: 21101 word/tree/size cases
+  Gaussian orthant information: 51008 full encoder/reader pairs
+  fresh packets: 272; stopped local trees: 1024
+  switching/returning readers: 4096
+  batch Gram bounds, MGF chords, and contraction decomposition: OK
+PASS: all finite claims and exact algebra checks survived.
+NOT established computationally: arbitrary measurable Gaussian inequalities,
+ordered asymptotic limits, or the unrestricted pi/4 conjecture.

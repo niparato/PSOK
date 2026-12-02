@@ -1,0 +1,4 @@
+Exact DP: 873 permutations, 4365 cases (k=2..7, n=k+2..k+6).
+All optima equal 2^(3-n)/3; all bad-split minima are strictly larger.
+Hint range: bad/optimal >= 3/2 in 99 cases; equality for identity orders.
+All proof arithmetic and configuration checks passed.

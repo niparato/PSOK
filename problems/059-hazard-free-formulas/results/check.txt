@@ -1,0 +1,6 @@
+Rank and split arithmetic verified for n=0..300.
+n=1: 4 tables x 3 inputs; max constructed leaf count 2 (before simplification).
+n=2: 16 tables x 9 inputs; max constructed leaf count 6 (before simplification).
+n=3: 256 tables x 27 inputs; max constructed leaf count 16 (before simplification).
+n=4: 65536 tables x 81 inputs; max constructed leaf count 41 (before simplification).
+All exact checks passed.

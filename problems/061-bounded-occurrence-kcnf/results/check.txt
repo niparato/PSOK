@@ -1,0 +1,28 @@
+Gap inequality and closed sum: widths 1..10 OK
+4 available variables, width 1: 256 formulas, minimum 2
+4 available variables, width 2: 22720 formulas, minimum 5
+4 available variables, width 3: 7616 formulas, minimum None
+Width 4: truth tables on 4 and 5 available variables, no counterexample
+Width 4: saturated rooted truth-table search on 6 and 7 variables: all satisfiable
+Width 4 on 8 variables: 1797652 saturated rooted truth tables all satisfiable
+Root-tuple discounts and blocker budgets through width 60; price-3 cone minimum 42
+Frozen mixed choices: finite cap tests and large-width estimates OK
+Cheap tuple, intersecting tile and projection bounds for caps 5..9 OK
+width 4, q=5: all two-root grid profiles dominated; nested closure OK
+width 4, q=5: MU(1) optimum 373, grid minimum 558
+width 4, q=6: all two-root grid profiles dominated; nested closure OK
+width 4, q=6: MU(1) optimum 197, grid minimum 250
+width 4, q=7: all two-root grid profiles dominated; nested closure OK
+width 4, q=7: MU(1) optimum 137, grid minimum 182
+width 4, q=8: all two-root grid profiles dominated; nested closure OK
+width 4, q=8: MU(1) optimum 113, grid minimum 150
+width 4, q=9: all two-root grid profiles dominated; nested closure OK
+width 4, q=9: MU(1) optimum 97, grid minimum 126
+width 4, q=10: MU(1) optimum 89, grid minimum 110
+width 4, q=11: MU(1) optimum 85, grid minimum 106
+width 4, q=12: MU(1) optimum 81, grid minimum 102
+width 4, q=13: MU(1) optimum 77, grid minimum 98
+width 4, q=14: MU(1) optimum 73, grid minimum 94
+width 4, q=15: MU(1) optimum 69, grid minimum 90
+Leaf constructions including width 5, q=56: size, degrees, MU and deficiency OK
+G_0..G_4: size, literal constraints, MU and deficiency OK; sizes [1, 2, 5, 16, 65]

@@ -1,0 +1,34 @@
+Follow-up multiset search: 24948 inputs, maximum G/T = 1
+3 routers, up to 4 packets, 1 destinations: 957 cases, worst G/T = 1
+3 routers, up to 4 packets, 2 destinations: 4494 cases, worst G/T = 1
+3 routers, up to 4 packets, 3 destinations: 1863 cases, worst G/T = 1
+4 routers, up to 4 packets, 1 destinations: 2776 cases, worst G/T = 1
+4 routers, up to 4 packets, 2 destinations: 21918 cases, worst G/T = 1
+4 routers, up to 4 packets, 3 destinations: 19737 cases, worst G/T = 1
+4 routers, up to 4 packets, 4 destinations: 1944 cases, worst G/T = 1
+Three-destination batch search: maximum G/T = 4/3
+Lower-bound schedules and costs passed for every h from 4 to 64.
+1 stages, batch 2: Greedy 3, offline certificate 5
+1 stages, batch 4: Greedy 7, offline certificate 9
+2 stages, batch 4: Greedy 10, offline certificate 11
+2 stages, batch 12: Greedy 34, offline certificate 27
+3 stages, batch 7: Greedy 24, offline certificate 20
+3 stages, batch 24: Greedy 92, offline certificate 54
+4 stages, batch 11: Greedy 48, offline certificate 32
+4 stages, batch 40: Greedy 193, offline certificate 90
+5 stages, batch 16: Greedy 85, offline certificate 47
+5 stages, batch 60: Greedy 349, offline certificate 135
+6 stages, batch 22: Greedy 138, offline certificate 65
+6 stages, batch 84: Greedy 572, offline certificate 189
+7 stages, batch 29: Greedy 210, offline certificate 86
+7 stages, batch 112: Greedy 874, offline certificate 252
+8 stages, batch 37: Greedy 304, offline certificate 110
+8 stages, batch 144: Greedy 1267, offline certificate 324
+9 stages, batch 46: Greedy 423, offline certificate 137
+9 stages, batch 180: Greedy 1763, offline certificate 405
+10 stages, batch 56: Greedy 570, offline certificate 167
+10 stages, batch 220: Greedy 2374, offline certificate 495
+11 stages, batch 67: Greedy 748, offline certificate 200
+11 stages, batch 264: Greedy 3112, offline certificate 594
+12 stages, batch 79: Greedy 960, offline certificate 236
+12 stages, batch 312: Greedy 3989, offline certificate 702

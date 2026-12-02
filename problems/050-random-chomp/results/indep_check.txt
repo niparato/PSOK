@@ -1,0 +1,7 @@
+Exhaustive orders: 66 boards through 8 cells, 971543 orders; 971542 first-pair swaps verified.
+Pair recursion: 1596 boards through 18 cells; 177999 unordered pairs; exact agreement with uniform moves.
+Searches: all 18404 eligible boards through 28 cells; 24638 uncovered boards among 80673 partitions of sizes 29..36; all stated gap and envelope tests pass.
+Hooks: 288 boards, arms 1..12, with/without (2,2); expanded-polynomial integrals, closed forms and all bounds agree.
+Block swap: 240 successful orders, all 5 padded lower lengths; exact event probability 1/168.
+Certificates: 4507 lower shapes through size 22, 93704 samples; Newton coefficients and bounds pass; 13 small-core rank tests (9 extensions each) pass.
+PASS: every independent finite check survived; 156703 exact game states. Finite checks do not replace the general proof.

@@ -1,0 +1,10 @@
+PASS paper algorithm: bipartite graphs by size {1: 1, 2: 2, 3: 7, 4: 41, 5: 376} ; final coloring branches 3370 ; every prefix joint law.
+PASS binary reduction: 5460 fixed child-level tuples.
+Reconstructed step 1 first saturated index 4000
+Reconstructed step 10 first saturated index 4000
+Reconstructed step 20 first saturated index 4000
+Reconstructed step 30 first saturated index 4000
+Reconstructed step 35 first saturated index 4000
+PASS certificate: 8001 dilation knots; 3999999 splits; 3999999 exact diagonal maxima; coefficient and +21.
+PASS tree tests: 6918 ordered shapes through 10 leaves; 1605 operator/tail identities.
+ALL CHECKS PASSED; exact arithmetic only; elapsed seconds: 102

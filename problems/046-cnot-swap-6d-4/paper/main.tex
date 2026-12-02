@@ -1,0 +1,32 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\title{Optimal remote transpositions by CNOT gates}
+\author{PSOK contributors}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+On every finite coupling graph, a circuit exchanging two wires at distance $d>1$ and fixing every other wire requires at least $6d-4$ CNOT gates; the bound is attained.
+\end{abstract}
+\section{Introduction}
+For an undirected coupling graph, a legal CNOT adds the control row to the target row over $\mathbb F_2$. All intermediate inputs are arbitrary. Lizzio Bosco and coauthors \cite{source} constructed a remote transposition at distance $d>1$ in $6d-4$ gates and conjectured that this is optimal.
+\section{Main result}
+On every finite coupling graph, a circuit exchanging two wires at distance $d>1$ and fixing every other wire requires at least $6d-4$ CNOT gates; the bound is attained.
+\section{Proof}
+The eight-gate word \texttt{01 10 12 01 21 10 12 01} swaps the ends of a two-edge path and restores the middle wire. Conjugating a solution on the path beginning at vertex 1 by a three-CNOT swap on edge 01 adds six gates and exchanges endpoints, proving the upper bound by induction.
+
+For the lower bound layer vertices by distance from the first endpoint, capped at $d$. Each gate crosses at most one layer cut. If fewer than $6d-4$ gates suffice then $\sum_h(6-k_h)\ge5$, where $k_h$ is the number of crossings of cut $h$. Discarding nonpositive terms and stopping at total deficit at least five selects at most five cuts. Blocks between them may use unlimited internal gates, so this relaxation includes every actual circuit.
+
+At each wire retain the two endpoint columns $x$ of the evolving binary matrix and the two endpoint columns $z$ of its inverse transpose. For each block retain $(U,V,Q)=(\operatorname{span}\{x_i\},\operatorname{span}\{z_i\},\sum_i z_i^Tx_i)$, invariant under arbitrary internal invertible operations. A crossing is labeled by its direction, the control's $x$ and the target's $z$. The finite closure of block summaries under addition of any of the sixteen colors contains all actual blocks. Enumerating all splits into one selected slot and a residual summary therefore includes every crossing transition, possibly with spurious ones. Forward and backward enumeration gives $0,0,0,2,80,2548$ admissible words for crossing counts $0,1,2,3,4,5$. Enumerating every order-preserving interleaving in each middle block reduces the deficit stopping patterns to $(5,3,5)$, $(4,5,5,5)$, $(5,4,5,5)$, $(5,5,4,5)$, $(5,5,5,4)$ and $(5,5,5,5,5)$.
+
+To account for data other than the endpoint bits, factor each prefix matrix as $LN$, with $L$ block diagonal. A crossing updates $N$ by $I+v_i u_i$, with $u_i,v_i$ supported in its source and target blocks. For a common event order let $A_{ik}=u_i v_k$, and split it into earlier and later parts $B,C$. Every input column has messages obeying $m_i=u_iw+\sum_kB_{ik}m_k$ and $u_iN_fw=m_i+\sum_kC_{ik}m_k$; the transposed dual equations hold too. Endpoint support and the necessary zero blocks of the final matrix impose Boolean constraints on these messages, including probes $w=v_j$ for every event. The programs construct these necessary constraints for all retained word choices and interleavings and certify each of the six patterns unsatisfiable. Thus no short circuit exists. The detailed transition and message equations are in \texttt{../SOLUTION.md}.
+\section{Computational verification}
+The original checker uses \texttt{full.py} and \texttt{layers.py}; it requires the \texttt{python-sat} package. The independent checker rebuilds the finite tests from the definitions. Run \texttt{py -3.12 check.py} and \texttt{py -3.12 indep\_check.py} in the parent directory; outputs are in \texttt{../results/}. The summary closure exhausts all sixteen colors, and the word search exhausts all labels and all order-preserving interleavings. The six Boolean formulas are relaxations, so an actual circuit would satisfy one. Unit-propagation refutations certify unsatisfiability, rather than merely reporting failure to find a circuit.
+\section{Remarks}
+The result concerns a single transposition, not arbitrary permutation synthesis. This work has not been reviewed by a person.
+\begin{thebibliography}{1}
+\bibitem{source} Daniele Lizzio Bosco et al., arXiv:2610.37045v1 (2026), Section 3.
+\end{thebibliography}
+\end{document}

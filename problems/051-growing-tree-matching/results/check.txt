@@ -1,0 +1,3 @@
+Finite search: winning 7/12 policy through depth 4 on (1, 2, 3).
+Unrestricted rule: 32478 exhaustive prefixes and longer histories, ratio 9917/19800 > 1/2.
+OK: 32478 exhaustive nonempty prefixes, longer blocking histories, ordinal estimates and exact ratio 304/567 > 1/2.

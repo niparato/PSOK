@@ -1,0 +1,35 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\title{Realizable Standard Young Tableaux --- a result}
+\author{PSOK contributors}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+The $8\times 10$ tableau displayed below is not realizable as ranks of strictly increasing row-plus-column sums, yet has no nonempty pair of disjoint equal-size cell sets whose matched ranks increase and whose row and column marginals agree.
+\end{abstract}
+\section{Introduction}
+The source \cite{source} asks: Does every non-realizable tableau have the conjectured obstruction? The source proves the obstruction condition sufficient for non-realizability in Proposition 2.1 and conjectures its necessity.
+\section{Main result}
+The $8\times 10$ tableau displayed below is not realizable as ranks of strictly increasing row-plus-column sums, yet has no nonempty pair of disjoint equal-size cell sets whose matched ranks increase and whose row and column marginals agree.
+\[\begin{array}{rrrrrrrrrr}
+1 & 2 & 17 & 20 & 33 & 37 & 49 & 53 & 65 & 68\\
+3 & 5 & 18 & 21 & 34 & 38 & 50 & 54 & 66 & 69\\
+4 & 6 & 19 & 22 & 35 & 39 & 51 & 56 & 67 & 71\\
+7 & 8 & 23 & 24 & 36 & 41 & 52 & 58 & 70 & 73\\
+9 & 10 & 25 & 27 & 40 & 44 & 55 & 60 & 72 & 76\\
+11 & 12 & 26 & 28 & 42 & 45 & 57 & 62 & 74 & 77\\
+13 & 14 & 29 & 31 & 43 & 47 & 59 & 63 & 75 & 79\\
+15 & 16 & 30 & 32 & 46 & 48 & 61 & 64 & 78 & 80
+\end{array}\]
+\section{Proof}
+An additive score is nondecreasing in rank. Any balanced obstruction has zero total score difference, forcing all comparisons to lie in the ten equal-score pairs. Exhausting their 1024 subsets shows that only the empty selection balances both marginals. A positive weighted sum of the ten strict inequalities cancels identically, proving non-realizability. The complete tableau and exact identity are in ../SOLUTION.md.
+The independent obstruction search considers all $2^{10}=1024$ subsets of the ten tied pairs, which exhausts the candidates by the additive-score argument. It tests row and column marginals exactly. The positive dependence uses weight 1 on the first four pair groups and weight 2 on the fifth. All of these tests pass.
+\section{Computational verification}
+Run \texttt{py -3.12 check.py} and \texttt{py -3.12 indep\_check.py} from the parent directory. The outputs are in \texttt{../results/}. Both checkers pass. The finite computations do not replace the analytic arguments in the full proof.
+\section{Remarks}
+The scope and remaining questions are described in \texttt{../SOLUTION.md}. This work has not been reviewed by a person.
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

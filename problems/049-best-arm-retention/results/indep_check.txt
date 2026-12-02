@@ -1,0 +1,7 @@
+PASS: exact parameter arithmetic on 198 parameter pairs; affine p bound.
+PASS: 21879 exact path-density inequalities (lengths 0..32).
+PASS: n=4, L=4, symmetry=False, 495 states; exact min(U+V)=24283/32768.
+PASS: n=4, L=4, symmetry=True, 56 states; exact min(U+V)=24283/32768.
+PASS: n=9, L=9, symmetry=True, 2296 states; exact min(U+V)=78463031822341/89060441849856.
+PASS: direct original-law reward-tree checks of optimal witnesses and 13 additional early/adaptive policies.
+SURVIVES: all exact finite checks passed. The unbounded-parameter and arbitrary-stopping-time statements still rely on the written proof.

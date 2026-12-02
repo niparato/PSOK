@@ -65,6 +65,30 @@
 | [036](problems/036-slab-escape-path/) | 厚さ 1 の 3 次元スラブで、出発位置や向きによらず境界に届く曲線はどれだけの長さを必要とするか | Ghomi 2018、定理 1.1 の証明 | 長さの下界を 3.7670429787… から 3.8031044 を超える値に引き上げました（証明と区間計算） |
 | [037](problems/037-envy-free-cake-4/) | 4 人でケーキ全体を無羨望に分けるには、最悪時に何点の切断と何回のクエリで足りるか | Amanatidis ほか、刊行版 p. 92、定理 1 | 実切断は 33 点以下、クエリは 151 回以下（54 Cut・97 Eval）です。従来の手順の上界は 38 点・171 回です（証明） |
 | [038](problems/038-facility-location-circle-5/) | 円周上の 5 人に 1 施設を置く期待耐戦略規則で、距離の和の期待値を最適値の何倍に抑えられるか | Farjoun–Meir、arXiv:2510.17435、定理 4 | 上界を 7−4√2 から 1.245834317867… に下げました。すべての期待耐戦略規則に対する下界は 27/26 です（証明） |
+| [039](problems/039-graph-parity-network/) | 完全消去グラフと perpane グラフは一致するか | arXiv:2509.10070 | 10頂点の反例があります。21辺に対して30ゲートの完全なネットワークを持ちますが、完全消去順序を持ちません。 |
+| [040](problems/040-reciprocal-quantization/) | 逆数上の分布の最適量子化点は指定された形か | arXiv:2507.07923 | すべての $n\ge2001$ で指定の集合が唯一の制約なし最適集合です。三角形の辺への射影で制約付き最適集合も求まります。 |
+| [041](problems/041-two-cnf-encoding/) | 任意の2-CNF式を指定された大きさで符号化できるか | arXiv:2603.27774 | 任意の2-CNF式について、補助変数を使い、係数 $1/4$ の上界を満たす符号化が存在します。 |
+| [042](problems/042-octonion-real-subrank/) | 八元数の乗算テンソルの実部分階数は3か | arXiv:2503.17273 | 実部分階数はちょうど3です。 |
+| [043](problems/043-limit-cycle-alternation/) | 2人ゲームの安定なサイクルは交互に切り替わるか | arXiv:2602.11315 | 反例があります。4行3列のゲームに、行プレイヤーが2回続けて切り替わる安定な7サイクルがあります。 |
+| [044](problems/044-greedy-packet-forwarding/) | 長さに制限のないパケットにGreedyは定数競争比を持つか | arXiv:2603.06039 | 持ちません。$n(n+1)/2$ 台の転送ルータを持つ経路で、漸近競争比は少なくとも $(n+1)/2$ です。 |
+| [045](problems/045-parking-permit/) | 駐車許可問題の乱択競争比の下界は達成できますか | Coester・Turoczy 2026、arXiv:2607.08262v1、第1.1節 | はい。最適競争比は $S_K$ です |
+| [046](problems/046-cnot-swap-6d-4/) | 距離 $d$ の遠隔転置に $6d-4$ 個の CNOT が必要ですか | Lizzio Bosco ほか 2026、arXiv:2610.37045v1、第3節 | はい。任意の結合グラフで最小数は $6d-4$ です |
+| [047](problems/047-quantization-natural-numbers/) | 最適量子化点の最初の $n-3$ 個は $1,\ldots,n-3$ ですか | Gomez ほか 2023、arXiv:2305.02372v1、Conjecture 1.5 | はい。指定された全ての重みの置換で成り立ちます |
+| [048](problems/048-conditional-quantization/) | 提案された条件つき最適集合はどこまで最適ですか | Gonzalez ほか 2025、Mathematics 13(11), 1717、doi:10.3390/math13111717、第5節末 | $n=7$ までです。$n\ge8$ の唯一の最適集合も決まります |
+| [049](problems/049-best-arm-retention/) | $r$-BAR の regret complexity は予想の次数ですか | Chen・He・Zhang 2025、arXiv:2504.11866v1、第4.3節、Conjecture 17 | いいえ。$m=n-1$ で一様上界に反例があります |
+| [050](problems/050-random-chomp/) | ランダム Chomp の先手勝率は $1/2$ 未満ですか | Devlin・Trifonova 2024, arXiv:2401.16670v1, Section 1, Conjecture 1 | はい。差は $1/[n(n-1)]$ 以上 $1/(2n)$ 以下です |
+| [051](problems/051-growing-tree-matching/) | 重み付き growing tree で競争比 1/2 を超えられますか。 | arXiv:2410.21727 | 乱択オンラインアルゴリズムが 9917/19800 を達成します。 |
+| [052](problems/052-realizable-young-tableaux/) | 実現不可能な表は予想 4.1 の障害集合を必ず持ちますか。 | arXiv:2302.09194 | 8 行 10 列の反例があり、予想は成り立ちません。 |
+| [053](problems/053-dueling-bandits/) | 既知の期間で gap-weighted strong regret の予想された界を達成できますか。 | arXiv:2606.01799 | coarse capture と直接検証により、予想の期待 regret の界を達成します。 |
+| [054](problems/054-online-bipartite-coloring/) | RandomizedLST の使用色数に関する予想 7.3 は成り立ちますか。 | arXiv:2511.16100 | 固定された入力と到着順序に対し、期待色数は 1.027 log₂ n + 21 以下です。 |
+| [055](problems/055-maker-breaker-ramsey/) | Ramsey の矢印は Maker の勝利を常に含意しますか。 | arXiv:2609.02588 | b=2、G=4K₁,₄、H=2P₃ が反例です。 |
+| [056](problems/056-nonadaptive-matroid-prophet/) | 一般の truncated partition matroid でも約 2.179 の比は最適ですか。 | arXiv:2607.02766 | 最適な最悪比は予想どおり約 2.179 です。全体容量が 3 以上なら 50/23 以下です。 |
+| [057](problems/057-kl-regularized-bandits/) | KL正則化バンディットの後悔 | arXiv:2603.02155 | 期待後悔は $0<\eta\le\sqrt{T/K}$ で $\eta K(19+26\log_2 T)$ 以下です。期待上界の余分な対数を除きます。一般のパラメータでの厳密なミニマックス値は未解決です。 |
+| [058](problems/058-domination-game-beta4/) | 支配ゲームの最小頂点数 | arXiv:2606.04824 | 新たに $36\le\beta(4)\le40$、$67\le\beta(5)\le74$ を示します。両方の正確な値は未解決です。 |
+| [059](problems/059-hazard-free-formulas/) | ハザードフリー論理式の大きさ | arXiv:2411.09026 | 全ての $n$ 変数関数について $o(3^n)$ の上界を示します。$2^{n+o(n)}$ の予想は未解決です。 |
+| [060](problems/060-border-comon/) | 対称テンソルの境界階数 | arXiv:2411.05721 | 新たに $d\ge3$、$n\le d+5$ の範囲で予想を示します。一般の場合は未解決です。 |
+| [061](problems/061-bounded-occurrence-kcnf/) | 出現回数を制限した充足不能 CNF | arXiv:2405.16149 | 幅4では $q=13,12,11,10$ の共通最小値がそれぞれ $77,81,85,89$ です。$q=5,6,7,8,9$ の一般の最小値は未解決です。 |
+| [062](problems/062-quantized-inner-product/) | 量子化内積の適応読出し | arXiv:2610.24890 | 制限された読出し方式で予想の係数 $\pi/4$ を示します。無制限の場合の係数は未解決です。 |
 
 番号は載せた順です。解決した問いと反例が見つかった問いだけを載せています。小さい場合だけを確かめた部分的な結果は載せていません。
 

@@ -1,0 +1,9 @@
+Table 1: all 27 distributivity instances and constant identities pass.
+Exact rank/split arithmetic n=0..300; factorial recurrence m=0..300; split transitions through 9^12 pass.
+n=0: all 2 functions, 1 ternary inputs each, 1 chains/function; maxima primes=1, raw leaves=1, simplified leaves=1.
+n=1: all 4 functions, 3 ternary inputs each, 2 chains/function; maxima primes=1, raw leaves=2, simplified leaves=1.
+n=2: all 16 functions, 9 ternary inputs each, 8 chains/function; maxima primes=2, raw leaves=6, simplified leaves=4.
+n=3: all 256 functions, 27 ternary inputs each, 48 chains/function; maxima primes=6, raw leaves=16, simplified leaves=10.
+n=4: all 65536 functions, 81 ternary inputs each, 384 chains/function; maxima primes=13, raw leaves=41, simplified leaves=28.
+PASS: 65814 truth tables, 5315486 table/input pairs; all finite checks of the stated partial bound survived.
+This does NOT establish the 2^{n+o(n)} bound of Question 7.1.

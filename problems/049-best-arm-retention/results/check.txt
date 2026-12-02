@@ -1,0 +1,2 @@
+Exact minimum U+V for n=4, m=3, L=4: 24283/32768 >= 139/256.
+Parameter arithmetic, path likelihood bounds, and finite policy-tree check passed.

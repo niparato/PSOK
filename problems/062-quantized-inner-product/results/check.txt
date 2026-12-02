@@ -1,0 +1,11 @@
+Variable-length efficiency, common envelopes and interleaved refinements: OK
+Four cells, depths 1 through 3: 11/150 1/250 0
+finite unit-ball search w,r = (2, 1) : minimum average MSE 11/150
+finite unit-ball search w,r = (3, 1) : minimum average MSE 11/150
+finite unit-ball search w,r = (3, 2) : minimum average MSE 1/250
+Pilot-batch Gram decomposition and quadratic-moment bounds: OK
+Superset replay and effective counts, adaptive fresh-packet variances: OK
+Prior, Gaussian moments, score algebra, binomial bounds and rate comparison: OK
+d,w,r = (2, 2, 0) : 256 encoder/reader pairs passed replay, rectangle and information checks
+d,w,r = (2, 2, 1) : 4096 encoder/reader pairs passed replay, rectangle and information checks
+d,w,r = (1, 3, 2) : 46656 encoder/reader pairs passed replay, rectangle and information checks

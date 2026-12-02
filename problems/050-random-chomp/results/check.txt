@@ -1,0 +1,7 @@
+No counterexample among 24638 previously uncovered shapes of sizes 29..36.
+No counterexample among all 18404 nonlinear boards through size 28.
+Incomparable-pair recursion agrees with first moves on all boards through size 18.
+Block swap reverses parity for every successful first-stage order, including padding.
+Positive Newton certificates for all 4507 lower shapes of size 1..22.
+OK: 288 boards, both arm lengths 1..12, with and without (2,2).
+Exact first-move probabilities, integrals, signs, line cases and gap bounds agree.

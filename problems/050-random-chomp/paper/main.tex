@@ -1,0 +1,28 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb}
+\title{A first-pair proof for random Chomp}
+\author{PSOK contributors}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+In random Chomp on a board of $n$ cells with at least two rows and columns, the first player's win probability $P$ satisfies $1/[n(n-1)]\leq 1/2-P\leq 1/(2n)$. The lower bound is attained for every $n\geq3$. This proves both conjectures of Devlin and Trifonova.
+\end{abstract}
+\section{Introduction}
+A board is a finite nonempty down-set in the positive integer lattice. On each turn a uniformly chosen cell and all cells above it in both coordinates are deleted; the player selecting $(1,1)$ loses. Devlin and Trifonova \cite{devlin} ask whether $P<1/2$ whenever the board has more than one row and column and whether this gap has positive size-dependent lower and vanishing upper bounds. They prove the conjectures for at most two rows.
+\section{Main result}
+For every such board with $n$ cells, $1/[n(n-1)]\leq1/2-P\leq1/(2n)$. The first inequality is an equality for the board with row lengths $(n-1,1)$. Taking $g(n)=1/(2n^2)$ and $h(n)=1/n$ proves the strict envelopes requested in \cite{devlin}.
+\section{Proof}
+Let $D(B)=1-2P(B)=\mathbb E[(-1)^{T-1}]$, where $T$ is the number of moves. Scan a uniformly random ordering of the cells and play each cell still present. Conditional uniformity of the remaining order gives the correct move distribution.
+
+For $n\geq2$, pair the two orientations of each unordered pair of first entries. For comparable cells the orientations yield the same remaining board but differ by one in the number of moves, so their signs cancel. For incomparable cells both play, in either order, and the remaining board $R$ contains the poison. Hence
+\[D(B)=\binom n2^{-1}\sum_{\{a,b\}\text{ incomparable}}D(B\setminus(U_a\cup U_b)),\]
+where $U_a$ is the upper set of $a$ in $B$. Induction gives $D(B)\geq0$, using $D=1$ for the singleton. The pair $(1,2),(2,1)$ leaves only the poison, proving $D(B)\geq1/\binom n2$. Conditioning on the first move gives $nD(B)=1-\sum_{a\ne(1,1)}D(B\setminus U_a)\leq1$. Division by two proves the bounds. On $(n-1,1)$ the only nonzero incomparable-pair contribution is the pair leaving the singleton, giving equality.
+\section{Computational verification}
+Run \texttt{py -3.12 check.py} and \texttt{py -3.12 indep\_check.py} from the parent directory of this paper. Outputs are in \texttt{../results/}. The independent program exhausts all orders on boards through eight cells and all partitions through 28 cells; its further search of sizes 29--36 omits the classes specified in \texttt{../SOLUTION.md}. These finite checks test the recursion and bounds but are not needed for the all-board proof above. Exhaustiveness follows by enumerating partitions of each size and, for each small partition, permutations of its cells.
+\section{Remarks}
+The bounds do not provide a closed formula for every board. This work has not been peer reviewed.
+\begin{thebibliography}{1}
+\bibitem{devlin} P. Devlin and P. Trifonova, \emph{Combinatorial games played randomly: Chomp and nim}, arXiv:2401.16670v1.
+\end{thebibliography}
+\end{document}

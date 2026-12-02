@@ -1,0 +1,25 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\title{Edge Arrival Online Matching: The Power of Free Disposal on Acyclic Graphs --- a result}
+\author{PSOK contributors}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For arbitrary nonnegative edge weights on growing trees, a randomized online algorithm with free disposal is $9917/19800$-competitive at every prefix.
+\end{abstract}
+\section{Introduction}
+The source \cite{source} asks: Can weighted growing-tree matching beat one half? The source proves a $1/2$ guarantee and a $2/3$ hardness bound inherited from the unweighted case; it asks whether actual weights improve upon the former.
+\section{Main result}
+For arbitrary nonnegative edge weights on growing trees, a randomized online algorithm with free disposal is $9917/19800$-competitive at every prefix.
+\section{Proof}
+The matching rule maintains fractional edge masses; endpoint credits cover optimum edges, while a geometric record argument bounds exceptional charges. Online rounding realizes the fractional matching. The proof in ../SOLUTION.md gives all constants and cases. Finite prefix enumeration checks the implementation but does not establish the universal guarantee.
+The online guarantee is against the optimum matching at every prefix, for arbitrary nonnegative weights on a growing tree. The claimed ratio is $9917/19800>1/2$. The finite tests enumerate 32,478 nonempty prefixes in the designated alphabet, and the independent program also checks a different alphabet and all 200 matching colors. These finite alphabets cover every branch in the specified finite test; the proof of the guarantee for arbitrary weights is analytic, not an extrapolation.
+\section{Computational verification}
+Run \texttt{py -3.12 check.py} and \texttt{py -3.12 indep\_check.py} from the parent directory. The auxiliary finite search is run with \texttt{py -3.12 search\_small.py}. The outputs are in \texttt{../results/}. The finite computations do not replace the analytic arguments in the full proof.
+\section{Remarks}
+The scope and remaining questions are described in \texttt{../SOLUTION.md}. This work has not been reviewed by a person.
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

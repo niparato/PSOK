@@ -1,0 +1,5 @@
+Rule: 32478 original-alphabet and 32478 independent-alphabet exhaustive prefixes; 66340 total audited prefixes.
+Checked subset OPT, all capacities, no old-edge increases, all 200 color matchings, credits, coverage cases, historical charges, record sums and path matchings.
+Case counters: backup_equality=1545, backup_update=6972, coverage_backup=23265, coverage_trimmed=29147, coverage_untrimmed=76058, exceptional_discarded=8997, exceptional_present=97830, ignored_positive=6802, nonpositive=16506, record_constrained=2337, record_equality=1390, record_free=33723, tied_champion=4327, trim_above=8990, trim_below=2646, trim_equal=744
+Finite game: 7/12 policy on sixths verified on all 2127 nonempty prefixes; 3874 search moves, 2438 cached states.
+PASS: every independent finite check survived; exact claimed ratio 9917/19800 > 1/2. The infinite-input conclusion additionally uses the analytic proof.

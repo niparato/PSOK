@@ -1,0 +1,40 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\title{Conditional quantization with a fixed zero center}
+\author{PSOK contributors}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+The proposed $\alpha_n$ is optimal exactly for $4\le n\le7$. For every $n\ge8$ the unique optimum is
+\[S_n=\{0,x_1,\ldots,x_{n-3},A(n-2,n-1),A(n,2n+1)\}.
+\]
+Here $A(i,j)$ is the weighted mean of $x_i,\ldots,x_j$. In particular Proposition 12 of \cite{source} is false.
+\end{abstract}
+\section{Introduction}
+Gonzalez, Roychowdhury, Salinas and Veeramachaneni \cite{source} study $x_j=1/j$ with masses $2^{-j}$, with 0 fixed in every quantizer. They ask which proposed $\alpha_n=\{0,x_1,\ldots,x_{n-2},A(n-1,2n-1)\}$ are conditionally optimal and for the optimal sets beyond the last such index. Their Proposition 11 gives optimality for $4\le n\le7$; their Proposition 12 asserts it for $n=200$.
+\section{Main result}
+The proposed $\alpha_n$ is optimal exactly for $4\le n\le7$. For every $n\ge8$ the unique optimum is
+\[S_n=\{0,x_1,\ldots,x_{n-3},A(n-2,n-1),A(n,2n+1)\}.
+\]
+Here $A(i,j)$ is the weighted mean of $x_i,\ldots,x_j$. In particular Proposition 12 of \cite{source} is false.
+\section{Proof}
+Projecting all centers to $[0,1]$ and using continuity on the compact cube proves existence. Every optimum uses $n$ distinct centers, since otherwise adding a support atom strictly reduces error. Midpoint boundaries divide the decreasing support into consecutive finite runs for free centers and an infinite tail at 0. Completing the square forces each free center to be its run mean and shows that minimizing over run partitions gives the same optimum. Ties cannot occur at an optimum: assigning a tied atom to either neighbor would force the same center to be the mean both with and without that atom, impossible for distinct centers.
+
+Write $E(i,j)$ for the within-run error and $R(m)=\sum_{j\ge m}2^{-j}x_j^2$. For a suffix beginning at $k\ge7$, the unique one-free-run optimum is $[k,2k+1]$, followed by the zero tail. Indeed truncation of the geometric law yields $1/(k+1)<A(k,t)<2/(2k+1)$ at an optimal cut, forcing its midpoint with 0 between $x_{2k+1}$ and $x_{2k+2}$. Its cost $F(k)$ satisfies $F(k)-F(k+1)<2\,2^{-k}/k^4$: add atom $k$ to the next optimal run and bound the two-group variance.
+
+For two free runs starting at $s\ge6$, a singleton first run is improved by exchanging its next atom; a run of length at least three is improved by moving its last atom $k$ to the suffix. The saved variance exceeds $(6/7)(5/3)^2 2^{-k}/k^4$, larger than the upper bound on $F(k)-F(k+1)$. Thus its first run is exactly $[s,s+1]$.
+
+For $n\ge8$, the candidate $S_n$ supplies an upper bound on scaled cost $2^n n^4D(S_n)$ of $4+\frac43 r_2^2+n^2/2^{n+3}$, where $r_d=n^2/[(n-d)(n-d+1)]$. A pair starting at or before $n-4$ alone costs at least $(16/3)r_4^2$ on this scale, strictly more than the upper bound. Hence the first $n-4$ atoms are singletons. If the next run has at least three atoms, its first three have scaled variance greater than $52/7$, again exceeding the upper bound. If that run is a singleton, the two-run result gives $S_n$. If it is a pair, the extra two pair costs exceed 2 on the scaled scale, while $F(n)-F(n+1)<2$ on that scale; the alternative is strictly worse. This establishes uniqueness. Detailed inequalities and the strict comparison with $\alpha_n$ are in \texttt{../SOLUTION.md}.
+
+For $4\le n\le7$ the cited Proposition 11 gives optimality. At $n=8$ the alternative costs less than the proposed set by the exact positive rational $1092145824090862231/2571446300511615477350400$.
+\section{Computational verification}
+Both scripts independently use rational arithmetic and partition recurrences. For $4\le n\le30$, the search exhausts all partitions up to $T=4n$ using the last-run recurrence and excludes every later cut using the bound $B>H(n-1,T)+2^{-T}/(T+1)^2$; it traces all maximizing predecessors. These checks do not replace the all-$n$ inequalities above. Run \texttt{py -3.12 check.py} and \texttt{py -3.12 indep\_check.py} in the parent directory; logs are in \texttt{../results/}.
+\section{Remarks}
+Only the specified distribution and fixed center 0 are treated. This work has not been reviewed by a person.
+\begin{thebibliography}{1}
+\bibitem{source} Edgar A. Gonzalez, Mrinal Kanti Roychowdhury, David A. Salinas and Vishal Veeramachaneni, Conditional Quantization for Some Discrete Distributions, Mathematics 13(11), 1717 (2025), doi:10.3390/math13111717.
+\end{thebibliography}
+\end{document}

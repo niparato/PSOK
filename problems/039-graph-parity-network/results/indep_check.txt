@@ -1,0 +1,10 @@
+Self-tests: 1589 graph/order comparisons and cycle/hub checks passed.
+(1, 1, 1): n=7, m=12, gates=18; 264/5040 perfect cancellation orders; all 128 Boolean inputs restored.
+(1, 1, 2): n=8, m=15, gates=22; 520/40320 perfect cancellation orders; all 256 Boolean inputs restored.
+(1, 2, 1): n=8, m=15, gates=22; 520/40320 perfect cancellation orders; all 256 Boolean inputs restored.
+(1, 2, 2): n=9, m=18, gates=26; 1040/362880 perfect cancellation orders; all 512 Boolean inputs restored.
+(2, 1, 1): n=8, m=15, gates=22; 520/40320 perfect cancellation orders; all 256 Boolean inputs restored.
+(2, 1, 2): n=9, m=18, gates=26; 1040/362880 perfect cancellation orders; all 512 Boolean inputs restored.
+(2, 2, 1): n=9, m=18, gates=26; 1040/362880 perfect cancellation orders; all 512 Boolean inputs restored.
+(2, 2, 2): n=10, m=21, gates=30; 0/3628800 perfect cancellation orders; all 1024 Boolean inputs restored.
+PASS: 4843440 vertex orders checked; exact 10-vertex counterexample to Conjecture 1 survives every check.

@@ -1,0 +1,1 @@
+PASS: constants and series; 4064 exact bracket distributions; one-sided screen tails; verification prefix checks; 28 exact full horizon runs.

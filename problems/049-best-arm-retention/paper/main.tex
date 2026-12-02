@@ -1,0 +1,32 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\title{A lower bound for best-arm retention}
+\author{PSOK contributors}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For integers $b\ge s\ge2$, let $n=s^2$, $m=n-1$ and $r=1/(128nb)$. Every $r$-BAR policy has worst-case expected regret at least $sb/128$. The ratio to the conjectured scale is at least $s/16384$, so no uniform upper constant exists.
+\end{abstract}
+\section{Introduction}
+In best-arm retention, an adaptive policy samples $n$ unknown arms and returns $m$ arms. Chen, He and Zhang \cite{source} require the expected gap between the best mean and the best retained mean to be less than $r$, and study worst-case expected cumulative regret. Their Conjecture 17 proposes order $(n-m)^2/(nr)$. Their Theorem 4 leaves a gap in the regime $m$ close to $n$.
+\section{Main result}
+For integers $b\ge s\ge2$, let $n=s^2$, $m=n-1$ and $r=1/(128nb)$. Every $r$-BAR policy has worst-case expected regret at least $sb/128$. The ratio to the conjectured scale is at least $s/16384$, so no uniform upper constant exists.
+\section{Proof}
+Let $L=b^2$, $e=1/(16b)$ and $d=s/(32b)$. Under $P_0$ all Bernoulli arms have mean $1/2$; under $P_i^h$ only arm $i$ is raised to $1/2+h$, for $h=e,d$. Observe the algorithm only up to $\tau=\min(T,L)$, retaining the seed and early output. Let $N_i$ be the number of pulls of arm $i$, and let $Z_i$ be its sum of signed rewards. Conditional mean zero under $P_0$ gives $\sum_i E_0Z_i^2=E_0\tau\le L$.
+
+For any transcript function $0\le f\le1$ and $h\le1/4$, the path likelihood ratio is a product of $1\pm2h$. Since $\log(1+u)\ge u-u^2$ for $|u|\le1/2$ and $e^x\ge1+x$,
+\[E_i^hf\ge E_0f-2hE_0[f|Z_i|]-4h^2E_0[fN_i].\]
+Let $A_i$ be the event of stopping before $L$ and discarding arm $i$, put $p=P_0(T<L)$ and $U=\sum_iP_i^e(A_i)$. The $A_i$ are disjoint because exactly one arm is discarded. Cauchy--Schwarz and the likelihood bound yield $U\ge p-9/64$.
+
+Let $V=n^{-1}\sum_i E_i^d[(\tau-N_i)/L]$. The same bound, averaged over arms, gives $V\ge\frac34(1-p)-17/256$. Thus $U+V\ge139/256$. For an $r$-BAR algorithm, each early discard of the sole better arm under $P_i^e$ incurs retention loss $e$, so $U\le nr/e=1/8$. Hence $V\ge107/256>1/4$, and some large-gap instance has regret at least $dL/4=sb/128$ even before $\tau$. The conjectured scale equals $128b$, yielding the stated ratio.
+\section{Computational verification}
+The original checker exhausts small success/failure count patterns and a finite $s=b=2$ experiment by backward induction over every action and stop choice; exact arithmetic checks the constants. The independent checker enumerates a separate finite experiment and verifies the likelihood inequalities from Bernoulli path probabilities. These checks cover only finite tests, while the proof applies to arbitrary adaptive stopping rules. Run \texttt{py -3.12 check.py} and \texttt{py -3.12 indep\_check.py}; output is in \texttt{../results/}.
+\section{Remarks}
+The counterexample disproves a uniform upper bound; it does not determine the exact regret complexity for all parameters. This work has not been reviewed by a person.
+\begin{thebibliography}{1}
+\bibitem{source} Houshuang Chen, Yuchen He and Chihao Zhang, On the Problem of Best Arm Retention, arXiv:2504.11866v1 (2025).
+\end{thebibliography}
+\end{document}

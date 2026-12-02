@@ -1,0 +1,25 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\title{Tree-Guided Identify-Then-Exploit: A Unified Framework of Best Arm Identification and Regret Minimization for Dueling Bandits --- a result}
+\author{PSOK contributors}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For $N\ge2$ arms with a Condorcet winner $w$, positive gaps $d_i=p_{wi}-1/2$, $D=\min_{i\ne w}d_i$, and known horizon $H$, there is a policy without gap inputs whose expected strong regret is $O(ND^{-2}\log(1/D))+O(\sum_{i\ne w}(\log H)/d_i)$.
+\end{abstract}
+\section{Introduction}
+The source \cite{source} asks: Can the conjectured gap-weighted strong-regret bound be attained? The source studies tree-guided identification and regret, and describes another policy with an arm-dependent rate; its open question concerns the specific capture-and-verification architecture.
+\section{Main result}
+For $N\ge2$ arms with a Condorcet winner $w$, positive gaps $d_i=p_{wi}-1/2$, $D=\min_{i\ne w}d_i$, and known horizon $H$, there is a policy without gap inputs whose expected strong regret is $O(ND^{-2}\log(1/D))+O(\sum_{i\ne w}(\log H)/d_i)$.
+\section{Proof}
+Geometric gap guesses drive budgeted tree capture and a one-sided qualification screen. Incorrect candidates pass with summable small probability; direct verification uses retained counts and a horizon-uniform confidence event. Summing phase costs and challenger-specific verification costs gives the claimed bound. Exact finite tests check the accounting, not the concentration inequalities; see ../SOLUTION.md for the proof.
+For $N\ge2$, known horizon $H$, and positive winner gaps $d_i$, the expected strong regret is $O(N D^{-2}\log(1/D))+O(\sum_{i\ne w}(\log H)/d_i)$, where $D=\min_{i\ne w}d_i$. The checker uses exact fractions to enumerate 4,074 bracket distributions, 44 batch tails, 663,040 certificate grid points and 48 finite-horizon policy distributions. These finite enumerations cover the stated grids only; the all-horizon statement follows from the concentration and phase accounting in the proof.
+\section{Computational verification}
+Run \texttt{py -3.12 check.py} and \texttt{py -3.12 indep\_check.py} from the parent directory. The outputs are in \texttt{../results/}. The finite computations do not replace the analytic arguments in the full proof.
+\section{Remarks}
+The scope and remaining questions are described in \texttt{../SOLUTION.md}. This work has not been reviewed by a person.
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

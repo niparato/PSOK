@@ -1,0 +1,25 @@
+Full-matrix brute force: 43 connected labelled graphs, 241 transposition optima (n<=4): PASS
+Independent path-matrix balls d=2: no word of length <=7
+Independent path-matrix balls d=3: no word of length <=13
+Independent path-matrix balls d=4: no word of length <=19
+Six-wire projected distance: 25; 999936 projected states; 11724 full-matrix/budget states; no <=25-gate circuit: PASS
+Earlier projection d=2: ball=117, central edges=0, birth maxima=no paths
+Earlier projection d=3: ball=11069, central edges=12, birth maxima=[1, 1]
+Earlier projection d=4: ball=786050, central edges=144, birth maxima=[1, 1, 1]
+Summary closure: 67 states
+Single-cut word counts k=0..5: [0, 0, 0, 2, 80, 2548]
+Surviving pattern (4, 5, 5, 5) [2, 8, 8, 2]
+Surviving pattern (5, 3, 5) [2, 2, 2]
+Surviving pattern (5, 4, 5, 5) [2, 10, 20, 2]
+Surviving pattern (5, 5, 4, 5) [2, 20, 10, 2]
+Surviving pattern (5, 5, 5, 4) [2, 8, 8, 2]
+Surviving pattern (5, 5, 5, 5, 5) [14, 84, 60, 84, 14]
+Constructions d=2..32 and unmerged/merged-block positive controls: PASS
+Matrix test (4, 5, 5, 5) UNSAT; 16904 variables, 68276 clauses, 2948 RUP additions checked
+Matrix test (5, 3, 5) UNSAT; 5700 variables, 22658 clauses, 400 RUP additions checked
+Matrix test (5, 4, 5, 5) UNSAT; 15970 variables, 65017 clauses, 4450 RUP additions checked
+Matrix test (5, 5, 4, 5) UNSAT; 15970 variables, 65017 clauses, 4157 RUP additions checked
+Matrix test (5, 5, 5, 4) UNSAT; 16904 variables, 68276 clauses, 2730 RUP additions checked
+Matrix test (5, 5, 5, 5, 5) UNSAT; 31121 variables, 140431 clauses, 23879 RUP additions checked
+PASS: all independent checks; exact cost 6d-4 for d>1.
+Elapsed seconds: 47

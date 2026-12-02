@@ -1,0 +1,19 @@
+Running normalization_checks ...
+Running triangle_checks ...
+Running graph_checks ...
+Running regularity_checks ...
+Running dictionary_checks ...
+Running arithmetic_checks ...
+syntactic inputs through n=3: 4114
+distinct four-variable 2-CNF functions: 4170
+realizable closed triangle types: 21
+triangle palette products tested: 343
+compatible four-part palette/bad labelings: 51616
+graphs through six vertices: 33868
+coloring/partition energy checks: 10935
+nontrivial energy increments: 4050
+brute-force projected dictionary encodings: 101250
+exact typical-word counts/bounds: 222
+exact logarithmic-width computations: 84
+parameter scales / interval counts: (7, 2080)
+PASS: every independent finite check survived. The limit still relies on the written proof.

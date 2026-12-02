@@ -1,0 +1,6 @@
+PASS: independent exact rational-interval stochastic bandit enumeration
+Coverage: trees=52, leaves=5091, nodes=601, zero=484, early=410, late=304, unsaturated=13, bad_leaves=1200, adaptive_nodes=127
+PASS: 129 scalar cases, 5120 budget/early-sum cases; threshold equalities
+PASS: Gibbs objective, loss cap/charges, confidence failures, stopped moments/tails,
+      predictable versus sampled costs, late charges, and both cumulative bounds.
+Finite checks only: generality and the martingale conditioning require analytic review.

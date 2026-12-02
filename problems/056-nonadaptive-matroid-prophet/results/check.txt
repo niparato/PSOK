@@ -1,0 +1,5 @@
+Exact counterexample-search instances certified: 50220
+Exact constant certificates passed.
+Prefix laws checked: 67354
+Prophet/threshold comparisons checked: 1049
+All checks passed: sharp general ratio and 50/23 for k >= 3.

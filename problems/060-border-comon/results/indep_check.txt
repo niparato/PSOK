@@ -1,0 +1,17 @@
+Independent exact audit; finite families are not all complex tensors.
+cyclic n=6: counts=[4096, 2520, 188, 188]; Fourier/block certificates=[168, 20]
+cyclic n=7: counts=[4096, 2790, 87, 87, 87]; Fourier/block certificates=[76, 11]
+binary-core k=2: concise/certified/excluded=[1002, 333, 669]; spans={1: 12, 2: 321, 3: 669}
+binary-core k=3: concise/certified/excluded=[1024, 144, 880]; spans={}
+pole budgets, exceptional conic, conic deformation, kernel-flag dimension cuts passed
+d=3: 972 monic relations; binary jets, ideal algebras, integrated Hessians passed
+d=3: marked budgets, radicals, all Hessian entries/flattenings and cyclic splitting passed
+d=4: 2916 monic relations; binary jets, ideal algebras, integrated Hessians passed
+d=4: marked budgets, radicals, all Hessian entries/flattenings and cyclic splitting passed
+d=5: 8748 monic relations; binary jets, ideal algebras, integrated Hessians passed
+d=5: marked budgets, radicals, all Hessian entries/flattenings and cyclic splitting passed
+d=6: 26244 monic relations; binary jets, ideal algebras, integrated Hessians passed
+d=6: marked budgets, radicals, all Hessian entries/flattenings and cyclic splitting passed
+polarized kernel flags, cyclic enlargement, singular pencils and all three-cube jets passed
+quartic block rank/factor perturbations and all k-power lift coefficients, k=1..7, passed
+PASS: every independently recomputed finite claim survived. General proof reviewed separately.

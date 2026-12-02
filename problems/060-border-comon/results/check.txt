@@ -1,0 +1,15 @@
+eight cubic masks, symmetric certificates, ordinary exclusions: [1024, 144, 880]
+Conic, kernel-flag, three-transverse and quartic block lift checks passed.
+seven-variable masks, concise, wedge survivors: [4096, 2790, 87, 87, 87] ; 76 Fourier and 11 block certificates
+concise binary-core cubic masks by transverse span dimension: [0, 12, 321, 669]
+cyclic masks, concise, pass wedge 1, pass wedge 2: [4096, 2520, 188, 188]
+All 188 survivors certified: 168 cyclic face limits, 20 binary block sums.
+d=3: pole quotients, binary blocks, diagonal/tangent Hessian ranks and lifts passed
+d=3: 243 monic relations, 13 basis monomials, concise example has both border ranks 5; d+3 pairings and forms passed
+d=4: pole quotients, binary blocks, diagonal/tangent Hessian ranks and lifts passed
+d=4: 729 monic relations, 21 basis monomials, concise example has both border ranks 6; d+3 pairings and forms passed
+d=5: pole quotients, binary blocks, diagonal/tangent Hessian ranks and lifts passed
+d=5: 2187 monic relations, 31 basis monomials, concise example has both border ranks 7; d+3 pairings and forms passed
+d=6: pole quotients, binary blocks, diagonal/tangent Hessian ranks and lifts passed
+d=6: 6561 monic relations, 43 basis monomials, concise example has both border ranks 8; d+3 pairings and forms passed
+All exact checks passed.

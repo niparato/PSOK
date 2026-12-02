@@ -1,0 +1,12 @@
+k=2: all 1 permutations passed.
+k=3: all 2 permutations passed.
+k=4: all 6 permutations passed.
+k=5: all 24 permutations passed.
+k=6: all 120 permutations passed.
+k=7: all 720 permutations passed.
+PASS: 873 distributions; 4365 exact infinite-support cases.
+PASS: unrestricted-boundary brute force checked 208300 partitions.
+PASS: every optimum is 2^(3-n)/3, exactly two minimizing run splits,
+      every broken-prefix minimum strictly larger; both Voronoi codebooks checked.
+PASS: 99 hint-margin cases; all moment, square, pair, and shortening checks.
+Finite checks passed; the universal conclusion still requires the reviewed proof.

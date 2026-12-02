@@ -1,0 +1,25 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\title{On the Cost of Non-Adaptivity in Matroid Prophet Inequalities --- a result}
+\author{PSOK contributors}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For general truncated partition matroids, the optimal worst-case non-adaptive ratio is $R_* = \max_{0<z<1}(2+z)/(2z+(1-z)e^{-z/(1-z)})\simeq2.179$. For global cap at least three the ratio is at most $50/23<R_*$. Create thresholds with independent tie-breaking and independent item values.
+\end{abstract}
+\section{Introduction}
+The source \cite{source} asks: Is the approximately 2.179 ratio tight for general truncated partition matroids? The source establishes matching bounds for local ranks one and gives the general upper bound 3 in Theorem 3.8; it leaves the general tight ratio open.
+\section{Main result}
+For general truncated partition matroids, the optimal worst-case non-adaptive ratio is $R_* = \max_{0<z<1}(2+z)/(2z+(1-z)e^{-z/(1-z)})\simeq2.179$. For global cap at least three the ratio is at most $50/23<R_*$. Create thresholds with independent tie-breaking and independent item values.
+\section{Proof}
+Scale prophet selection probabilities by a constant and set independent item thresholds so each item passes with the required marginal probability. Bounds on global and local shortfalls imply sufficient feasibility; integrating tail probabilities gives the reward guarantee. The two small caps require separate rank-one comparisons; a limiting family matches the reciprocal bound. The analytic inequalities and exhaustive finite checks are detailed in ../SOLUTION.md.
+The exact worst-case ratio is $R_* = \max_{0<z<1}(2+z)/(2z+(1-z)e^{-z/(1-z)})$. For global cap at least three it is at most $50/23$. The program exhausts all threshold masks on its specified finite grids and computes prefix laws exactly; these checks do not exhaust arbitrary distributions. The universal upper bound and matching asymptotic lower bound depend on the analytic arguments in the full proof.
+\section{Computational verification}
+Run \texttt{py -3.12 check.py} and \texttt{py -3.12 indep\_check.py} from the parent directory. The outputs are in \texttt{../results/}. The finite computations do not replace the analytic arguments in the full proof.
+\section{Remarks}
+The scope and remaining questions are described in \texttt{../SOLUTION.md}. This work has not been reviewed by a person.
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

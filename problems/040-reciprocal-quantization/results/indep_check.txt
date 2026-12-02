@@ -1,0 +1,9 @@
+PASS: geometric moments, tail masses, pair and merge constants.
+PASS: 0 cuts: minimum (Fraction(4286447617, 268431360), ()); scaled margin 1646016037250707791/127663280515169344.
+PASS: 1 cuts: minimum (Fraction(356270081, 67104768), (-1,)); scaled margin 7547158090462143/3010788595867712.
+PASS: 2 cuts: minimum (Fraction(483656725, 176074752), (-1, 2)); scaled margin 543952566310291/54612650785729344.
+PASS: all 121 window partitions (119 nonexceptional) checked.
+PASS: n=2001: all 1276 residual partitions; nearest rival (-1, 1); strict tail-certified separation and infinite-mean Voronoi bounds.
+PASS: n=2002: all 1276 residual partitions; nearest rival (-1, 1); strict tail-certified separation and infinite-mean Voronoi bounds.
+PASS: triangle distance identities, segment feasibility and half-atom tie (all exact).
+PASS: every finite/computational claim survived. Uniform and infinite steps audited in REVIEW.md.

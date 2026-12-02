@@ -1,0 +1,13 @@
+Exact scalars, cut-weight estimates, six profiles, (H), (C): passed
+Near-equality and largest-loss certificates: passed
+Brute-force games: 396 small second-player crowns, 740 bipartite/split inputs; 74 minimal crowns
+All graphs through order five: Hall/game, minimal maximizers, cuts; 26685 loop certificates; 828 actual exchanges; transfer paths passed
+Degree-four local receiver degree tables and board sizes: passed
+Degree-five complete row/pair enumeration: [[(2, 5, 2, 0, 2, 0, 0), (3, 5, 2, 0, 2, 0, 2)], [(3, 5, 2, 0, 2, 0, 0)], [], [], [], [], []] ; exceptional replies passed
+Concrete equality/one-spare/two-spare decompositions: 9 full games and local matching/potential checks passed
+Gledel d=1..6; 1,048,576 literal d=4 transversals; deletion phase 105/4588; twin projection: passed
+Every Staller continuation on small core/repair inputs: {'end': 9575, 'certified': 5530, 'switch': 7655, 'repair': 95}
+Cube-spoke searches: [120, 104, 84, 60, 104, 32, 60, 32]
+Four-block search: 89 ; run/chord searches: [2010, 185, 21, 3, 185, 52, 52]
+Plain-minimax C5 bags: 491 ; hub-bag games: {12: 2592, 'three': 5646, 14: 2916}
+PASS: all independent finite checks passed. The unrestricted bounds remain analytic; the exact open minima are NOT determined.
