@@ -1,0 +1,5 @@
+(2, 2, 0) reaches EF1 within k: (False, None)
+(2, 4, 1) reaches EF1 within k: (False, None)
+(3, 3, 2) reaches EF1 within k: (False, None)
+(2, 2, 1) reaches EF1 within k: (True, 1)
+(3, 3, 3) reaches EF1 within k: (True, 3)

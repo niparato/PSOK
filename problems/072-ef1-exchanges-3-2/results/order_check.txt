@@ -1,0 +1,1 @@
+(3, 2, 2) allocations within k: 56 maximal masks per agent: [60, 60, 60] no bad instance

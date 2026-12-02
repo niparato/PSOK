@@ -1,0 +1,5 @@
+Passed: small-profile and i.i.d. revenue checks; old triangle comparison;
+all 1000 rational intervals certify the unrestricted lower bound 0.52489.
+No candidate-mechanism counterexample in 170 regular polygon tests.
+Certified ratio >= 10609/20000 on [(Fraction(0, 1), Fraction(1, 1))].
+Certified ratio >= 532137/1000000 on [(Fraction(0, 1), Fraction(1, 25)), (Fraction(13, 50), Fraction(1, 1))].

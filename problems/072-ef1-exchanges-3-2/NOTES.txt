@@ -1,0 +1,131 @@
+Definitions and search space
+============================
+There is no ambiguity requiring a departure from the statement. In particular,
+EF1 is weak (>=), so its failure is strict (<); utilities may be zero or tied.
+Agents and goods are labeled. Each bundle is an unordered set. Sorting the
+indices of a bundle is only a representation of that set, not a restriction.
+
+The checker accepts exactly the specified JSON fields and files. JSON decimal,
+exponent, NaN, and Infinity tokens are rejected rather than rounded. Rational
+utility strings are evaluated by fractions.Fraction. All arithmetic in the
+checker and SAT encoding is integer or exact rational arithmetic.
+
+Reachability and positive claims
+===============================
+Breadth-first search starts at the supplied allocation and swaps every pair of
+goods held by every pair of distinct agents. Every state remains a balanced
+partition. Induction on path length shows that it visits precisely all states
+reachable in at most k exchanges. Keeping only the first visit to a state is
+sound: it has minimum distance and its future neighbors depend only on the
+state, not on the path. Search also terminates if the entire finite component
+has been reached. There is no reduction by agent or good symmetries in BFS.
+
+For every reachable allocation and every ordered pair i != j, the checker uses
+u_i(A_i) >= u_i(A_j) - u_i(g) for at least one g in A_j. This is exactly EF1.
+A true claim is established independently by checking all these states using
+the supplied exact utilities, not by trusting any solver annotations. A single
+EF1 state refutes that witness; the output includes it and an exchange path.
+A valid witness, together with this exhaustive search, decides existence true;
+there is no need to search for a second witness independently.
+
+Canonical initial allocation for negative claims
+================================================
+The negative-claim search uses A_i = {i*s,...,(i+1)*s-1}. Any balanced initial
+allocation can be mapped to this one by a bijection of good labels, mapping
+each of its agent-i bundles onto the corresponding canonical bundle. Apply
+the same bijection to the columns of every utility row. It preserves utility
+sums, EF1, and each legal exchange in both directions. Consequently a bad
+instance with any starting allocation exists iff one with this starting
+allocation exists. Agents are never identified or permuted.
+
+Finite exact SAT search for negative claims
+==========================================
+For every allocation B in the BFS ball, add a clause saying that at least one
+ordered pair i,j violates EF1. For this pair the required conjunction is
+
+    sum_{h in B_j minus {g}} x[i,h] - sum_{h in B_i} x[i,h] > 0
+
+for EVERY g in B_j. The circuit implements this disjunction of conjunctions
+exactly. Nonnegativity is built into the utility representation. No bounds or
+answers from the paper are used. The same algorithms apply to arbitrary
+positive n,s and nonnegative k, not a table of known parameter answers.
+
+Here is why a finite integer representation suffices even though the model
+allows arbitrary nonnegative real utilities. Suppose there is a bad instance.
+Choose a violating ordered pair for each of the finitely many reachable
+allocations. There are finitely many selected strict inequalities, all
+homogeneous with coefficients -1,0,1. If there are any, scale by the reciprocal
+of the minimum of their positive margins. The resulting system is Ax >= b,
+x >= 0, where b has entries 1 (and 0 for nonnegativity).
+
+Treat each agent separately, with m=n*s variables. Its nonempty feasible
+polyhedron has a vertex: minimizing sum(x) gives a nonempty compact optimal
+face (intersect a feasible sublevel set with the nonnegative orthant), and an
+extreme point of that face is an extreme point of the full polyhedron. At a
+vertex, m independent active constraints give Cx=d, with integer C and d,
+entries in {-1,0,1}, and d entries 0 or 1. Cramer's rule gives
+x_l = det(C_l)/det(C). Multiply x by |det(C)|. The result is an integer
+nonnegative vector, still satisfying every required inequality with margin
+at least 1. By the determinant's permutation expansion,
+|det(C_l)| <= m!, so every coordinate is at most m!. If no inequalities were
+selected for an agent, the zero vector suffices. Thus the whole bad instance
+has integer utilities with every coordinate at most m!.
+
+A second bound reduces the circuit size: each strict inequality row has
+2*s-1 nonzero entries, and replacing a column by d can increase this by at
+most one. Nonnegativity rows still have at most one nonzero entry. Thus every
+row of C_l has at most min(m,2*s) entries of absolute value 1. Hadamard's
+inequality gives |det(C_l)| <= sqrt(min(m,2*s)**m). Let
+
+    B = min(m!, floor(sqrt(min(m,2*s)**m))).
+
+The general circuit allocates B.bit_length() unsigned bits per utility. Its
+full range may extend beyond B, which is harmless: all those integers are
+themselves permitted utilities, while the complete range 0..B is included.
+Both square root and factorial are computed exactly using integer arithmetic.
+Sums use enough bits for s times the maximum representable utility; therefore
+ripple addition never overflows. Exact unsigned less-than implements each
+strict inequality. SAT therefore holds iff some real bad instance exists;
+UNSAT exhausts the stated real space, not just a heuristic sample or a
+utility ordering restriction.
+
+Singleton-positive arithmetic elimination
+========================================
+When each strict inequality above has at most one positive term (equivalently
+s-1 <= 1), the checker uses a smaller exact SAT circuit instead. This is a
+structural arithmetic optimization, not a special answer for any n,s,k.
+An inequality with no positive terms is impossible under nonnegativity.
+With one positive term, it has the form
+
+    sum_{a in S} x_a < x_b,       b not in S.
+
+It necessarily implies x_a < x_b for every a in S. All such required edges
+in any real solution form an acyclic directed graph. Extend that graph to a
+strict total order, and let r(g) be each good's rank, starting at zero. Set
+x_g = 2**r(g). For each required inequality all members of S have smaller
+ranks than b and are distinct, hence
+
+    sum_{a in S} 2**r(a) <= 2**r(b) - 1 < 2**r(b).
+
+Thus the edge conditions are sufficient as well as necessary for the
+simultaneous feasibility of ANY chosen collection of inequalities. Original
+utilities may have ties or zeros; the proof constructs a different utility
+row preserving every chosen EF1 failure. It does NOT claim that EF1 depends
+only on singleton ranks for all instances, nor does it discard tied input
+witnesses.
+
+For each agent the optimized SAT circuit chooses a total order on all goods.
+One variable represents each unordered pair, its sign specifying direction.
+For each triple, the two clauses forbid the two directed triangles. A total
+tournament with no directed triangle is transitive (a shortest directed
+cycle of length >3 has a chord yielding a shorter directed cycle); thus these
+clauses encode exactly strict total orders. A singleton-positive inequality
+is represented by the conjunction of its required pairwise edges. The same
+allocation disjunctions are used. The argument above proves equivalence to
+the full real search, rather than imposing strict preferences without proof.
+
+After any satisfiable search, the checker decodes utilities, then independently
+checks that concrete instance against EVERY BFS state before reporting it as
+a refutation of exists:false. No artifact-supplied proof or search result is
+trusted. The implementation requires only the standard library and python-sat
+on both Python 3.11 and 3.12; no native build or z3 dependency is needed.

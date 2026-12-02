@@ -96,6 +96,8 @@ Questions stated as open, or as conjectures, in papers, articles and newsgroup p
 | [067](problems/067-clear-mastermind-7-3/) | Do 4 guesses always suffice in Clear Mastermind with 7 letters and 3 positions? | arXiv:2209.13147 | $F(7,3)=4$; three guesses do not suffice |
 | [068](problems/068-clear-mastermind-11-4/) | Do 5 guesses always suffice in Clear Mastermind with 11 letters and 4 positions? | arXiv:2209.13147 | $F(11,4)=5$, hence $F(9,4)=F(10,4)=5$ |
 | [069](problems/069-ef1-exchanges-4-2/) | Worst-case number of exchanges to reach EF1 with 4 agents holding 2 goods each, $f(4,2)$ | arXiv:2412.19264 | $f(4,2)=3$, raising the paper's lower bound from 2 to 3 |
+| [071](problems/071-scale-free-auction/) | Revenue fraction a scale-free auction can guarantee for two regular bidders | arXiv:2608.02479 | Partial: a mechanism guaranteeing $0.53045$, improving the paper's lower bound $0.524829\ldots$; the exact value stays open |
+| [072](problems/072-ef1-exchanges-3-2/) | Worst-case number of exchanges to reach EF1 with 3 agents holding 2 goods each, $f(3,2)$ | arXiv:2412.19264 | $f(3,2)=2$ |
 
 Numbers follow the order of publication; only questions that were solved or refuted by a counterexample are listed (partial results for small cases are left out).
 

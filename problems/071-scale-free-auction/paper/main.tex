@@ -1,0 +1,48 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{A scale-free auction guaranteeing $0.53045$ of the optimal revenue for two regular bidders}
+\author{PSOK contributors}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For two bidders with independent values from the same regular distribution, Anunrojwong asks for the
+best revenue ratio that a scale-free mechanism can guarantee against the optimal mechanism that knows the
+distribution; the paper proves an upper bound of $0.532136\ldots$, a lower bound of $0.524829\ldots$, and conjectures
+that the upper bound is tight. We show that a lottery between the second-price auction and a random-favorite auction
+guarantees $0.53045$, and we reduce the search for a counterexample to the conjectured value, for parameters in a box
+around the paper's candidate, to a narrow family of revenue curves.
+\end{abstract}
+\section{Introduction}
+Values are independent draws from a law $F$ with positive finite mean; regularity means that the revenue
+curve $R(u)=uV(u)$ in quantile space is concave. A mechanism is scale-free if scaling all reports by a common factor
+keeps the allocation and scales payments by the same factor. The benchmark is the optimal revenue of truthful,
+individually rational mechanisms that know $F$. Section~8 of \cite{anunrojwong} asks for the exact value of the best
+guaranteed ratio for two regular bidders.
+\section{Main result}
+\begin{theorem}
+A lottery between the second-price auction and one random-favorite auction is scale-free and obtains at
+least $0.53045$ times the optimal revenue for every regular law. For every parameter in the box
+$[0.913548,0.913550]\times[2.196981,2.196983]\times[0.331176,0.331178]$ around the Appendix~H candidate, it suffices
+to look for a regular law on which the candidate falls below $0.532136\ldots$ among laws whose revenue curve has its
+monopoly quantile in $(0.04,0.26)$ and is straight from the monopoly point to $(1,0)$.
+\end{theorem}
+\section{Proof}
+The revenue of each auction and the benchmark are integrals over the revenue curve; concavity bounds the
+curve between chords on every quantile interval. The ratio bound is then certified on a finite family of intervals by
+bisection, each accepted interval satisfying an explicit inequality with exact rational arithmetic. The candidate
+reduction uses the monotonicity of the candidate's multipliers over the box. That the paper's exact candidate root
+lies in the box is taken from \cite{anunrojwong}. The full proof is in \texttt{SOLUTION.md}.
+\section{Computational verification}
+\texttt{check.py} certifies the bound $10609/20000=0.53045$ on all quantile intervals and the
+candidate reduction with exact rationals; \texttt{indep\_check.py}, written separately, certifies the same bounds
+(729 accepted intervals for the candidate box). \texttt{check.py} reuses the curve class of \texttt{indep\_check.py}.
+\section{Remarks}
+The exact value and an optimal mechanism remain open. An outside review asked for the points listed in
+\texttt{REVIEW\_RESPONSE.md}. This work has not been peer reviewed.
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

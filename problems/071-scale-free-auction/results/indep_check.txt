@@ -1,0 +1,6 @@
+Auction checks: 1008 profiles, 12096 deviations, 441 iid subset laws
+Polygon checks: 170 search laws, 6 bottom replacements, both strict comparisons.
+Historical .52489 certificate: all 1000 rational intervals pass.
+Certificate 10609/20000 : 6799 accepted intervals; 13511 visited; depth 12 ; minimum margin > 0: True
+Certificate 532137/1000000 : 729 accepted intervals; 1370 visited; depth 8 ; minimum margin > 0: True
+PASS: every current finite claim checked. This is a partial lower bound and conditional-box reduction, not a solution of the exact-value conjecture.

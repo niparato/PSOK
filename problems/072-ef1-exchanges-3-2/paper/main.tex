@@ -1,0 +1,39 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Reaching EF1 by exchanges with three agents and two goods each: $f(3,2)=2$}
+\author{PSOK contributors}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Yuen, Igarashi, Kamiyama and Suksompong define $f(n,s)$, the worst-case number of single-good exchanges
+needed to reach an EF1 allocation when each of $n$ agents holds $s$ goods, and prove $2\le f(3,2)\le3$. We show
+$f(3,2)=2$ by reducing the question to orders of the goods and checking it in two independent ways.
+\end{abstract}
+\section{Introduction}
+Agents have additive nonnegative utilities. An allocation is EF1 if each agent $i$ and each other agent
+$j$ satisfy $u_i(A_i)\ge u_i(A_j\setminus\{g\})$ for some $g\in A_j$; an exchange swaps one good of each of two
+agents. Section~6 of \cite{yuen} asks to tighten the bounds on $f(n,s)$ when $n\nmid s$.
+\section{Main result}
+\begin{theorem}
+$f(3,2)=2$.
+\end{theorem}
+\section{Proof}
+Start from $A_i=\{2i,2i+1\}$; 56 allocations are reachable within two exchanges. If none were EF1, each
+would have a failing pair $(i,j)$, and with $|B_j|=2$ each failure is a set of inequalities $x_b>x_{a_1}+x_{a_2}$ in
+agent $i$'s utilities. Such a set has a nonnegative solution iff the edges $a\to b$ form an acyclic graph (utilities
+$2^{\mathrm{rank}}$ along a topological order work), so it suffices to consider one strict order of the goods per
+agent. No triple of orders makes all 56 allocations fail; with the lower bound of \cite{yuen} this gives the value.
+\section{Computational verification}
+\texttt{verify.py} decides the question with an exact SAT encoding of the failing pairs;
+\texttt{order\_check.py}, written separately, uses the order reduction (60 maximal failure sets per agent) and finds no
+cover of the 56 allocations. \texttt{control\_check.py} checks the definitions on the source's Theorem~5.2 instances.
+\section{Remarks}
+Other cases with $n\nmid s$ remain open; $f(4,2)=3$ is problem 069. An outside review asked for the
+points listed in \texttt{REVIEW\_RESPONSE.md}. This work has not been peer reviewed.
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
