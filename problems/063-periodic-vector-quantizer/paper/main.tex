@@ -1,0 +1,48 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Entropy lower bounds for shift-periodic quantizers with uniform ball error}
+\author{PSOK contributors}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Ling and Li conjectured that among shift-periodic quantizers whose error is uniform on the unit
+ball, the hexagonal lattice is entropy-optimal in the plane and the face-centred cubic lattice in space. We prove
+that every such quantizer has normalized entropy greater than $-1.533$ bits in the plane and $-2.060$ bits in space,
+at every covolume, improving the bounds $-1.65142$ and $-2.06641$ of their Theorem~14. At planar covolume $m\pi$ we
+also find the sharp maximum mass of the $k$ largest outputs for every $1\le k\le m$. The conjectures stay open.
+\end{abstract}
+\section{Introduction}
+A quantizer $Q$ is shift-periodic for a full-rank lattice $L$ if $Q(x+v)=Q(x)+v$ for $v\in L$ and its
+error is bounded; its normalized entropy $\bar H(Q)$ is the entropy of the output of a uniform input on a basic cell,
+minus $\log|\det L|$ \cite{lingli}. Section~VI of \cite{lingli} asks for the optimal normalized entropy when the error
+is uniform over the unit $n$-ball and conjectures the hexagonal ($n=2$) and face-centred cubic ($n=3$) lattices to be
+optimal. Their Theorem~14 gives the lower bounds $-1.65142$ and $-2.06641$ bits.
+\section{Main result}
+\begin{theorem}
+Every shift-periodic quantizer with error uniform on the unit ball has $\bar H(Q)>-1.533$ bits for
+$n=2$ and $\bar H(Q)>-2.060$ bits for $n=3$, at every covolume. For $n=2$ and covolume $m\pi$, the largest total
+probability of $k$ outputs ($1\le k\le m$) equals the fraction of the plane covered by unit disks centred on a
+triangular array of density $k/(m\pi)$.
+\end{theorem}
+\section{Proof}
+The inputs quantized to $k$ chosen outputs lie in the union of unit balls centred at those outputs and
+their period copies, so their total probability is at most the fraction of space covered by this periodic union. In
+the plane this fraction is bounded by an explicit inequality (equation~(5) of the full proof), which is attained by a
+triangular array; the bound on the masses then bounds the Shannon entropy from below. In space the same route uses a
+bound for the covered fraction of a ball that can follow only finitely many nearby faces. The full proof, with every
+constant, is in \texttt{SOLUTION.md}.
+\section{Computational verification}
+\texttt{check.py} verifies the numerical certificates of the two entropy bounds, the planar
+converse and the bookkeeping of the period transfer; \texttt{indep\_check.py}, written separately from the source's
+definitions, passes 9{,}668 exact finite checks. Both run with Python~3.12 from the problem folder; their outputs are
+in \texttt{results/}.
+\section{Remarks}
+The entropy optimality of the hexagonal and face-centred cubic lattices remains open; the bounds above
+do not determine the optimum. This work has not been peer reviewed.
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

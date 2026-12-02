@@ -1,0 +1,3 @@
+standard word RRLLLLRLRRRRLRRRRLLLLRLRRRRLRLLRRLLLLRRLLRRRRLLRRLRLLRLLRLRLLRRRRLLRLLRRRRLLRRRRLLRLRRRRLRLLLLRRRRLRRLRR heading at 12000 0 criterion True drift (-2, 2) seed cells 17
+seed replays 30 periods: True
+single-letter flips that still pass: 0

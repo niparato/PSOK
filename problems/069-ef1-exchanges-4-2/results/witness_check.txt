@@ -1,0 +1,1 @@
+allocations within k: 239 | EF1 among them: 0 | claim holds (no EF1 within k)

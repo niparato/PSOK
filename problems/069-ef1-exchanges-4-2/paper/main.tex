@@ -1,0 +1,42 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Reaching EF1 by exchanges with four agents and two goods each: $f(4,2)=3$}
+\author{PSOK contributors}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Yuen, Igarashi, Kamiyama and Suksompong define $f(n,s)$, the worst-case number of single-good
+exchanges needed to reach an EF1 allocation when each of $n$ agents holds $s$ goods, and prove $2\le f(4,2)\le5$.
+We determine $f(4,2)=3$: an explicit instance needs three exchanges, and an exact exhaustive argument shows that three
+always suffice.
+\end{abstract}
+\section{Introduction}
+Agents have additive nonnegative utilities. An allocation is EF1 if every agent $i$ and every other
+agent $j$ satisfy $u_i(A_i)\ge u_i(A_j\setminus\{g\})$ for some $g\in A_j$. An exchange swaps one good of each of two
+agents. Section~6 of \cite{yuen} asks to tighten the bounds on $f(n,s)$ when $n\nmid s$.
+\section{Main result}
+\begin{theorem}
+$f(4,2)=3$.
+\end{theorem}
+\section{Proof}
+Lower bound: for the utilities $u_1=(1,2,16,4,32,8,64,128)$, $u_2=(16,1,2,4,32,8,64,128)$,
+$u_3=(1,2,64,128,4,8,16,32)$, $u_4=(1,16,64,128,2,32,4,8)$ and bundles $\{0,1\},\{2,3\},\{4,5\},\{6,7\}$, none of the
+239 allocations within two exchanges is EF1. Upper bound: if an instance had no EF1 allocation within three
+exchanges, choosing a failing ordered pair for each reachable allocation would give a feasible system of strict
+homogeneous linear inequalities in the utilities. A lazy SAT search over all such choices, deciding each system by
+exact rational linear feasibility, finds every choice infeasible; for real utilities this suffices because a
+feasible rational strict system has a rational solution.
+\section{Computational verification}
+\texttt{verifier/verify.py} computes $f(4,2)$ from scratch (both bounds) with exact
+arithmetic; answers of the compiled linear engine are re-checked in Python by substitution or by infeasibility
+certificates. \texttt{witness\_check.py} checks the lower-bound instance separately with integers.
+\section{Remarks}
+Other cases with $n\nmid s$, such as $f(3,4)$ and $f(5,2)$, remain open. This work has not been
+peer reviewed.
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

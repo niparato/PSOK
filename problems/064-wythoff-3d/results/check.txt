@@ -1,0 +1,5 @@
+Direct move rule, all total sizes 0..151: 15 sorted P-positions; winning move (26, 51, 74) -> (27, 50, 73)
+Corrected game recurrence agrees with all layers through 900.
+Signed game: 10000 positive rows; separation, both exact counts and hit bound OK.
+Section 2: 500050 positive rows; separation, both exact counts and hit bound OK.
+Dyadic counts, uniform strip, and rational constants checked; all checks passed.

@@ -1,0 +1,41 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{No finite-support periodic highway of period 50 for Langton's ant}
+\author{PSOK contributors}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Jillhewar proved that Langton's ant has no finite-support periodic highway of nonzero drift with
+period at most 48 and left the even periods $50,\dots,102$ open. By two independent exhaustive searches based on the
+finite realisability criterion of that paper we show that period 50 is impossible as well, so any nonstandard
+finite-support periodic highway has period at least 52.
+\end{abstract}
+\section{Introduction}
+Langton's ant turns right on a white cell and left on a black cell, flips the cell and steps forward.
+A finite-support periodic highway is an orbit from finitely many black cells whose turn sequence is eventually
+periodic and whose configuration repeats up to a nonzero drift after each period. The standard highway has period
+104. Theorem~10.1 of \cite{jillhewar} excludes periods up to 48 and Problem~11.2 asks about the others.
+\section{Main result}
+\begin{theorem}
+There is no finite-support periodic highway of Langton's ant with nonzero drift and period 50.
+\end{theorem}
+\section{Proof}
+Theorem~3.1 of \cite{jillhewar} decides, by a finite test on a heading-resetting turn word $w$ with
+nonzero drift, whether $w$ is the period word of such a highway. We enumerated all words of length 50, applying the
+test incrementally and abandoning a prefix as soon as a visited cell would need a colour that earlier visits forbid.
+One search merges rotations (necklace representatives) and prunes by the number of right turns; the other enumerates
+all words. Both exhaust their trees and find no word. The full argument is in \texttt{SOLUTION.md}.
+\section{Computational verification}
+The verifier's search (\texttt{verifier/search.cpp}) reproduces Table~1 of \cite{jillhewar}
+(no highway for periods 42--48) and completes the standard period-104 word from its first 50 letters, which shows that
+the pruning does not lose a real highway. \texttt{verifier/verify.py} implements the criterion literally in Python and
+would check any word found. The search for period 50 takes about a minute.
+\section{Remarks}
+Periods $52,\dots,102$ remain open. This work has not been peer reviewed.
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

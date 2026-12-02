@@ -89,6 +89,13 @@ Questions stated as open, or as conjectures, in papers, articles and newsgroup p
 | [060](problems/060-border-comon/) | border comon | arXiv:2411.05721 | The conjecture holds for $d\ge3$ and $n\le d+5$; the general case remains open. |
 | [061](problems/061-bounded-occurrence-kcnf/) | bounded occurrence kcnf | arXiv:2405.16149 | At width four the common minima are 77, 81, 85, 89 at $q=13,12,11,10$; other cases remain open. |
 | [062](problems/062-quantized-inner-product/) | quantized inner product | arXiv:2610.24890 | The conjectured coefficient $\pi/4$ holds for specified restricted readers; the unrestricted conjecture remains open. |
+| [063](problems/063-periodic-vector-quantizer/) | Least normalized entropy of shift-periodic quantizers with uniform ball error | arXiv:2305.06788 | Partial: greater than $-1.533$ bits (plane) and $-2.060$ bits (space) at every covolume, improving the paper's bounds; optimality of the hexagonal and FCC lattices stays open |
+| [064](problems/064-wythoff-3d/) | Do the P-positions of 3-dimensional Wythoff Nim grow in a fixed direction (Conjecture 1)? | arXiv:2412.08399 | The paper's Theorem 1 is false ($(26,51,74)$ moves to the P-position $(27,50,73)$); adjacent gaps are bounded in $[3/2,280/117]$ without assuming convergence; Conjecture 1 stays open |
+| [065](problems/065-langton-highway-50/) | Is there a finite-support periodic highway of period 50 for Langton's ant? | Jillhewar 2026, Research Square doi:10.21203/rs.3.rs-10516269/v1, Theorem 10.1 | No; a nonstandard highway needs period at least 52 |
+| [066](problems/066-ter-lattice-3x3x3/) | Nim-value of the removing game TER on the 3x3x3 lattice | arXiv:2505.08655 | 1, as the authors expected |
+| [067](problems/067-clear-mastermind-7-3/) | Do 4 guesses always suffice in Clear Mastermind with 7 letters and 3 positions? | arXiv:2209.13147 | $F(7,3)=4$; three guesses do not suffice |
+| [068](problems/068-clear-mastermind-11-4/) | Do 5 guesses always suffice in Clear Mastermind with 11 letters and 4 positions? | arXiv:2209.13147 | $F(11,4)=5$, hence $F(9,4)=F(10,4)=5$ |
+| [069](problems/069-ef1-exchanges-4-2/) | Worst-case number of exchanges to reach EF1 with 4 agents holding 2 goods each, $f(4,2)$ | arXiv:2412.19264 | $f(4,2)=3$, raising the paper's lower bound from 2 to 3 |
 
 Numbers follow the order of publication; only questions that were solved or refuted by a counterexample are listed (partial results for small cases are left out).
 

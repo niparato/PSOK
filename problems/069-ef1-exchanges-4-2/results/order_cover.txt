@@ -1,0 +1,1 @@
+(4,2,3) allocations 1063, masks per agent: 840 840 840 840, written to masks.txt

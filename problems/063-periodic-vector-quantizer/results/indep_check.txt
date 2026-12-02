@@ -1,0 +1,6 @@
+PASS: all numerical certificates, shell constants, and double phases (exact rationals).
+PASS: 272 half-grid patterns rejected, counting all origin-containing subsets.
+PASS: all 36 irrational pairs have strict capacity witnesses at indices < 96.
+PASS: shortest shells; 923 overlap pairs; 6 largest-atom models; 735 top-k selections; 64 transfer cases; matching tails.
+SURVIVES: 9668 exact finite checks; no finite counterexample found.
+Scope: partial entropy/mass results only; not a proof of either entropy-optimality conjecture.

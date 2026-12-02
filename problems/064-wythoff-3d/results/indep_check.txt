@@ -1,0 +1,11 @@
+Game: all 596904 labeled positions of totals 0..151 checked;
+      85 labeled / 15 sorted P-positions;
+      (26,51,74) -> (27,50,73), subtraction (-1,1,1), verified.
+Mex: 10,000 positive rows by literal least-eligible searches;
+     all 39 printed positive paper rows, three k cases [7971, 1164, 865] verified;
+     tail invariants, freshness, growth, both counts (A), collision
+     injectivity/bound and the frequency index shift verified at every row.
+     Last row: (18821, 35858, 52895) ; collisions: 2029
+Exact rational constants: 25/36 < 1, p <= 3/4, 3/2 <= d <= 9/4.
+PASS: every finite claim checked survived. Infinite convergence and (16)
+remain unproved; no finite prefix is used as a limit certificate.

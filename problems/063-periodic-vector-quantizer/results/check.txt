@@ -1,0 +1,5 @@
+Excluded 272 half-grid output patterns by the uniform-error test.
+Excluded 36 irrational two-output patterns by orbit-segment capacity.
+Checked top-k coverage examples and unrestricted converses: > -1.533 (disk), > -2.060 (ball).
+Checked planar covolume-pi converse, finite largest-atom examples and period-transfer accounting.
+Checked both entropy certificates, both short-vector shells, and 923 overlap test pairs.

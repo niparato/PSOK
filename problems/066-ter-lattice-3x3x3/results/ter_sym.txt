@@ -1,0 +1,5 @@
+symmetries 48  canonical states 2818240  nim(TER(P3xP3xP3)) = 1
+after removing a corner vertex: 0
+after removing a edge vertex: 0
+after removing a face vertex: 0
+after removing a centre vertex: 0

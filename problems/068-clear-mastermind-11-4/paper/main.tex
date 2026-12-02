@@ -1,0 +1,34 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Clear Mastermind with 11 letters and 4 positions: $F(11,4)=5$}
+\author{PSOK contributors}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For Clear Mastermind, Li and Zhu give $F(5,4)=F(6,4)=F(7,4)=4$ and $5\le F(k,4)\le6$ for
+$k=9,10,11$. We give a five-guess strategy for 11 letters and 4 positions, checked against all $14{,}641$ secrets.
+Hence $F(9,4)=F(10,4)=F(11,4)=5$, and the speculation $F(k+n,n)\le F(k,n)+1$ holds at $(k,n)=(5,4),(6,4),(7,4)$.
+\end{abstract}
+\section{Introduction}
+The rules are those of \cite{lizhu} (see also problem 067). Section~3 of \cite{lizhu} notes that
+$F(k,n)\le F(k+1,n)$ and leaves $F(k+n,n)\le F(k,n)+1$ open.
+\section{Main result}
+\begin{theorem}
+$F(11,4)=5$; consequently $F(9,4)=F(10,4)=5$.
+\end{theorem}
+\section{Proof}
+The strategy tree in \texttt{artifacts/witness.json} finds every secret of $[11]^4$ within five
+guesses, so $F(11,4)\le5$. With $F(k,4)\le F(k+1,4)$ and the lower bound $F(k,4)\ge5$ of \cite{lizhu} for
+$k=9,10,11$, all three values equal 5.
+\section{Computational verification}
+\texttt{verifier/verify.py} plays the tree against each of the $11^4$ secrets with the exact
+feedback rule, without symmetry reduction, and requires an all-Green guess within five rounds.
+\section{Remarks}
+The speculation in general remains open. This work has not been peer reviewed.
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

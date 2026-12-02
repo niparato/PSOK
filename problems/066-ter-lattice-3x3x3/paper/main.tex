@@ -1,0 +1,39 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{The geodetic removing game TER on $P_3\square P_3\square P_3$ has nim-value 1}
+\author{PSOK contributors}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Benesh, Ernst, Meyer, Salmon and Sieben expect the nim-value of the removing game TER to be 1 on
+lattice graphs with an odd number of vertices and note that even $P_3\square P_3\square P_3$ seems complex. We compute
+it exactly: the value is 1.
+\end{abstract}
+\section{Introduction}
+In TER \cite{benesh} two players alternately select an unselected vertex; play ends when the convex
+hull of the unselected vertices is no longer the whole graph, which for a lattice graph means that some face of the
+box has no unselected vertex. The authors prove that the value is 0 for an even number of vertices and nonzero for an
+odd number, and expect it to be 1 in the odd case.
+\section{Main result}
+\begin{theorem}
+$\mathrm{nim}(\mathrm{TER}(P_3\square P_3\square P_3))=1$.
+\end{theorem}
+\section{Proof}
+Identify the set of unselected vertices with a 27-bit mask. A mask with an empty face is terminal with
+value 0; otherwise its value is the mex of the values after removing one vertex. Removing a vertex lowers the mask,
+so evaluating all $2^{27}$ masks in increasing order computes the recurrence exactly; the full mask has value 1.
+A second program explores only reachable positions modulo the 48 symmetries of the cube (2{,}818{,}240
+representatives) and finds that every first move leads to value 0, so the start has value $\mathrm{mex}\{0\}=1$.
+\section{Computational verification}
+\texttt{verifier/ter\_dp.cpp} (no symmetry reduction) and \texttt{ter\_sym.cpp} (symmetry
+classes) agree; \texttt{small\_check.py} reproduces the parity results of \cite{benesh} on smaller lattices. The full
+argument is in \texttt{SOLUTION.md}.
+\section{Remarks}
+The expectation for general odd lattices remains open. This work has not been peer reviewed.
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

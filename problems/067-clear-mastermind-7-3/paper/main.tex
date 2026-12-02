@@ -1,0 +1,38 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Clear Mastermind with 7 letters and 3 positions: $F(7,3)=4$}
+\author{PSOK contributors}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Li and Zhu ask whether $F(k+n,n)\le F(k,n)+1$ for Clear Mastermind. Their results give
+$F(4,3)=3$ and $4\le F(7,3)\le5$. We show $F(7,3)=4$ with an explicit four-guess strategy and an exhaustive proof
+that three guesses do not suffice, so the speculation holds at $(k,n)=(4,3)$.
+\end{abstract}
+\section{Introduction}
+In Clear Mastermind \cite{lizhu} the codebreaker guesses words of $[k]^n$; each position is Green if
+correct, Yellow by a left-to-right rule for letters present elsewhere, and Black otherwise. $F(k,n)$ is the least
+number of guesses, counting the final all-Green guess, that always suffices. Section~3 of \cite{lizhu} leaves
+$F(k+n,n)\le F(k,n)+1$ open.
+\section{Main result}
+\begin{theorem}
+$F(7,3)=4$.
+\end{theorem}
+\section{Proof}
+A strategy tree of depth 4 with 385 nodes finds each of the $343$ secrets within four guesses. For the
+lower bound let $W(S,r)$ say that all secrets in $S$ can be found within $r$ more guesses; $W(S,r)$ holds iff some
+guess among all $343$ words splits $S$ into feedback cells that all satisfy $W(\cdot,r-1)$, apart from the all-Green
+cell. Evaluating this recurrence with memoization shows that $W([7]^3,3)$ is false.
+\section{Computational verification}
+\texttt{verifier/verify.py} checks the tree against every secret and runs its own exhaustive
+search; \texttt{search\_depth3.py} and the separately written \texttt{cm\_check.py} both report that no depth-3
+strategy exists, and \texttt{cm\_check.py} reproduces the small values of Table~1 of \cite{lizhu}.
+\section{Remarks}
+The speculation in general remains open. This work has not been peer reviewed.
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

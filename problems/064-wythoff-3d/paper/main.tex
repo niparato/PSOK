@@ -1,0 +1,46 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Three-dimensional Wythoff Nim: a counterexample to Theorem 1 and bounds without convergence}
+\author{PSOK contributors}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Akiyama conjectured that the rows $v(n)$ of a mex construction for three-dimensional Wythoff Nim
+grow in a fixed direction. We show that the paper's Theorem~1, which identifies these rows with the P-positions of
+the game, is false: row~14 is $(26,51,74)$, which moves to the P-position $(27,50,73)$. We give a recurrence that
+generates exactly the P-positions, and for both constructions we prove, without assuming convergence, that the
+normalized adjacent gap has lower limit at least $3/2$ and upper limit at most $280/117$; convergence of the
+direction alone implies the conjecture. The conjecture stays open.
+\end{abstract}
+\section{Introduction}
+In three-dimensional Wythoff Nim \cite{akiyama} a move subtracts an integer triple $(x,y,z)$ with
+$x+y+z>0$ and $xyz(x-y)(y-z)(z-x)=0$, keeping the piles nonnegative. Section~2 of \cite{akiyama} builds rows
+$v(n)=(v_1(n),v_2(n),v_3(n))$ by a mex rule, Theorem~1 states that they are the P-positions, and Conjecture~1 in
+Section~5 states that $\lim_n v(n)/n$ exists. Under the extra assumption~(16) the paper proves its Theorem~4 and
+obtains the conditional spacing interval $[1,4]$.
+\section{Main result}
+\begin{theorem}
+(i) Theorem~1 of \cite{akiyama} is false: $(26,51,74)$ is row~14 and moving by $(-1,1,1)$ reaches
+the P-position $(27,50,73)$. (ii) A minimum-total recurrence generates exactly the P-positions of the game. (iii) For
+the rows of Section~2 and for the P-positions, the normalized adjacent gap has $\liminf\ge3/2$ and
+$\limsup\le280/117$, and convergence of the direction alone implies Conjecture~1 for the respective rows.
+\end{theorem}
+\section{Proof}
+Part (i) is a direct check of the move and of the P-position status of $(27,50,73)$ by the recursion on
+the total. For (ii), positions are chosen in increasing total; a chosen position conflicts with no earlier one, and
+every other position of the same or smaller total conflicts with a strictly earlier chosen one, which by induction
+on the total characterizes the P-positions. For (iii) the gaps are bounded by counting how often the candidate value
+is blocked by earlier coordinates or differences. The full proof is in \texttt{SOLUTION.md}.
+\section{Computational verification}
+\texttt{check.py} confirms the counterexample, the recurrence against exhaustive search of the
+game through total 900, and the exact counts behind the constants for 500{,}050 rows; \texttt{indep\_check.py},
+written separately, confirms every finite claim. No finite prefix is used as a certificate of a limit.
+\section{Remarks}
+Conjecture~1 and the assumption~(16) remain open. This work has not been peer reviewed.
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
