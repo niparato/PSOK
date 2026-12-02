@@ -1,0 +1,53 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Polynomial evaluation with rational preprocessing in characteristic two: $\lfloor n/2\rfloor+1$ multiplications for every degree}
+\author{PSOK contributors}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Ahle and Knudsen showed that with rational preprocessing of the coefficients a monic polynomial of
+degree $n$ can be evaluated with $\lfloor n/2\rfloor+1$ multiplications over fields of characteristic zero or larger
+than $n$. In characteristic two they gave such schedules for odd degrees up to 25 and conjectured that every degree is
+possible. We prove this in the sense of rational preprocessing: for every $n\ge1$ one fixed circuit topology with at
+most $\lfloor n/2\rfloor+1$ multiplications has a rational section, defined on a dense open set of monic polynomials of
+degree $n$ over a field of characteristic two, such that the circuit computes every polynomial in its domain. For even
+$n$ the section is a polynomial map defined on all monic polynomials.
+\end{abstract}
+\section{Introduction}
+In the model of \cite{ahleknudsen}, an online circuit receives $x$ and preprocessed parameters;
+additions and multiplications by fixed constants are free and every other multiplication counts, including a
+parameter times $x$. Preprocessing is a rational section of the map from parameters to the nonleading coefficients,
+and substitution must give the prescribed monic polynomial as a formal polynomial. The main construction of
+\cite{ahleknudsen} uses $(a+b)^2=a^2+2ab+b^2$, which loses its mixed term in characteristic two; Section~6 asks whether
+one fixed topology achieves $\lfloor n/2\rfloor+1$ multiplications there.
+\section{Main result}
+\begin{theorem}
+Let $K$ be a field of characteristic two and $n\ge1$. There is a circuit topology with at most
+$\lfloor n/2\rfloor+1$ multiplications and a rational section (in the sense of Section~2 of \cite{ahleknudsen}) such
+that every monic polynomial of degree $n$ over $K$ in the domain of the section is computed by the circuit. For even
+$n$ the section is a polynomial map defined everywhere.
+\end{theorem}
+\section{Proof}
+The even degrees are built from base circuits for degrees 2, 4 and 8 and from three schedules: a quadratic
+change of variable for $n=2m$ with $m$ odd, and two variants of a cubic head for $n$ divisible by 4. Each schedule shares
+one multiplication chain between two monic polynomials and solves for the parameters by triangular substitutions whose
+inverses are polynomial. For odd $n$ the constant term is recovered by taking a remainder of an even construction,
+which needs a division and therefore excludes a hypersurface. Compared with \cite{ahleknudsen} and the constructions
+in the authors' companion repository \cite{fastpolyrepo} (odd degrees up to 25; another degree-11 circuit giving
+degree 12), new sections appear at degrees 8 and 18, for every odd degree above 25 and for every even degree from 28
+on. The full proof, with every substitution written out, is in \texttt{SOLUTION.md}.
+\section{Computational verification}
+\texttt{check.py} expands every schedule symbolically and checks, over the fields with 2 and 4
+elements, that the circuits reach all monic targets up to degree 16. \texttt{indep\_check.py}, written separately,
+checks the circuits through degree 34 symbolically and exhaustively over small fields.
+\section{Remarks}
+Optimality of $\lfloor n/2\rfloor+1$ in characteristic two is not addressed. An outside review asked for
+corrections of the comparison with \cite{ahleknudsen}; they are listed in \texttt{REVIEW\_RESPONSE.md}. This work has
+not been peer reviewed.
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

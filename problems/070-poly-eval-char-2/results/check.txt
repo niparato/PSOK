@@ -1,0 +1,75 @@
+Formal odd circuit: degree 1, 0 gates.
+Formal odd circuit: degree 3, 2 gates.
+Formal odd circuit: degree 5, 3 gates.
+Formal odd circuit: degree 7, 4 gates.
+Formal odd circuit: degree 9, 5 gates.
+Formal odd circuit: degree 11, 6 gates.
+Formal odd circuit: degree 13, 7 gates.
+Formal odd circuit: degree 15, 8 gates.
+Formal odd circuit: degree 17, 9 gates.
+Formal odd circuit: degree 19, 10 gates.
+Formal odd circuit: degree 21, 11 gates.
+Formal odd circuit: degree 23, 12 gates.
+Formal odd circuit: degree 25, 13 gates.
+F_2: degree 1, all 2 targets on decoder domain.
+F_2: degree 3, all 8 targets on decoder domain.
+F_2: degree 5, all 32 targets on decoder domain.
+F_2: degree 7, all 64 targets on decoder domain.
+F_2: degree 9, all 256 targets on decoder domain.
+F_2: degree 11, all 2048 targets on decoder domain.
+F_2: degree 13, all 4096 targets on decoder domain.
+F_2: degree 15, all 16384 targets on decoder domain.
+F_2: degree 17, all 65536 targets on decoder domain.
+F_2: degree 19, all 262144 targets on decoder domain.
+F_2: degree 21, all 1048576 targets on decoder domain.
+F_2: degree 23, all 4194304 targets on decoder domain.
+F_2: degree 25, all 16777216 targets on decoder domain.
+F_4: degree 1, all 4 targets on decoder domain.
+F_4: degree 3, all 64 targets on decoder domain.
+F_4: degree 5, all 1024 targets on decoder domain.
+F_4: degree 7, all 12288 targets on decoder domain.
+F_4: degree 9, all 196608 targets on decoder domain.
+F_4: degree 11, all 4194304 targets on decoder domain.
+Formal expansion: 5 gates, monic degree 8, all 8 parameters recovered.
+F_2: all 256 monic octics decoded and reconstructed.
+F_4: all 65536 monic octics decoded and reconstructed.
+Formal chain, offset, cube and four-pivot identities verified.
+F_2[keys]: degree 2, 2 products, polynomial keys recovered.
+F_2[keys]: degree 4, 3 products, polynomial keys recovered.
+F_2[keys]: degree 6, 4 products, polynomial keys recovered.
+F_2[keys]: degree 10, 6 products, polynomial keys recovered.
+F_2[keys]: degree 12, 7 products, polynomial keys recovered.
+F_2[keys]: degree 14, 8 products, polynomial keys recovered.
+F_2[keys]: degree 16, 9 products, polynomial keys recovered.
+F_2[keys]: degree 18, 10 products, polynomial keys recovered.
+F_2[keys]: degree 20, 11 products, polynomial keys recovered.
+F_2[keys]: degree 22, 12 products, polynomial keys recovered.
+F_2[keys]: degree 24, 13 products, polynomial keys recovered.
+F_2[keys]: degree 26, 14 products, polynomial keys recovered.
+F_2[keys]: degree 28, 15 products, polynomial keys recovered.
+F_2[keys]: degree 30, 16 products, polynomial keys recovered.
+F_2[keys]: degree 32, 17 products, polynomial keys recovered.
+F_2[keys]: degree 34, 18 products, polynomial keys recovered.
+F_2: all 4 monic targets of degree 2.
+F_2: all 16 monic targets of degree 4.
+F_2: all 64 monic targets of degree 6.
+F_2: all 1024 monic targets of degree 10.
+F_2: all 4096 monic targets of degree 12.
+F_2: all 16384 monic targets of degree 14.
+F_2: all 65536 monic targets of degree 16.
+F_2: all 262144 monic targets of degree 18.
+F_2: all 1048576 monic targets of degree 20.
+F_2: all 4194304 monic targets of degree 22.
+F_2: all 16777216 monic targets of degree 24.
+F_2: all 67108864 monic targets of degree 26.
+F_2: all 268435456 monic targets of degree 28.
+F_2: all 1073741824 monic targets of degree 30.
+F_2: all 4294967296 monic targets of degree 32.
+F_2: all 17179869184 monic targets of degree 34.
+F_4: all 16 monic targets of degree 2.
+F_4: all 256 monic targets of degree 4.
+F_4: all 4096 monic targets of degree 6.
+F_4: all 1048576 monic targets of degree 10.
+F_4: all 16777216 monic targets of degree 12.
+F_4: all 268435456 monic targets of degree 14.
+F_4: all 4294967296 monic targets of degree 16.
