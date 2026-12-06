@@ -1,0 +1,303 @@
+=== page 1 ===
+	Puzzle
+The Ultimate Backgammon Contest
+Bill Davis, 1981
+Las Vegas Backgammon Magazine, September 1981
+
+Black wins the "ultimate backgammon"
+— bearing off his last checker while
+White has 15 checkers on the bar.
+The gentleman playing the black pieces is in the process of backgammoning his opponent with fifteen men on the bar. When Black removes his final checker, he will have achieved The Ultimate Backgammon. A fantasy, to say the least, but not an impossibility.
+The Challenge
+Determine, from the opening set-up, the fewest number of legal moves necessary for Black to backgammon White in the Ultimate fashion (fifteen checkers on the bar). You must count all of your selected throws and moves for both players. The opening throw may not be doubles.
+Winning
+The entry with the fewest legal throws and plays that is acceptably recorded wins. Ties will be resolved in favor of the entry utilizing the fewest throws of doubles. Further ties will be broken by random drawing.
+
+	
+				
+			
+					
+	
+	
+				
+			
+					
+	
+Start	
+							
+							
+														
+Finish
+Acceptable Methods of Game Recording
+Backgammon Magazine recommends the following method of game recording:
+A roll for White of 4-2 is recorded W (4-2).
+A move from the six-point to the five-point is written 6/5.
+6/5* indicates that a man was hit on the five point.
+19/20(2) denotes that two checkers were moved.
+Bar/23 indicates that a man from the bar was entered on the twenty-three point.
+–0– denotes that no play is possible. Remember to record the throw that resulted in "no play."
+4/off indicates that a checker on the four point was borne off.
+
+For example, assume that you choose Black to win the opening roll with 3-1 and make his five point. For White's first move, you select 6-5, running a back man to the midpoint. The first two moves should be recorded as follows:
+
+B (3-1) 8/5, 6/5
+W (6-5) 1/12
+Any other method of game recording is acceptable so long as it is complete and presented in an understandable manner.
+
+All entries must be received by October 12, 1981 and become the sole property of the Backgammon Magazine.
+
+What's the answer? Who won?
+Solution to the Ultimate Backgammon Contest
+
+ More articles by Bill Davis
+
+ More backgammon puzzles
+
+ Backgammon Galore
+=== page 2 ===
+	Puzzle
+Solution
+To the Ultimate Backgammon Contest
+Bill Davis, 1981
+Las Vegas Backgammon Magazine, December 1981
+In September, Bill Davis presented a puzzle to the readers of Las Vegas Backgammon Magazine. The challenge was to determine, from the opening setup, the fewest number of legal moves necessary for Black to backgammon White in the ultimate fashion (fifteen checkers on the bar).
+
+Backgammon Magazine received the "ultimate" answer from Richard Packard of Gig Harbor, WA. The brilliance of Richard's 22 move (15 doubles) solution can only be appreaciated by playing it through. He will receive a four-in-one leather Game Roll courtesy of Backgammon Magazine.
+
+Honorable mention prizes of a Las Vegas Backgammon T-Shirt go to Jeff Ward of San Diego, CA and Kit Woolsey of Arlington, VA with 23 moves (14 doubles), and to Brian Carlsson of Minneapolis, MN and Jack Kissane of Albany, NY randomly drawn from solutions with 24 moves (13 doubles).
+
+Solution
+		
+	
+				
+			
+					
+	
+	
+				
+			
+					
+	
+	Start
+
+	White	Black
+1.	6-1: 24/18, 6/5	3-3: 13/10(4)
+		
+	
+		
+		
+	
+		
+					
+	
+	
+				
+			
+	
+				
+	
+	
+2.	2-2: 13/11(2), 6/4(2)	5-5: 13/3, 10/5(2)
+		
+	
+		
+		
+	
+		
+	
+		
+		
+	
+		
+			
+			
+	
+	
+			
+	
+	
+3.	1-1: 13/12, 11/10, 8/7, 4/3	
+		
+	
+		
+		
+	
+		
+	
+		
+		
+	
+	
+	
+	
+		
+	
+		
+	
+	
+	
+		
+	
+	
+3.	. . .	3-3: 24/21*, 8/5(3)
+		
+	
+		
+			
+	
+	
+	
+		
+		
+	
+	
+	
+	
+		
+	
+		
+	
+	
+	
+		
+	
+	
+4.	4-4: bar/21, 13/9, 8/4*, 6/2	
+		
+	
+		
+			
+		
+	
+	
+	
+		
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+4.	. . .	2-2: bar/23*/21*/19*/17*
+		
+	
+		
+			
+	
+	
+	
+	
+	
+		
+	
+	
+	
+	
+	
+	
+	
+			
+		
+		
+	
+	
+5.	6-5: —	2-2: 24/22*/20*/18*/16*
+		
+	
+		
+			
+	
+	
+	
+	
+	
+		
+	
+	
+	
+	
+	
+	
+									
+	
+6.	6-5: —	2-2: 17/15*/13*, 16/14*/12*
+		
+	
+		
+			
+	
+	
+	
+	
+	
+		
+	
+	
+													
+	
+7.	6-5: —	6-6: 13/7*, 12/6, 10/4*(2)
+		
+						
+	
+	
+	
+	
+	
+		
+	
+														
+	
+8.	5-4: —	6-6: 7/1*, 6/off(3)
+		
+							
+	
+	
+	
+	
+		
+	
+														
+	
+9.	5-4: —	6-6: 6/off(3), 5/off
+		
+							
+		
+	
+	
+		
+	
+														
+	
+10.	5-4: —	5-5: 5/off(4)
+		
+							
+			
+	
+		
+	
+														
+	
+11.	4-4: —	4-4: 4/off(2), 3/off, 1/off
+		
+							
+							
+														
+	
+
+Ultimate Backgammon puzzle creater Bill Davis is convinced that 22 moves is the ultimate solution. Be the first person to prove him wrong by solving in 21 moves or less and he'll pay you $500.
+
+ More articles by Bill Davis
+
+ More backgammon puzzles
+
+ Backgammon Galore

@@ -1,0 +1,232 @@
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb}
+\usepackage{longtable,booktabs,array,calc}
+\usepackage{graphicx}
+\newcommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage[hidelinks]{hyperref}
+
+\title{Blotfest puzzle}
+\author{PSOK contributors}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+No position off the bar and no roll forces exactly 14 or 15 blots, even without restricting attention to reachable positions.
+\end{abstract}
+\section{Introduction}
+The question and earlier results are given in the source \cite{source}. The complete statement and proof are reproduced below, including the precise scope and the finite calculations.
+\section{Main result}
+No position off the bar and no roll forces exactly 14 or 15 blots, even without restricting attention to reachable positions.
+\section{Proof}
+The following proof also specifies the exhaustive searches and certificates in full.
+\subsection{Blotfest: the last die rules out 14 and
+15}\label{blotfest-the-last-die-rules-out-14-and-15}
+
+\textbf{Question (Timothy Chow, ``Blotfest puzzle,'' unnumbered ``For
+extra credit'' in the closing Remark).} From \texttt{paper.txt}, page 1,
+with line wrapping removed:
+
+\begin{quote}
+Alice was playing backgammon. She was not on the bar. She rolled the
+dice and discovered that, no matter how she played the roll, she would
+end up with 13 blots. What was the position and the roll?
+
+Remark: I used the word ``the'' but actually the solution is not unique.
+For extra credit: Can 13 be increased to 14 or even 15? I don't think
+so, but I don't have a proof.
+\end{quote}
+
+\texttt{problem.md} gives the same extra-credit question. The source is
+a forum archive entry, not a numbered conjecture. Reading from the
+Remark to the end of \texttt{paper.txt} finds Richard Munitz's diagrams
+for 13, then the archive index and navigation, not a solution for 14 or
+15; there are no later sections or appendices.
+
+\textbf{Result.} No position with Alice off the bar and no roll forces
+exactly 14 blots or forces exactly 15 blots, even without requiring the
+starting position to be reachable.
+
+\subsection{Rules and reduction}\label{rules-and-reduction}
+
+Use standard backgammon: 15 checkers per side; on each of the 24 points
+at most one side is present. A blot is a checker alone on a point. Use
+indices 0 through 23 for Alice's points 1 through 24, so her home board
+has indices 0 through 5. Write \texttt{a{[}i{]}} for her count at
+\texttt{i}, and \texttt{B} for the points with at least two opposing
+checkers. Thus
+\texttt{\textbar{}B\textbar{}\ \textless{}=\ floor(15/2)\ =\ 7}. For a
+die \texttt{d} from 1 through 6, a checker at \texttt{i} can go to
+\texttt{j=i-d} if \texttt{j\textgreater{}=0} and \texttt{j} is not in
+\texttt{B}. A lone opposing checker there is hit (sent to its bar). If
+all Alice's on-board checkers are home, she can also bear off from
+\texttt{i} when \texttt{j=-1}, or when \texttt{j\textless{}-1} and
+\texttt{i} is her highest occupied index. A borne-off checker never
+moves again. There is no bar entry to consider: Alice starts with none
+on the bar and cannot hit her own checkers. In particular \texttt{B} is
+\textbf{constant during her turn}, and \texttt{(a,B)} suffices to
+compute every move, regardless of opposing blots, bar or bearoff.
+Allowing every disjoint \texttt{B} of size at most 7 only enlarges the
+search.
+
+For unequal dice use one of each in either order; for doubles use four
+copies. One must use the maximum possible number of dice, and if only
+one of two unequal dice can be used one must prefer the larger.
+Equivalently among sequences maximize the pair (number used, sum used)
+lexicographically: when the lengths tie, sums differ only in the
+one-unequal-die case. A pass has length zero.
+
+Fix a proposed target \texttt{n} in \texttt{\{14,15\}}. In a final board
+with \texttt{n} blots there are exactly \texttt{n} checkers on points:
+any additional on-board non-blots would require at least two more
+checkers, exceeding 15. So every on-board checker is single. No play
+reaching that board bears off during the turn: from the first bearoff
+onwards all remaining checkers would stay in the six home points, giving
+at most six blots. Thus throughout such a play \texttt{sum(a)=n},
+including the case where Alice had already borne one off in an earlier
+turn.
+
+A pass cannot force the target. On a board with \texttt{n} singles, for
+any die \texttt{d}, at most \texttt{d} of their sources have negative
+destination and at most \texttt{\textbar{}B\textbar{}} have a
+destination in \texttt{B} (translation is injective). Since
+\texttt{d+\textbar{}B\textbar{}\ \textless{}=\ 6+7\ =\ 13\ \textless{}\ n},
+at least one move exists. This uses no assumption that a legal move must
+preserve the singles.
+
+\subsection{Last-step filter}\label{last-step-filter}
+
+Suppose all legal plays force \texttt{n}. Choose one such play of
+positive maximum length \texttt{L} and call its last die \texttt{d}.
+Immediately before that die, \textbf{every} possible \texttt{d}-move
+must yield \texttt{n} singles: substituting the move retains the length
+and pip sum, and there can be no further extension since \texttt{L} was
+maximum. In particular the following two types exhaust that pre-last
+board. In both, \texttt{S} denotes the set of singly occupied points;
+say \texttt{S} is \emph{independent for d} when it contains no two
+indices differing by \texttt{d}.
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Singles only.} \texttt{\textbar{}S\textbar{}=n}, and
+  \texttt{S} is independent for \texttt{d}: otherwise moving between the
+  two points is possible and leaves a stack. Here \texttt{B} can be any
+  set disjoint from \texttt{S} with size at most 7.
+\item
+  \textbf{One double at \texttt{x}.} Reversing the last non-bearing move
+  from an all-single board can make only a double, not a larger stack or
+  a second one. Here \texttt{\textbar{}S\textbar{}=n-2}. The chosen move
+  must split the double, so \texttt{x\textgreater{}=d}, and \texttt{x}
+  and \texttt{x-d} are distinct from \texttt{S} and outside \texttt{B}.
+  No single can have an on-board move with \texttt{d}, since the double
+  would remain. Thus
+  \texttt{M\ =\ \{i-d\ :\ i\ in\ S,\ i\textgreater{}=d\}} must be
+  contained in \texttt{B}. In particular \texttt{S} is independent for
+  \texttt{d}. Discard \texttt{\textbar{}M\textbar{}\textgreater{}7};
+  forbid \texttt{M} at \texttt{x} and \texttt{x-d}; take \texttt{B=M}
+  plus any subset of the points outside \texttt{M}, \texttt{S},
+  \texttt{\{x,x-d\}} of size at most \texttt{7-\textbar{}M\textbar{}}.
+\end{itemize}
+
+These conditions need only be necessary. They permit a small exact
+enumeration instead of searching all initial boards.
+
+\subsection{Finite calculation}\label{finite-calculation}
+
+Here are the sets and recursions for the calculation in
+\texttt{check.py}. Counts below are of distinct \texttt{(a,B)} pairs.
+For each \texttt{n,d}, generate the two cases above (\texttt{seeds}),
+discarding states with no \texttt{d}-move. To enumerate independent sets
+of required size \texttt{t}, start with the empty set and lower bound
+\texttt{h=0}. If \texttt{t=0}, output the set; otherwise take each
+\texttt{i} from \texttt{h} through \texttt{24-t} with \texttt{i-d} not
+yet selected, insert it and recurse with \texttt{h=i+1,t=t-1}. This
+lists each independent set once in increasing order; a larger next
+\texttt{i} would leave too few points. In the double case try every
+\texttt{x} from \texttt{d} through 23. The block choices in each case
+are just combinations without replacement. This gives the following
+last-step sets \texttt{T}:
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lrrrrrr@{}}
+\toprule\noalign{}
+\texttt{n} \textbackslash{} last die \texttt{d} & 1 & 2 & 3 & 4 & 5 &
+6 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+14 & 0 & 0 & 0 & 0 & 3104 & 0 \\
+15 & 0 & 0 & 0 & 0 & 0 & 0 \\
+\end{longtable}
+}
+
+For clarity, the rest of the exhaustive test is specified below.
+\texttt{moves(a,B,f)} tries each occupied point once with die \texttt{f}
+by the rules above. For a set \texttt{U}, \texttt{pred(U,e)} takes each
+\texttt{(a,B)} in \texttt{U} and each occupied \texttt{i} with
+\texttt{i+e\textless{}=23} and \texttt{i+e} outside \texttt{B}, and
+transfers one checker from \texttt{i} back to \texttt{i+e}, keeping
+\texttt{B}. Take the union of all the resulting states. This includes
+every possible predecessor by a non-bearing \texttt{e}-move: reversing a
+move that hit an opposing blot also leaves \texttt{B} unchanged.
+
+\begin{verbatim}
+for each n, last die d, and companion die e = 1,...,6:
+    dice = [d,d,d,d] if e=d else [e,d]
+    U = T[n,d]
+    for k = 1,...,len(dice):
+        if k > 1:
+            U = pred(U,e)
+            if e=d:
+                discard from U any state admitting a path of k d-moves
+                ending with a blot count different from n
+        for each (a,B) in U:
+            test whether the roll has maximum length k and
+            every play of optimal (length,sum) ends with n blots
+\end{verbatim}
+
+\textbf{Why this covers the starting board.} Trace the chosen optimal
+play backwards. Its suffix of length one starts in \texttt{T}. If
+unequal dice were both used, the sole preceding move used \texttt{e}; if
+the roll was a double, every preceding move used \texttt{e=d}. If only
+one die was used there is no predecessor step. Since the play had no
+bearoff, at each length \texttt{k\textless{}=L} the start of its suffix
+is in the indicated union of predecessors, inductively. The double-only
+discard cannot remove that state: a bad path of exactly \texttt{k}
+identical steps substituted after the same prefix would make a bad play
+of length \texttt{L}, also optimal. Shorter paths do not justify
+discarding a state. Thus at \texttt{k=L} the forward test must succeed
+for any forcing position.
+
+\textbf{How the two forward tests are computed.} For the discard test
+(\texttt{bad\_path}), at depth zero return whether the blot count
+differs from \texttt{n}; otherwise take the logical OR over children for
+one \texttt{d} (false for no children). For the optimal-play test
+(\texttt{outcomes}, \texttt{forced}), branch over each distinct
+remaining die and each legal source, removing one copy of that die. When
+no extension exists, record length, sum, and the number of entries of
+\texttt{a} equal to one. These are exactly the unextendible sequences by
+recursion on dice remaining; a sequence admitting extension cannot be
+optimal. Keep the greatest rank seen and AND the blot-count tests among
+leaves of that rank, resetting on a greater rank. Fail immediately if
+any path uses more than \texttt{k} dice, or if a path using the entire
+roll is bad (it has greatest possible rank). At the end require both the
+requested length and the blot test. This explicitly handles different
+orders, partial use of doubles and the larger-die rule.
+
+The finite calculation returns \textbf{no successful forward test}. It
+uses just the set enumeration and integer recursions above;
+\texttt{py\ -3.12\ check.py} verifies the table and the empty result,
+and as a positive control checks the legal plays in Munitz's first 5-5
+diagram for 13. Combined with the pass case this excludes both increases
+asked for, on static boards and hence also on reachable ones.
+
+\section{Computational verification}
+From the problem directory run \texttt{py -3.12 check.py} and \texttt{py -3.12 indep\_check.py}. Output is in \texttt{results/}; see the proof for the checks and their exhaustive scope.
+\section{Remarks}
+The assumptions and limitations are stated in the proof. This work has not been reviewed by a person.
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

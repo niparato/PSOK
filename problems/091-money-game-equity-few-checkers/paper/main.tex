@@ -1,0 +1,223 @@
+\errorcontextlines=999
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsfonts,hyperref,longtable,booktabs,array,calc,graphicx}
+\usepackage[normalem]{ulem}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\pandocbounded}[1]{#1}
+\setlength{\emergencystretch}{3em}
+\title{Finite equity with few effective checkers}
+\author{PSOK contributors}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For an uncapped money game, every position with at most four effective remaining checkers has a finite saddle equity; a nonempty ace-point stack counts as one, although all its checkers are played and scored.
+\end{abstract}
+\section{Introduction}
+The problem is posed by Timothy Y. Chow \cite{source}. The exact question, the prior results and the input conventions are stated in the proof below.
+\section{Main result}
+For an uncapped money game, every position with at most four effective remaining checkers has a finite saddle equity; a nonempty ace-point stack counts as one, although all its checkers are played and scored.
+\section{Proof}
+The finite certificates bound surviving stake for all admissible optimal actions. Their contraction gives a value and integrable equilibrium play; a bounded-stake continuation after a strict mistake extends the guarantee against deviations. Irreversible bearoffs then permit induction over ace-point stack sizes.
+\subsubsection{Four effective checkers, and a local test for the Paradox Position (partial result)}\label{four-effective-checkers-and-a-local-test-for-the-paradox-position-partial-result}
+
+\subsubsection{Question and scope}\label{question-and-scope}
+
+Timothy Y. Chow, \emph{Does Every Money-Game Position Have an Equity?}, opening section (unnumbered, p.~1), asks:
+
+\begin{quote}
+Under that theoretical assumption, could there be backgammon positions with undefined equity (or as mathematicians prefer to say, undefined expected value)?
+\end{quote}
+
+The assumption is an arbitrarily high doubling cube. The specific question in the unnumbered section \textbf{Prior Work} (p.~2) is:
+
+\begin{quote}
+So is the equity of the Paradox Position undefined? Or maybe it is wrong to redouble, despite the threat of rolling a massive market-losing 6?
+\end{quote}
+
+There is no numbered open problem. Equity is the expected signed payoff to a perfect player against a perfect opponent at a dollar a point; normalized equity divides this by the current cube. The expectation must be a genuine expectation (finite equity requires absolute integrability), not a limit obtained by canceling large gains against large losses in a particular order. The money game excludes beavers and raccoons: there is no immediate counter-double upon accepting a cube.
+
+I checked \textbf{Conditional Equity}, \textbf{The Main Result}, all three cube-action sections of the proof, and \textbf{Final Remarks} through the end of \texttt{paper.txt}; there is no subsequent appendix. The unnumbered \textbf{Theorem} gives the \emph{necessary} inequality \(86e\ge97f\) under the hypothesis of finite equities. Contrary to \texttt{problem.md}, \emph{both} \(e\) and \(f\) condition on entering with a roll containing a 6, without an offer before the roll: the roller owns the cube for \(e\), the opponent for \(f\). The opposite strict inequality is supported by rollouts, not proved; \textbf{Final Remarks} explicitly disclaims a proof for a specific undefined position. The paper does not analyze the small-checker family below.
+
+\textbf{Result (partial).} Every position with at most four checkers left after counting each nonempty stack on its owner's ace point as one has a finite uncapped saddle equity, even though the extra men in those stacks are actually played and scored; a separate sufficient test for nonexistence of a finite saddle in the Paradox Position itself uses only guarantees after entry, but I have not certified its strict inequality.
+
+Here a finite saddle means two strategies attaining the same finite expected payoff against each other and guaranteeing their respective sides of it against arbitrary deviations with well-defined finite expectations. No claim of optimal stationary play after a deviation is needed. The first two rounds proved the result for at most four \textbf{actual} men in total. Below we first give those base certificates, then use irreversible bearoffs to attach larger count layers. Starting at five actual men the search includes every board with a made ace point; it does not include every five-man board. The last section addresses why this search does not decide the question for large blocking boards.
+
+\subsubsection{Finite board and one-turn game}\label{finite-board-and-one-turn-game}
+
+At the start of a turn write \(s=(x,y)\) for the sorted multisets of the roller's and opponent's remaining checkers, each in its own pip coordinates (1 through 24 on the board, 25 on the bar). Exclude pairs sharing a point, i.e., with some coordinates summing to 25. We need not exclude unreachable starting states. The count pair is \((|x|,|y|)\). In the base cases each side has already borne off at least one of its fifteen checkers, so all finishes are singles. Passing wins the offerer one \textbf{old} stake. Accepting doubles the stake and transfers ownership to the responder. Only the owner (either player for a centered cube) can offer before rolling. No stake cap is used.
+
+For each ordered roll \(i,d\), construct the set \(M(s,i,d)\) of plays' results as follows. Try both die orders for a mixed roll and four identical dice for a double. Branch over the moving checker's coordinate \(p\); while any are on the bar only \(p=25\) is possible. A die \(j\) moves to \(z=p-j\). If \(z>0\), two or more opponents at \(25-z\) forbid the move; one there is put on the bar. If \(z\le0\), bearing off is allowed only when all one's men are home (maximum coordinate at most 6), and for \(z<0\) only from a farthest checker. Remove a borne-off man from the multiset. Continue until the dice are exhausted, no next move is possible in this order, or all one's men are off. Retain the lines maximizing first the number of dice used, then their sum. This implements the rule to use as many dice as possible and the higher if only one of two distinct dice can be used. Skipping an unplayable first die in a mixed roll does not add a play: the other order already tries the playable die first. Winning is denoted by \(*\); otherwise interchange sides to get the next on-roll state. The priority test does not lose a possible finish: for doubles each legal move lowers \(\sum_p\lceil p/j\rceil\) over one's remaining men (counting multiplicity) by one, and a win using just one of two distinct dice is from a lone checker which can also finish if the other die is played first and both used. If neither order can use both, a larger die can always bear off that checker if a smaller die can. Thus this enumeration handles game end as well as dances and partial rolls.
+
+Let \(A,B,C\) mean roller owns, opponent owns, centered, respectively, and let \(h(A)=B,h(B)=A,h(C)=C\). For arrays \(z_j(t)\) of boundary values to the next roller in next-stake units, define \[
+ g_j(z,t)=\begin{cases}1&t=*,\\-z_j(t)&t\ne *,\end{cases}\qquad
+ R_j(z;s)=\frac{1}{36}\sum_{i,d=1}^6\max_{t\in M(s,i,d)}g_j(z,t).
+\] The value backup \(T\) in current-stake units is, suppressing \(s\), \[
+ (Tz)_B=R_A(z),\qquad (Tz)_k=\max\{R_{h(k)}(z),\min(1,2R_A(z))\}\quad(k=A,C).
+\] The min is the responder's choice, the outer max the roller's. The stake multiplier after a take applies to the entire roll. This is backward induction within a single turn, so \(T^n z\) is the value of the \emph{finite} game with cutoff after \(n\) turns and signed stake-scaled boundary \(z\). Each player has a pure strategy in that game attaining its guarantee by taking a best action at each of its nodes. We have not assumed infinite-game values.
+
+\subsubsection{What the exhaustive search certifies}\label{what-the-exhaustive-search-certifies}
+
+All sets of count pairs used below are closed under nonterminal moves, including the change of roller. Start with constant arrays \(L_0=-1,U_0=1\), and iterate \(L_{a+1}=T U_a,\ U_{a+1}=T L_a\). These are nested boxes: \(T\) reverses componentwise order, and it maps the initial box into itself (no offer gives at least \(-1\), and passing caps an offer at 1). In particular \(I=[L_D,U_D]\) is invariant for any depth \(D\) in the table below.
+
+We bound the \textbf{surviving stake} (zero if finished, actual stake otherwise) after a block of turns. For now require both players' decisions to be best actions for one-turn games backed up from arrays in \(I\); these arrays can differ by player and from turn to turn. To bound all possible \emph{continuations}, use the following lists. Write \(l_j=R_j(U_D;s), u_j=R_j(L_D;s)\). For \(B\) include just \((1,A)\), writing (stake multiplier, next status). For \(k=A,C\) use these tests:
+
+\begin{itemize}
+\tightlist
+\item
+  Include \((1,h(k))\) if \(u_{h(k)}\ge\min(1,2l_A)\) (holding could be optimal).
+\item
+  Include \((2,A)\) if \(\min(1,2u_A)\ge l_{h(k)}\) \textbf{and} \(2l_A\le1\) (offering could be optimal, and taking could be optimal).
+\end{itemize}
+
+Indeed \(l_j\le R_j(z;s)\le u_j\) for all \(z\in I\), so failing any test strictly excludes that player's action. Passes need not be listed. One may also filter the results of each checker play for next status \(j\): keep \(t\in M\) if \[
+ g_j(L_D,t)\ \ge\ \max_{t'\in M}g_j(U_D,t').
+\] If this fails the play is strictly worse than an alternative for every boundary in the box. Thus the retained set \(M_j\) contains every optimal result, including ties. Without filtering, use \(M_j=M\).
+
+Let \(W_0(k,s)=1\), extend each \(W_a(j,*)=0\), and compute \[
+ W_{a+1}(k,s)=\max\left(\{0\}\cup\left\{ m\sum_{i,d=1}^6\max_{t\in M_j(s,i,d)} W_a(j,t): (m,j)\text{ listed at }k,s\right\}\right).
+\] By conditioning first on the cube decisions and then the dice, induction shows that \(W_a/36^a\) bounds the expected surviving stake at turn \(a\) from unit stake. The bound also applies if play is killed (assigned zero surviving stake) at the first decision violating the restrictions. This follows by the same nonnegative recursion and is valid for history-dependent and randomized strategies. All bounds scale linearly with the starting stake.
+
+We retain the previous, stronger \textbf{one-sided} test in the one-against-one row only. There one designated player must act optimally and the other is unrestricted. In the lists, waive tests for the unrestricted player's decisions (the hold and offer tests if rolling, the take test if responding); do not filter checker plays. Track an additional bit indicating whether the designated player rolls, flipping it at every recursion. Take the maximum over both bits as well as statuses and boards. The same induction applies.
+
+Here \(S=\{(1,1),(1,2),(2,1)\}\). The last column bounds \(\max W_r/36^r\) over the entire indicated search, not just a sample of favorable boards.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1364}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1818}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1818}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1818}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1364}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1818}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Count pairs
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Boards
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Box depth \(D\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Block \(r\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Tail test
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Bound \(\rho\)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+(1,1) & 601 & 7 & 15 & one-sided & 7/10 \\
+\(S\) & 15651 & 18 & 30 & both, cube only & 1/20 \\
+\(S\cup\{(1,3),(3,1)\}\) & 146301 & 20 & 40 & both, cube only & 1/20 \\
+\(S\cup\{(2,2)\}\) & 106552 & 30 & 45 & both, cube and checker & 1/20 \\
+\end{longtable}
+}
+
+There is one auxiliary calculation for play \emph{without} restrictions. Set \(P_0(s)=1,\ P_a(*)=0\) for all \(a\), and let \(P_{a+1}(s)=\min_{i,d}\max_{t\in M(s,i,d)}P_a(t)\). In all four rows \(P_{16}\equiv0\). When \(P_a(s)=0\), at least one ordered roll forces every result to have \(P_{a-1}=0\), or to be terminal. Hence the conditional probability of finishing within \(a\) turns is at least \(36^{-a}\) (induct on \(a\)); a pass only ends play earlier. Reapplying this bound in blocks of 16 proves almost-sure termination even with unrestricted checker play. It says nothing by itself about integrability with a growing cube.
+
+\textbf{Reproducing the finite steps.} \texttt{py\ -3.12\ check.py} enumerates coordinate multisets and legal lines by the rules above, grouping identical result sets by ordered-roll multiplicity. It checks closure by indexing every nonterminal successor, checks total multiplicity 36, and cross-checks the lone-checker moves against direct subtraction and hits. The Boolean recursion checks the termination bound. The script uses integer numerators over \(36^a\) for the box endpoints after \(a\) backups, checks nesting, forms the lists and evaluates the integer \(W\) recursion. It prints and checks the exact maxima and verifies the table by integer comparisons. These are the only computer-assisted inequalities in the base cases; no approximate equities enter the tests.
+
+\subsubsection{Why the certificates give infinite-game values}\label{why-the-certificates-give-infinite-game-values}
+
+Fix any table row. For \(z,w\in I\) we have \[
+ \|T^r z-T^r w\|_\infty\le\rho\|z-w\|_\infty.
+\] In fact, play the starter's optimal strategy for boundary \(z\) against the opponent's optimal strategy for boundary \(w\) for \(r\) turns. Their mean payoff to the starter with boundary \(z\) is at least its finite-game value, and with boundary \(w\) at most its value. On the same plays the payoffs differ by zero if terminal, and by at most surviving stake times \(\|z-w\|_\infty\) otherwise. Both strategies satisfy the tail restriction, since all their intermediate backup arrays are in \(I\). This bounds the difference of values above; interchange \(z,w\) to bound it below.
+
+For \(n\ge D\) put \(q=\lfloor(n-D)/r\rfloor\). The endpoints \(L_n,U_n\) are \(T^{rq}\) applied (possibly in reverse order) to the endpoints at \(n-rq\), both in \(I\). Thus their distance is at most \(2\rho^q\). The nested boxes shrink to a single array \(v\); since \(T\) maps each box into the next, \(Tv=v\). This also proves that \textbf{any} boundary in the original box gives \(n\)-turn values within \(2\rho^q\) of \(v\), by order reversal and induction. Values at decision nodes within a turn are defined by backing up from \(v\) for the remaining actions of that turn. Scale these by the stake at turn start. At decision nodes the acting player's value is a maximum in that player's own sign; at chance nodes the value is the dice average.
+
+If both players always attain these node values (call such actions best), the expected surviving stake after \(br\) turns from unit stake is at most \(\rho^b\), by conditional application of the block bound. The absolute payoff on finishing in the next block is at most \(2^r\) times the stake at its start. Thus the absolute expectation is finite by a geometric sum. Backward induction with boundary \(v\) gives value \(v\) for every finite horizon, and the absolute expected boundary contribution at \(br\) is at most \(\rho^b\), since \(|v|\le1\). The omitted expected absolute terminal contribution is at most \(2^r\rho^b/(1-\rho)\). Hence the expected payoff under these choices really is \(v\).
+
+In fact, the prescription of always taking a best action cannot be improved upon by a unilateral deviation \textbf{with integrable payoff}. With one player following the prescription, backward induction for a cutoff with boundary \(v\) gives at least that player's signed value, whatever the opponent does. If the resulting terminal payoff \(X\) is integrable, the expected absolute cutoff contribution is at most \(E[|X|\,;\text{still playing at cutoff}]\): on each such path the terminal absolute payoff is at least the surviving stake. This bound vanishes by almost-sure termination and integrability, proving the same guarantee without cutoff. For the original one-checker row, the one-sided certificate already gives integrability against \emph{all} deviations by the block sum above.
+
+It remains to justify a guarantee with well-defined payoffs even against unrestricted deviations in the new rows. One cannot use the two-sided estimate as a tail bound against an arbitrary opponent. We give an attaining strategy for each protected player, not just a pair of stationary policies satisfying local equations.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  \textbf{Bounded-stake approximation.} For any integer \(H\ge D\), from a turn start use the protected player's optimal finite strategy for \(H\) turns with cutoff payoff \textbf{minus one cutoff stake to the protected player}. After cutoff, never offer and pass any offer. This bounds the absolute terminal payoff from cutoff by its stake and realizes at least the pessimistic cutoff amount, almost surely by the termination calculation. The finite boundary in roller units is constant \(+1\) or \(-1\) according to which player rolls at the cutoff (known by parity). Thus this strategy guarantees the protected player's signed value at turn start minus at most \(\epsilon_H=2\rho^{\lfloor(H-D)/r\rfloor}\) in turn-start units, against anyone. It puts at most \(2^H\) initial stakes at risk. From a node just after an action in the current turn, use the same pessimistic finite game for the rest of the turn and \(H\) more full turns. Its guarantee is at least the post-action value minus \(2\epsilon_H\) in \textbf{current turn-start} units, because the stake at the next turn start is at most twice the present turn-start stake, and max, min and averaging preserve a uniform error. The maximum absolute terminal payoff is now \(2^{1+H}\) in those units. For an action already ending the turn this means just the \(H\)-turn game from the next roller; for a terminal action there is no approximation error.
+\item
+  \textbf{Use the loss on a strict mistake.} In a row there are finitely many normalized nodes and actions within a turn, including the responder's choice and the post-roll checker choice. Measure action gaps in units of the stake at the beginning of that turn. Let \(\delta\) be the minimum strictly positive difference between the acting player's node value and a worse action's value. If there are no such actions no switch is needed. Otherwise \(\delta>0\); take \(H=D+r q\) with any integer \(q\ge0\) such that \(4\rho^q\le\delta\). Play best actions until the opponent first chooses a strictly worse action. At that point use the bounded-stake continuation of step 1. All observations needed for the switch are public (for checker play it is enough to see the legally chosen result). At the mistake the post-action value to the protected player exceeds the \emph{pre}-action value by at least \(\delta\) times the turn-start stake. The approximation can lose at most this much. Consequently even after the switch the conditional expected payoff guarantees at least the protected player's pre-action value. Ties are not mistakes and need no gap bound.
+\item
+  \textbf{Take expectations.} Call a path active while unfinished and not switched. Up to a switch all actions are best, so with zero weight assigned on leaving the active paths the block estimate still bounds their expected stake at \(br\) by \(\rho^b\). For paths leaving in the following block (finish or switch), the absolute \emph{eventual} payoff is bounded by \(2^{r+1+H}\) times the block-start stake, including the entire bounded-stake continuation. If no switch is possible use \(H=D\) here. Hence such contributions are absolutely summable and their tail from block \(b\) is bounded by \(2^{r+1+H}\rho^b/(1-\rho)\). The probability of staying active forever is zero since an active stake is at least one. Now truncate only active paths at \(br\), paying their signed boundary \(v\). This game guarantees at least the initial signed value to the protected player: by finite backward induction on the active tree, a best protected action preserves its node value, an opponent's best action also preserves it, and a strict mistake gives a continuation with the lower guarantee in step 2. Chance nodes average those guarantees. The absolute expected truncation boundary is at most \(\rho^b\); it and the omitted tail vanish as \(b\to\infty\). Thus the untruncated guarantee holds with an absolutely integrable payoff against every opponent.
+\end{enumerate}
+
+Applying the construction to either player supplies lower and upper guarantees from the same initial state. Against each other neither switches, and their expectation equals the guaranteed value. The guarantee strategies need not be stationary after an opponent's mistake. The same reasoning covers intra-turn starts by finite backward induction over the rest of the turn, and multiplying by the finite initial cube restores dollar units. An already finished game is immediate. This proves the base cases.
+
+\subsubsection{The ace-pile extension}\label{the-ace-pile-extension}
+
+For a side \(x\) let \(c(x)=|x|-n_1(x)+\mathbf1_{n_1(x)>0}\), where \(n_1\) is the number on its own 1-point. This count cannot increase on a die move. A checker leaving the ace must bear off; a move onto the ace can merge two counted units, not split one. A hit at the ace can only remove a singleton, so changing its position to the bar does not increase the victim's count either. In particular, the hypothesis \(c(x)+c(y)\le4\) persists. This does \textbf{not} mean one may delete checkers and use the equity of the reduced board.
+
+Here are the exact searches beyond the base cases. Write \(a\ge b\) for the two \textbf{actual} counts; include either roller and all relevant cube statuses. Take each unordered pair with \(5\le a+b\), \(1\le b\le a\le15\), in increasing order of \(a+b\). In a pair search:
+
+\begin{itemize}
+\tightlist
+\item
+  if \(a+b=5\) or \(b=1\), include all boards with \(c(x)+c(y)\le4\);
+\item
+  otherwise include all boards with \(c(x)\le2\) and \(c(y)\le2\).
+\end{itemize}
+
+The two five-man layers have respectively 14,450 on-roll boards for \((4,1)\) and 19,048 for \((3,2)\). Across all 116 layers there are 452,826 on-roll boards beyond the base. While the actual counts do not change the layer is closed. A nonterminal bearoff reaches a base case or an earlier enumerated layer: a singleton stays a singleton until it wins, and the bounds of two on each side persist. From a five-man layer a bearoff goes directly to the base. The checker verifies this indexing for every edge, including partial rolls.
+
+\textbf{Layer game.} Suppose inductively the exits to smaller layers have finite saddle values with uniform (over the opponent) bounds on the absolute expected payoff for each guarantee strategy. This last assertion for the base follows from the geometric sum in step 3 above (also for one-sided play in the first row). Stop at a nonterminal exit, paying its exact value in units of the stake there, with the proper sign. We do not need to know that number exactly. Write \(M=1\) if \(a<15\), \(M=3\) otherwise. All real single-game scores in units of the final stake have absolute value at most \(M\). If the loser still has all fifteen checkers, the win is a gammon (2), or a backgammon (3) if the loser has a man on the bar or in the winner's home board, i.e.~at coordinate \(\ge19\) for the loser. Test the result \textbf{after} the checker play. The proof works both counting such wins in full on a centered cube and under the Jacoby convention of counting only singles there. Use a separate centered status \(J\) for the latter convention, \(h(J)=J\), with the ordinary take transition to \(A\). Dropping an offer always costs just one old stake.
+
+Use the same one-turn backup as above, with \(g_j\) at a finish now the appropriate score, and \(g_j\) at a nonterminal exit minus the next roller's value. In the stopped game start with the box \([-M,M]\). It maps inside itself: playing on always offers at least \(-M\), and offering realizes at most 1; induction bounds the exits by \(M\) (their actual checker counts have decreased). For clarity, the following are the precise changes in the computation:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Enumerate both sides by choosing the exact number of ace checkers and a sorted tuple from 2 through 25 for the others. In caching roll results the script strips only ace checkers \emph{in excess of five}, restores them at the same aces in each successor, and uses the original loser's eligibility for gammon scoring. Indeed at most four dice move in a turn, so if five are retained there is always another checker to move from the pile whenever one could move in the full board. Truncation cannot change bar or home-board tests, the farthest occupied point, or the ability to finish. An opposing truncated pile cannot be hit. Thus legal lines, priorities, hits and terminal scores correspond, and roll multiplicities are unaffected. Five is a cache threshold, not a rule of the game.
+\item
+  Use fixed grid denominator \(Q=2^{16}\). For a boundary in a smaller layer use its stored interval, reversing signs and endpoints on the turn change. Base intervals come from the displayed base searches in table order, using the last applicable box, rounded \textbf{outwards} onto the grid. Within a layer do 24 interval backups, using adverse and favorable ends of every exit interval and rounding each entire turn's lower endpoint down and upper endpoint up. In integers with denominator \(36Q\) before rounding, \(\min(1,2R_A)\) has numerator \(\min(36Q,2r_A)\), where \(r_A\) is the ordered-roll sum in grid units. No rounding is used for any subsequent comparison of actions. Interval propagation is inclusion-monotone, also with rounding. The initial grid box contains its image, hence successive boxes are nested (checked). The resulting box \(I\) contains all exact 24-turn values from the original box, includes the images of itself for the true exits, and uses enclosures of the true exit values. The latter exit enclosures come by induction, not by assuming unknown higher-layer values exist.
+\item
+  Apply the hold, offer/take and checker tests of the base proof at \(I\), using the exit intervals and scores also when comparing a checker play to its alternatives. For \(W\) count stake only \textbf{while still inside the current layer}: kill on a finish or a bearoff to a smaller layer, even if the real game then continues. Zero weights can be omitted from a maximum of nonnegative weights (all-zero maximum taken as zero). For every layer the integer recursion finds an \(r\le64\) with \(2\max W_r\le36^r\). Separately, the unrestricted Boolean recursion treating any exit as terminal gives \(P_{32}=0\) throughout each layer; thus leaving it has conditional probability at least \(36^{-32}\) in each block of 32 turns until exit. These are exhaustive tests of all starts in the indicated layers, not inferred properties of the cached sample boards.
+\end{enumerate}
+
+\textbf{Attaching the games.} Here are details to account for the fact that killed stake is not the real stake. First work \emph{only} in the stopped game with true exit values. The mixed-boundary comparison proving contraction works with \(\rho=1/2\): paths stopped on an exit receive the same payment in both games, no matter what that payment is. Thus the diameter of the exact iterated boxes from \([-M,M]\) at \(n\ge24\) is at most \(2M\rho^{\lfloor(n-24)/r\rfloor}\). This gives a fixed point in \(I\) by the nesting argument, justifying storage of \(I\) as the enclosure for subsequent layers. It is a game value, by the following application of the switching proof (which does not require that the exit value be bounded \emph{below} in absolute value by the stake).
+
+Use the pessimistic cutoff of minus \(M\) stakes for the protected player. Never offering and always passing after cutoff realizes at least this amount in the stopped game; exit is almost sure and every undiscounted stopped score is bounded by \(M\) in its final stake. The approximation loss starting just after an action is at most \(4M\rho^{\lfloor(H-24)/r\rfloor}\) turn-start stakes. Pick \(H=24+rq\) with this bound at most the minimum strict action gap, or \(H=24\) if there is no gap. Follow best actions until the first opposing strict mistake, then use this bounded-stake approximation. As in step 3, the expected active stake at \(br\) is at most \(\rho^b\). Paths leaving the active tree in the next block incur eventual \textbf{stopped stake} at most \(2^{r+1+H}\) times that block's starting stake, including the entire switched continuation. The expected stopped stake is therefore at most \(K=2^{r+1+H}/(1-\rho)\) uniformly over the opponent, and the corresponding absolute-payoff tail from block \(b\) is bounded by \(MK\rho^b\). Together with the boundary bound \(M\rho^b\) this proves the stopped-game guarantees by finite backward induction and passage to the limit, just as above.
+
+On a nonterminal exit actually play the appropriate smaller-state guarantee strategy. There are finitely many possible normalized exits, and by hypothesis a finite maximum \(D'\) of their uniform absolute-payoff bounds per unit stake. Conditional guarantees replace the artificial exit payment by at least that much to the protected player. Taking expectations is legitimate: absolute expectation in the composed game is at most \(K\max(M,D')\) per initial stake (use \(D'=0\) if no such exits exist). This supplies the uniform bound for the next induction step, with strategies for either side. Opposite guarantees at the same value give equality when the strategies meet. Intra-turn starts follow by finite backward induction.
+
+Finally, what if \(c(x)+c(y)\le4\) but a board is outside these searches? Beyond the base its costs must be 3 and 1, neither actual count is 1, and the cost-one side has \textbf{all} its men on its own ace. While there are at least two there, it cannot be hit, and on every one of its turns it must bear off at least one if the game continues. In at most 30 turns either the game ends or that side has at most one man left, with the other side still of cost at most three. This is a bounded prefix to certified games, so ordinary finite backward induction gives finite saddle guarantees (stake grows by at most \(2^{30}\) on the prefix). This completes the unconditional family, including positions where gammons are possible.
+
+\subsubsection{A local obstruction: what would suffice to exhibit a counterexample?}\label{a-local-obstruction-what-would-suffice-to-exhibit-a-counterexample}
+
+There is an alternative to trying to extend the stake contraction through Chow's repeated dance. The following test concerns \textbf{one} symmetric position \(S\) of Chow's type: the on-roll player owns the cube; without entering (probability \(d=25/36\)) the roller makes no move; after interchanging players the checker board is the same. Conditional on entering, allow every legal checker choice. Units below are the stakes applying to the roll. Suppose there are two post-entry \textbf{guarantees}, averaged over the conditional entry dice:
+
+\begin{itemize}
+\tightlist
+\item
+  when the entrant owns the cube the other player can hold the entrant to at most \(u\), with \(u\le3\);
+\item
+  when the other player owns the cube the entrant can secure at least \(l\).
+\end{itemize}
+
+A guarantee here gives finite expectations against all opposing play from this conditional start (the entrant must still play the entry roll). \textbf{If \(86u<97l\), there cannot be a finite saddle at \(S\).} This does not assume that every descendant, or even the same board with the other player holding the cube, has a value. In particular the hypothesis asks for one-sided strategy bounds, not estimates obtained by playing two bots against each other.
+
+Suppose to the contrary there is a finite saddle at \(S\), with normalized value \(v\). Its two guarantee strategies are available afresh whenever the board and ownership recur, by symmetry and rescaling. With the \textbf{opponent} owning the cube, the starter can secure at least \[
+ F_0=(1-d)l-dv:
+\] on entry use the second guarantee; on a dance the opponent starts \(S\) and one has the upper guarantee against that opponent. Consequently offering at \(S\) guarantees at least \(\min(1,2F_0)\). Holding at \(S\) can be held to at most \(H=(1-d)u-dF_0\) by the first post-entry guarantee and the strategy just constructed. If \(H\ge v\) and \(F_0\ge1/2\), then \(1\le v\le H\le3(1-d)-d/2<1\). If \(H\ge v\) and \(F_0<1/2\), then \(2F_0\le v\le H\) implies \[
+ \frac{2(1-d)l}{1+2d}\ \le v\ \le\ \frac{u-dl}{1+d}.
+\] Multiplying out gives \((2+d)l\le(1+2d)u\), contrary to \(97l>86u\). Thus \(H<v\).
+
+Any attaining starter strategy must offer with probability one: cap the hold branch at \(H\) and play the saddle opponent strategy on the offer branch, where it caps even a starter conditioned to offer at \(v\). Hence \(v\le1\) by passing. Equality \(v=1\) is impossible. Against the attaining starter, take; on entry never offer again (the taker now owns the cube), and on a dance use the starter guarantee at \(S\). This caps the original starter's expectation by \(2[3(1-d)-dv]\), strictly below 1 at \(v=1\). Termination and integrability against this deviation follow from the hypothesized attaining starter strategy. Thus \(v<1\), and the attaining responder cannot pass with positive probability: passing gives the starter \(1>v\), and on a take the attaining starter secures at least \(v\) even against a responder conditioned to take.
+
+These conclusions apply at \textbf{each on-path recurrence}, not just to stationary strategies. Indeed at a positive-probability finite public history of a saddle pair, its conditional strategies still form a finite saddle: any profitable conditional deviation can be spliced at that history to improve the original mean, and integrability of each conditional guarantee against deviations follows by the same splicing. Conditional private randomization, if used, can be sampled from its distribution given the history (the players' private randomness is independent given the public action and dice history). At a recurrence the normalized conditional value has to equal \(v\) by comparing guarantees with the original pair. Thus \(n\) consecutive dances have probability \(d^n\) and on them the stake is \(2^n\) times its original size. The eventual absolute payoff is at least the stake there. A finite absolute expectation in original stakes would have to exceed or equal \((2d)^n\) for every \(n\), impossible since \(2d>1\). This proves the conditional obstruction. It rules out an \emph{attained finite perfect-play expectation} under its hypotheses, not a formal solution of local backup equations or a limit of capped values.
+
+One way to try this test needs only \textbf{cubeless} checker guarantees. Write \(X\) for the signed cubeless terminal score to the entrant, and consider pure public checker policies for the protecting player under which play ends almost surely against all opposing checker policies. If the nonentrant can guarantee an upper bound \(u\) for the cubeless expectation of \(U(X)\) and the entrant a lower bound \(l\) for that of \(L(X)\), where \[
+ U(x)=\max\{x,(2x+2)/3\},\qquad L(x)=\min\{x,(4x-1)/3\},
+\] these give the two post-entry guarantees above (take \(u\le3\), since \(U\le3\)). In each case the protected player starts without cube rights. Stick to the checker policy. On the first offer, either pass or take and freeze the cube forever. In the upper-bound case let \(w\) be the supremum of conditional cubeless means of \(X\) against the protected policy there. The protected nonentrant can cap the entrant at \(\min(1,2w)\le(2+2w)/3\), hence at most the conditional supremum of \(E[U(X)]\). In the lower-bound case \(w\) is the corresponding infimum and the entrant gets at least \(\max(-1,2w)\ge(4w-1)/3\), hence at least the conditional infimum of \(E[L(X)]\). Both inequalities follow by taking convex combinations of the two alternatives. If there is no offer, \(L(X)\le X\le U(X)\). To average over first offers, mimic the opponent's pre-offer play in a cubeless game and at each would-be offer splice a cubeless continuation within \(\epsilon\) of the relevant conditional supremum or infimum of the \textbf{transformed} payoff. On no-offer paths use the same play to the end. The conditional bounds thus differ from a cubeless policy comparison by at most \(\epsilon\) in expectation; send \(\epsilon\) to zero. All variables here are bounded (only one accepted double is possible against the protected strategy), and almost-sure termination holds by the checker-policy hypothesis. Starting with random entry dice and subsequent checker decisions does not change the comparison.
+
+For instance in a singles-only analogue, \(u=1\) suffices just by passing any offer (under the same termination hypothesis). If the entrant can guarantee cubeless loss probability at most \(q\), then \(L(1)=1\), \(L(-1)=-5/3\) give \(l=1-8q/3\). Thus \(q<33/776\) would suffice. \texttt{check.py} checks the rational threshold, the coefficients of the local contradiction and the two transformed score tables. It does \textbf{not} certify the required cubeless bounds for a five-point blocking board. In particular the many large ace piles covered by the unconditional result do not simulate Chow's five \emph{distinct} blocked entry points. Neither the existence of an undefined position nor the equity of the Paradox Position has been determined here.
+
+\section{Computational verification}
+From the problem folder run \texttt{py -3.12 check.py}. The search, its exhaustive ranges, and the inequalities it verifies are specified above. It passes all checks in about 14 minutes; its output is in \texttt{results/check.txt}.
+\section{Remarks}
+The general existence question and the Paradox Position remain open. The outside review found no mathematical gap for the case of at most four actual checkers and searched for prior work; it noted related numerical work, but no theorem with the same guarantees. Its explicit scope does not cover the subsequent effective-checker extension. This work has not been peer reviewed.
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

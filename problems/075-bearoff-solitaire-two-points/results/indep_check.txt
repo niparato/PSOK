@@ -1,0 +1,5 @@
+PASS: distance <= 8: 25 boards, 2219 complete roll lists, 18317 prefix checks (with repetitions).
+PASS: all legal-choice reachability, greedy completion, both capacity conditions, exact stopping-time distributions and direct means.
+PASS: distance <= 64: 1089 boards, 2176 roll decisions; exact independent optimal and greedy expectations equal the formula.
+PASS: 65 one-point/empty boundaries, both stated examples and expectation bounds. This includes the claimed distance <= 32 checks.
+All independent finite checks passed. Finite tests do not prove the unbounded theorem; see REVIEW.md for the proof audit.

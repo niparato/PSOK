@@ -1,0 +1,33 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,hyperref}
+\title{A shorter run of $(3,6)$ in backgammon}
+\author{PSOK contributors}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We improve the bound for a sequence of $(3,6)$ rolls forcing a finished or stuck backgammon position from 6008 to 2640. For reachable positions, a position-dependent word of length at most 2640 and a universal word of length 51697 force a win.
+\end{abstract}
+\section{Introduction}
+Charmoy \cite{charmoy}, Proposition 7.1, proves that 6008 rolls of $(3,6)$ force either a win or a board on which neither side can play either die. Section 8 asks for an improvement. The proof of that proposition itself gives 6000; the paper also gives finishing bounds 6008 and 54064. We improve all these bounds. A roll is one turn, including a pass, and players may choose any legal move with knowledge of future rolls. We use ordinary mandatory-play rules including bar priority, hits, bearing off, and the higher-die rule.
+\section{Main result}
+After 2640 consecutive $(3,6)$ rolls any position is finished or stuck for that roll. From any reachable game position there is a finishing word of at most 2640 rolls; a single word of 51697 rolls works for all reachable positions. A finished game remains finished for the purpose of these statements. No optimality is claimed. In the finishing statements, reachability excludes boards on which both players are barred and every entry for both is closed.
+\section{Proof}
+Use each player's coordinates: off is 0, bar is 25, and opposing coordinates on the same point sum to 25. Define weights $f(0)=0$, $f(3k+1)=k+1$ for $0\le k\le8$, $f(3k+2)=9+k$ for $0\le k\le7$, and $f(3k)=9+(k-1)(k+2)/2$ for $1\le k\le8$. Let $F$ be the sum for the 30 checkers. Its maximum is $30\cdot44=1320$.
+
+Every individual die step in $(3,6)$ decreases $F$ by at least one. A non-hit or bearoff does so by inspection of the table. On a hit at a point congruent to 1 or 2 modulo 3 the victim's weight does not increase when sent to the bar, whose weight is 9. At $3j$ the victim gains $j$; a mover from $3(j+1)$ loses $j+1$, and a move by 6 loses more. Until a win or a stuck board, each consecutive pair of turns contains a played die, because two passes on an unchanged board are stuck. Therefore $2F\le2640$ rolls suffice.
+
+A board is stuck exactly when both sides have barred checkers and each has made its own points 3 and 6. With one barred player, if both entries are blocked the opponent can play from 6 to 3. With neither barred, the farthest checker can either move, bear off, or its two blocked destinations give the opponent a move between those made points. A nonstuck board cannot become stuck under $(3,6)$: if a turn ended stuck, the mover would still be barred, and its last entry would remain open. Hence a long enough run from nonstuck finishes.
+
+On a reachable stuck board at least one side has an open entry $i\in\{1,2,4,5\}$: both bars with all entries closed cannot be created by a legal turn. At least four checkers of each side occupy points 3 and 6, leaving at most 11 on either bar. A double $(i,i)$ either passes if closed, or enters up to four checkers. If the bar remains occupied, the board stays stuck and the entry stays open. After such a trial the eight original home checkers have weight at most 11, one opposing barred checker has weight 9, and the other 21 have weight at most 44. Thus $F\le8\cdot11+9+21\cdot44=1021$, so 2042 subsequent $(3,6)$ rolls finish once the bar clears.
+
+Given a stuck position, align the turn if needed, then give the target side at most three doubles at an open entry, separated by opponent passes. This takes at most six rolls, followed by 2042 rolls; nonstuck positions use 2640 directly.
+
+For one universal word, start with 2640 rolls of $(3,6)$. If unfinished, test the four entries $1,2,4,5$ for the side to move, using three copies of $((i,i),(3,6)^{2043})$ per entry. Each block has even length, preserving the side to move. Insert one $(3,6)$ and repeat for the other side. Closed trials leave the stuck board unchanged; an open entry clears at most 11 barred checkers in three trials, and its following run finishes. The total length is $2640+2\cdot4\cdot3\cdot2044+1=51697$.
+\section{Computational verification}
+From the parent directory run \texttt{py -3.12 check.py} and \texttt{py -3.12 indep\_check.py}; outputs are in \texttt{results/}. The first enumerates all possible local single-die landings, hits and bearoffs, checks the weight inequalities, all entry masks and bar counts, and searches the one-checker-per-side game. The second independently implements legal moves and checks local inequalities and all valid states with at most two live checkers per side. These finite loops enumerate their explicitly bounded coordinate, die, and checker-count ranges; neither enumerates full games with 15 checkers. The proof above supplies generality.
+\section{Remarks}
+The bounds need not be shortest. The universal finishing assertion uses the stated reachability condition. An independent checker agrees on local and small cases. A separate independent review found no gap; an outside review also found no gap and found no matching numerical improvement in its literature search. This work has not been peer reviewed.
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

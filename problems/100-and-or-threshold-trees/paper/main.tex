@@ -1,0 +1,271 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{hyperref}
+\usepackage{longtable,booktabs,array,calc}
+\usepackage{graphicx}
+\usepackage{geometry}
+\geometry{margin=1in}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\title{Depth-first versus directional search at threshold gates}
+\author{PSOK contributors}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For finite read-once trees of odd-arity majority gates, depth-first and
+directional complexities coincide; general thresholds can separate, with
+\(7/2<18/5\) for a four-leaf example.
+\end{abstract}
+\section{Introduction}\label{introduction}
+
+The source \cite{source} is the starting point. The source proves equalities for classes of randomized algorithms evaluating read-once AND--OR trees without shape constraints, and asks for extensions to threshold or majority gates. We prove equality for odd-arity majority gates and exhibit a strict separation for general threshold gates.
+
+\section{Main result}\label{main-result}
+
+For every finite read-once tree of odd-arity majority gates, the worst-input zero-error randomized depth-first and directional complexities coincide. For $T=\operatorname{Maj}_3(X,Y,U\land V)$ they are respectively $7/2$ and $18/5$. Algorithms and immediate-pruning conventions are defined below.
+
+\section{Proof}\label{proof}
+
+Source: Fuki Ito and Toshio Suzuki, Separation and collapse of
+equilibria inequalities on AND-OR trees without shape constraints,
+arXiv:2405.20138v3, 2025. https://arxiv.org/abs/2405.20138
+
+\textbf{Source question (unnumbered future direction, §1.4, p.~11).}
+
+\begin{quote}
+It would be an interesting direction of future research to extend our
+proof to computational models other than AND-OR trees, in particular
+trees composed of threshold functions or majority functions {[}CP22{]}.
+\end{quote}
+
+This is the end of ``Ways to overcome difficulties,'' not §5 as The
+supplied question summary says. There is no numbered conjecture here. We
+take up the collapse question in the supplied question summary: does the
+unconditional equality in Corollary 5.1(2) extend? I checked the later
+theorem statements, the concluding corollaries and the appendix
+headings/proofs: §§2--4 use the AND--OR model, Corollary 5.1 explicitly
+assumes an AND--OR tree, and §6 supplies auxiliary proofs for that
+model, not a threshold or majority extension.
+
+\textbf{Result.} Collapse holds for all read-once trees of odd-arity
+majority gates, including unbalanced ternary majority trees, but fails
+for general thresholds: on \(T=\operatorname{Maj}_3(X,Y,U\land V)\),
+\(R_{\rm DF}(T)=7/2<18/5=R_{\rm dir}(T)\).
+
+\subsubsection{Model}\label{model}
+
+Extend Convention 1.1 and Definitions 1.2, 1.4, 2.3--2.4 as follows. The
+tree is finite, the leaves are distinct Boolean variables, and a
+\(k\)-of-\(n\) gate is 1 iff at least \(k\) children are 1
+(\(1\le k\le n\)). An assignment specifies every leaf. An algorithm must
+return the root value correctly on \textbf{every} assignment; cost is
+the number of leaf queries. Prune a gate immediately when its value is
+forced: after \(k\) ones or \(n-k+1\) zeros, skip the rest. Before
+either count is reached, the remaining children can complete the gate
+either way (disjoint, nonconstant subtrees). Depth-first (DF) means
+finish each started subtree before querying outside it. Directional
+means DF with a fixed leaf order, skipping only by pruning. A fixed
+recursive child order gives such a leaf order by concatenation.
+Randomized algorithms are distributions over deterministic ones in the
+indicated class. \(R_C\) is the minimum over those distributions of the
+maximum, over assignments, of the expected cost. Allowing distributions
+on assignments in this maximum makes no difference by averaging. We use
+the broad directional class, not just the paper's RDA (independent
+recursive choices of randomized child algorithms and a child
+permutation). Every directional strategy is DF, so
+\(R_{\rm DF}\le R_{\rm dir}\).
+
+\subsubsection{Failure for thresholds: four
+leaves}\label{failure-for-thresholds-four-leaves}
+
+Write \(Z=U\land V\). The root requires two equal child bits. The only
+nonleaf child is \(Z\), a 2-of-2 threshold. When evaluating it, a
+uniformly random order of its two leaves costs exactly 2 for \(Z=1\),
+and in expectation at most \(3/2\) for \(Z=0\): two zeros cost 1, and a
+single zero is equally likely to be first or second. Use independent
+coins for that order.
+
+\textbf{DF upper bound.} Query a uniformly chosen singleton (\(X\) or
+\(Y\)). If it is 0, query the other singleton next; if it is 1, evaluate
+\(Z\) next. Evaluate the last child iff the first two disagree. This is
+DF and correct. If \(Z=0\), there are at most two singleton queries and
+the expected contribution of \(Z\) is at most \(3/2\), hence cost at
+most \(7/2\). If \(Z=1\), for two zero singletons the cost is 2; for two
+ones it is 3; for unequal singletons it is 4 or 3 with equal
+probability, hence \(7/2\).
+
+\textbf{DF lower bound.} Fix \(U=V=1\) and give equal probability to
+\((X,Y)=(0,1),(1,0)\). Both leaves of \(Z\) must be read: changing
+either to 0 would change the root. At least one singleton must be read
+(otherwise both might be 0). Under any deterministic algorithm the
+identity of the first singleton queried is independent of the singleton
+bits, since any preceding answers are fixed ones. With probability
+\(1/2\) that singleton is 0, and the second singleton is then necessary,
+since its value decides the root. Thus average cost is at least
+\(2+1+1/2=7/2\). Averaging over the algorithm's coins preserves this
+lower bound; its maximum input cost is at least the average.
+
+\textbf{Directional lower bound.} Again set \(U=V=1\), but now assign
+probabilities \(1/5,2/5,2/5\) to \((X,Y)=(0,0),(0,1),(1,0)\),
+respectively. In a legal fixed leaf order the two leaves of \(Z\) act as
+one block: if either is started with answer 1 while the root is
+unresolved, the other must immediately follow by DF. More explicitly, an
+interleaved singleton between them in the order would be queried
+illegally on an input with the first AND leaf 1 and the singletons
+unequal (no pruning before starting \(Z\), nor between its leaves). Thus
+the first two children are fixed. If both are singletons, one pays 2
+plus 2 more with probability \(4/5\), for \(18/5\). Otherwise the first
+two include \(Z\) and one singleton, costing 3, followed by the other
+singleton iff the chosen singleton is 0, of probability \(3/5\). This
+again costs \(18/5\) on average. Mixtures cannot lower this average.
+
+\textbf{Directional upper bound.} With probability \(1/5\) use
+\(X,Y,Z\); otherwise use a uniform singleton first, \(Z\) second, and
+the other singleton third. Sample all orders before starting. On \(Z=0\)
+the bound \(2+3/2\) still applies. On \(Z=1\), for \(00\) the mixed cost
+is \((2+4\cdot4)/5=18/5\); for \(11\) it is \((2+4\cdot3)/5=14/5\); for
+unequal singletons it is \((4+4\cdot(7/2))/5=18/5\). This proves the
+asserted exact values and a gap of \(1/10\). In particular, if even
+fan-ins with ties returning 0 are called majority gates, this is already
+a counterexample for that convention. For the tie-free majority
+convention the answer is different.
+
+\subsubsection{Collapse for arbitrary odd
+majorities}\label{collapse-for-arbitrary-odd-majorities}
+
+We need two ordering facts. Let \(I\) be a set of \(n\ge1\) boxes with
+given positive costs \(c_i\), and let exactly \(k\) boxes be marked,
+\(1\le k\le n\). Inspect distinct boxes until \textbf{all marks have
+actually been inspected}, paying each inspected cost. Inspection reveals
+whether the box is marked. Denote the total of all costs by \(W_I\).
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  \textbf{Equalizing order.} There is a distribution on fixed
+  permutations saving the same expected cost \(s(I,k)\) in uninspected
+  boxes for \emph{every} marked \(k\)-set. For \(n=k\), take any order
+  and set \(s=0\). For \(n>k\), choose the last box \(i\) with
+  probability \(q_i\) proportional to \(1/(c_i+s(I\setminus\{i\},k))\);
+  order the other boxes by their inductively constructed distribution.
+  All denominators are positive since savings are nonnegative. For a
+  marked set \(S\), last box \(i\in S\) gives zero saving. Last box
+  \(i\notin S\) gives conditional expected saving
+  \(c_i+s(I\setminus\{i\},k)\). Multiplication by \(q_i\) makes each
+  such summand the same, and there are exactly \(n-k\) of them. Their
+  sum is the required \(s(I,k)\), completing the induction. Write
+  \(C(I,k)=W_I-s(I,k)>0\); positivity follows since at least one box is
+  inspected.
+\item
+  \textbf{Hard marked set.} Give each \(k\)-set \(S\) probability
+  proportional to \(\prod_{i\in S}c_i\) (normalize by the sum over all
+  such sets). Then \emph{every} inspection order, even one chosen
+  adaptively, has expected cost \(C(I,k)\). To see this, after any
+  inspected prefix with its marks revealed, the remaining set has the
+  same product law on sets of the remaining size \(r\): the prefix
+  factors cancel. First compare fixed orders differing by an adjacent
+  swap of \(i,j\). If \(r=0\) neither is needed. For \(r\ge2\) both are
+  inspected, and the future after them is identical. For \(r=1\), costs
+  differ only if the mark is \(i\) or \(j\). In the first case putting
+  \(i\) first saves \(c_j\); in the second it costs an extra \(c_i\).
+  The conditional probabilities of these cases have ratio \(c_i:c_j\),
+  so the difference averages to zero. Adjacent swaps connect all
+  permutations, including in every residual problem. Now induct on the
+  number of remaining boxes. At \(r=0\) stop; otherwise fix the adaptive
+  rule's next choice. Conditional on its answer, by induction the
+  continuation costs the same in expectation as a fixed ordering of the
+  remaining boxes. Taking the same fixed continuation order for either
+  answer reduces this step to a fixed permutation, whose expected cost
+  does not depend on the first choice. This proves invariance, also for
+  randomized choices by averaging. The common cost equals that of fact
+  1's random permutation, namely \(C(I,k)\). The argument still works
+  with auxiliary observations generated at each inspection using only
+  past history, the current mark status and fresh randomness:
+  conditional on that information they reveal nothing more about the
+  remaining marks. Equivalently a randomized ordering rule can simulate
+  those observations itself.
+\end{enumerate}
+
+\textbf{Tree induction.} For each odd-majority subtree we construct a
+positive number \(c\), a randomized directional algorithm costing at
+most \(c\) on every assignment, and for each bit \(b\) a distribution
+\(H_b\) supported on assignments of output \(b\) costing every
+deterministic DF algorithm at least \(c\) in expectation. Even for this
+last assertion, algorithms must be correct on \emph{all} assignments,
+not just the support. At a leaf take \(c=1\), query it, and give it the
+prescribed bit. For a gate with \(n=2k-1\) children, let \(c_i\) be
+their inductive numbers and set \(c=C(I,k)\).
+
+For the upper bound, independently sample the child algorithms and fact
+1's permutation; evaluate in that order with pruning. This is a
+distribution over fixed recursive orders (indeed an RDA). On a fixed
+input each reached child costs at most \(c_i\) in expectation, since
+reach depends only on the order and child values, not the inner coins.
+At least \(k\) children carry the winning bit. Fix any \(k\) of them as
+marks. The gate stops no later than the last mark, so its expected cost
+is at most the expected sum of box costs through that mark, exactly
+\(c\). The same order distribution works for either winning bit because
+the required count is the same.
+
+For \(H_b\), sample a marked \(k\)-set by fact 2, give its children
+value \(b\) and all others \(1-b\). Independently conditional on these
+values, sample each child's leaves from its inductive hard distribution
+for that value. There are exactly \(k-1\) losers; the evaluator can
+never prune by them. It must complete every marked child: until then
+neither bit has enough votes, and unqueried children are not constrained
+in the algorithm's correctness requirement. DF gives a sequence of
+completed children. Conditional on the past transcript, the next chosen
+child \(i\) and its value, its input has precisely its inductive law, by
+the conditional independent sampling. With the past fixed, its
+evaluation is a correct DF evaluator for that child: DF cannot leave
+before determination, and any child assignment is a possible
+continuation on the full input domain. While the parent is unresolved,
+unknown siblings outside this child cannot force the parent before this
+child's value is known. Thus by induction the conditional expected query
+cost of that inspection is at least \(c_i\). Summing conditional
+expectations over visits, total expected leaf cost is at least the
+expected sum of the proxy costs \(c_i\) through the last mark. The
+internal transcripts cannot help against fact 2: upon inspecting a box,
+a box-ordering rule could generate the child's assignment from the
+indicated hard distribution and simulate the DF queries on it. This
+reproduces exactly the next-child choices without side information about
+uninspected marks. Hence the expected proxy sum is \(c\), proving the
+inductive lower bound for each \(b\).
+
+At the root either hard distribution lower-bounds every DF mixture by
+averaging, while the single directional mixture attains the upper bound.
+This proves equality without any shape constraint. In fact these bounds
+match even when worst-case cost is measured separately on either root
+value (still requiring zero error everywhere).
+
+\subsubsection{Exact checks}\label{exact-checks}
+
+\texttt{check.py} tests the counterexample on leaf assignments, checking
+pruning and DF legality, both upper strategies and the lower
+distributions, including exhaustive fixed leaf orders and an optimal
+deterministic DF response to the DF lower distribution. It also tests
+the two box facts on small weighted boxes by enumerating marked sets,
+permutations and adaptive choices, and checks the tree induction on a
+small unbalanced majority tree on actual leaves. These finite tests are
+not the justification for the general induction.
+
+\section{Computational verification}\label{computational-verification}
+
+The included checker exhausts precisely the finite cases described in
+the proof, not the underlying infinite problem. Run
+\texttt{py\ -3.12\ check.py} from the parent directory. The independent
+checker can be run as \texttt{py\ -3.12\ indep\_check.py}. Output files
+are in \texttt{../results/}.
+
+\section{Remarks}\label{remarks}
+
+The independent checker written from the source definitions agrees. The
+independent review found no mathematical gap. Its minor
+missing-definition citation was added. The outside review found no gap,
+classified the result as partial, and found no prior matching result
+within its search. The complexity of general threshold trees and other extensions of the source results remain open.
+No person has peer reviewed this work.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

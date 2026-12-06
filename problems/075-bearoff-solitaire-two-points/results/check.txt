@@ -1,0 +1,1 @@
+All roll-list checks passed for distance <= 8; formula and optimal recurrence agree for distance <= 32. Boundary and examples passed.

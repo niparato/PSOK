@@ -1,0 +1,4 @@
+k=1024: all-time certificate to T=72057594037927936; equilibrium, 400 strategy pairs and 16 direct interval steps OK
+k=1025: all-time certificate to T=72410125625000000; equilibrium, 400 strategy pairs and 16 direct interval steps OK
+k=2048: all-time certificate to T=2305843009213693952; equilibrium, 400 strategy pairs and 16 direct interval steps OK
+Verified: min gap >= k^-2/1024 at T=64 k^5 (4 x 4 counterexample).

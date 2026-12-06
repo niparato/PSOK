@@ -1,0 +1,2 @@
+Exact hit windows, exhaustive small crossings, survival checks and constants passed.
+Four-sided upper ratio: 507/512. Six-sided lower ratio: 56/55.

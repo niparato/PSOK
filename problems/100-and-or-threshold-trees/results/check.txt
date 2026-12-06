@@ -1,0 +1,3 @@
+4-leaf threshold: all 16 assignments, 12 legal directions; DF = 7/2, dir = 18/5
+Box equalizer and adaptive indifference: all marked sizes through 5 boxes, two weight profiles
+Unbalanced all-Maj3 tree: both conditional and unconditional values = 242/57

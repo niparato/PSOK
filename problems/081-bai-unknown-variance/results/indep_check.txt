@@ -1,0 +1,6 @@
+PASS: 90 direct Gaussian variance/derivative checks
+PASS: 64 finite max-inf problems; 3520 strict alternative rows
+PASS: 8 continuous two-arm certificates
+PASS: growing construction n=1..8; 1296 rebuilt strict alternatives; 6672 reversals; 500 allocations
+SURVIVES: all independent checks passed (integer/Fraction arithmetic only).
+Finite tests do not establish the general theorem or its limits; those require the proof.

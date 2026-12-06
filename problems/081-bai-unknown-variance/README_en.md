@@ -1,0 +1,3 @@
+# Large complexity ratios in Gaussian best-arm identification
+
+For bounded arm count, an unbounded unknown-to-known complexity ratio forces both characteristic times to zero. With unbounded arm count, both times and the ratio can instead diverge. This gives a quantitative asymptotic interpretation of the source’s informal “small”. See [SOLUTION.md](SOLUTION.md) for the proof and [paper/](paper/) for the paper. Run `py -3.12 check.py` and `py -3.12 indep_check.py` in this directory; their outputs are in [results/](results/). An independent checker and two outside reviews found no gap; one review also found no prior equivalent result in the material searched. No person has reviewed the work.

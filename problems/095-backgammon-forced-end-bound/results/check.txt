@@ -1,0 +1,3 @@
+91 local step cases: minimum net descent 1
+601 one-live-checker starts up to color swap: longest legal continuation 9 rolls
+Bar counts and all nonempty entry masks passed. Run / given-position / universal bounds: 2640 / 2640 / 51697.

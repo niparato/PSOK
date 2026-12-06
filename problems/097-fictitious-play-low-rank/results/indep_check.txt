@@ -1,0 +1,7 @@
+Grid 2x2: 81 games, all times 1..256, max t*g^2=8
+Grid 3x3: 512 games, all times 1..256, max t*g^2=4
+5-action exhaustive search: 59049 games, T=32768, max height=205; 61 trajectories (including witness) also checked round by round.
+Planar checks: 1296 outer products and 275 rank<=2 skew games; every eligible interval through t=24.
+Four lower examples: complete six-row circuits, padding, ranks and gap inequalities through T_24=4752.
+Gain induction: 763 skew systems, zero and rational biased starts, both tie orders, rank 0/2/4, graph/non-graph; exact constants, subsets, all dyadic restrictions, basis interpolation and time location.
+PASS: every finite numerical claim and all independent sampled identities survived. The fixed-priority t^{-Theta(1/n)} existence question remains unanswered.

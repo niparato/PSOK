@@ -1,0 +1,3 @@
+# A linear mixing factor for the last iterate
+
+Under the stated assumptions and analysis conditions, the same TD schedule has a last-iterate squared-error noise term proportional to $\max(1,\tau_{1/4})\log^2(T)/T$, with a polynomial sufficient horizon. Optimal constants and the smallest horizon are not determined. See [SOLUTION.md](SOLUTION.md) for the proof and [paper/](paper/) for the paper. Run `py -3.12 check.py` and `py -3.12 indep_check.py` in this directory; their outputs are in [results/](results/). An independent checker and two outside reviews found no gap; one review also found no prior equivalent result in the material searched. No person has reviewed the work.

@@ -1,0 +1,27 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb}
+\title{A counterexample to a min-max game comparison}
+\author{PSOK contributors}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+In the random min-max game of Cardona-Tobón, Sturm and Swart we show that $P^{\mathrm{ab}}_2(p)>P^{\mathrm{aB}}_2(p)$ for $0<p<1/597$, refuting a conjectured universal comparison.
+\end{abstract}
+\section{Introduction}
+In the game of \cite{cardona}, Alice and Bob alternate $n$ binary moves each, Alice first. Each distinct outcome is assigned to Bob independently with probability $p$; otherwise it belongs to Alice. Bob wins if he can force an outcome assigned to him. The superscript indicates whether an outcome records each player's full word (uppercase) or only the number of ones (lowercase). The source compares the variants AB, Ab, aB and ab and conjectures $P^{\mathrm{ab}}_n\le P^{\mathrm{aB}}_n$ and $P^{\mathrm{ab}}_n\ge P^{\mathrm{Ab}}_n$ for all $n$ and $p$. We disprove the first comparison.
+\section{Main result}
+For every $0<p<1/597$, the difference $P^{\mathrm{ab}}_2(p)-P^{\mathrm{aB}}_2(p)$ is at least $p^3(1-597p)>0$. For example, at $p=1/1000$ it is at least $403/10^{12}$.
+\section{Proof}
+For $n=2$, arrange labels in three rows by Alice's final count. If any row has no Bob mark, Alice can force that row; therefore three marks are necessary. With exactly three marks, let $c_i$ be Bob's coordinate in row $i$.
+
+In ab, Bob can answer Alice's first bit $a$ exactly when $c_a,c_{a+1}$ are both reachable from one of his first bits, i.e. $|c_a-c_{a+1}|\le1$. For both openings, the number of triples is $2^2+3^2+2^2=17$. In aB, the first bits of $c_a,c_{a+1}$ must agree for each opening. Hence all three first bits agree and the number of triples is $2\cdot2^3=16$. These conditions are sufficient because Bob chooses his second bit after Alice's second bit.
+
+Put $q=1-p$. There are nine ab labels and twelve aB labels, so the respective exactly-three winning probabilities are $17p^3q^6$ and $16p^3q^9$. Every remaining aB win has at least four marks, whose probability is at most $\binom{12}{4}p^4=495p^4$ by the union bound. Using $q^6\ge1-6p$ gives the stated bound. This proof does not rely on a computer search.
+\section{Computational verification}
+Run \texttt{py -3.12 check.py} and \texttt{py -3.12 indep\_check.py} from the parent directory. The programs enumerate all subsets of the finite label sets and propagate wins backward by OR at Bob nodes and AND at Alice nodes. All markings are exhausted because each label is either marked or unmarked. They check the winning counts and exact probabilities; the analytic interval bound above holds for all real $p$ in the stated range. Recorded outputs are in \texttt{../results/}.
+\section{Remarks}
+This refutes the conjunction, not the second inequality by itself. The separate critical-value conjecture is also not addressed. This work has not been peer reviewed.
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

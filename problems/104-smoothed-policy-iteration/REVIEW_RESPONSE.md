@@ -1,0 +1,24 @@
+# Review response
+
+claim: Direct Bland/fixed-priority single-switch policy iteration with exact all-state best responses has the stated Gaussian expected arithmetic bound, uniformly in the discount factor, when local policy-pair counts are polynomially bounded; the specified restarted inner fixed-priority implementation has only the stated high-probability combined-switch guarantee.
+
+## Review round 1
+
+- Rule identification: renamed the rule Bland/fixed-priority, and distinguished it from the Laurent-expansion lexicographic rule for Blackwell optimality. The latter is not resolved here.
+- Comparison with the source: distinguished the direct trajectory from increasing-discount algorithms. The theorem-number grouping in that response was still inaccurate; round 2 corrects it below.
+- Earlier and later work: added Qiao–Yao, Theorem 6.4, and its component-DAG height dependence.
+- Verification at that stage: the recorded run was stopped after 30 minutes without completion. It was not a successful verification; the new completed run supersedes that record.
+
+## Review round 2
+
+1. **Required correction to the source theorem descriptions.** Removed the assertion that all of Theorems 7.12–7.14 and 8.13 concern increasing-discount methods. SOLUTION.md, both READMEs and the paper now distinguish Theorem 7.12 (direct Howard at a fixed discount) and Theorem 7.13 (direct Dantzig at a fixed discount), whose bounds depend on $1/(1-\gamma)$, from Theorem 7.14 (condition-number bounds for IncreasingDiscountPI and IncreasingDiscountPI2) and the policy-iteration part of Theorem 8.13 (their Gaussian high-probability bounds). No discount-independent direct-run consequence is attributed to 7.12 or 7.13.
+
+2. **Exact Qiao–Yao comparison.** Added the geometric-sum bound from arXiv:2611.22977v1, Theorem 6.4, and defined its source-component count, DAG height and outdegree, and local Max policy count in SOLUTION.md and the paper. Replaced the unqualified statement of exponential height dependence with the precise statement that the bound can be exponential in height. The READMEs explain worst-case arbitrary improving choices versus Gaussian expectation for fixed priority, and local Max policies versus both players' local policy pairs. Our bound has no DAG-height term.
+
+3. **Missing expected-time comparison and citations.** Added Asadi–Chatterjee–Luo, arXiv:2610.14150v1, Theorem 16, in all four expositions and the bibliography. Its general-graph expected smoothed guarantee is for RePI, with discount thresholds, restarts, optimality tests and fallback, not a direct fixed-target-discount Bland run. Explicitly disclaimed priority for expected-time guarantees themselves. Also added the review's named Disser–Mosis and ranking-based pivot-rule lower-bound sources, identifying them as worst-case comparisons rather than Gaussian expected upper bounds. No unprovided publication details or exhaustive novelty claim are added.
+
+4. **Proof and arithmetic scope.** The review found no mathematical gap in (1) or (2). Retained the independent full downstream projection, all-pair frozen-block argument, phased-cycle count, conditional crossing bound and auxiliary-list construction. Expanded these steps in the paper rather than relying on its former short sketch. Made the per-evaluation $O(P(n^2+m))$ exact arithmetic bound explicit in SOLUTION.md and the paper. Both READMEs now state the Gaussian means/variance, pre-perturbation order and start, strict single-switch rule, and exact all-state evaluation requirement.
+
+5. **Partial-result and implementation boundaries.** Kept polynomial local policy-pair counts as a hypothesis; general graphs can have exponential $P$. Added the comparison with deterministic downstream local enumeration: the family was already solvable without perturbations, while this result bounds a prescribed global trajectory. Distinguished the expected arithmetic guarantee with enumerated exact responses from the high-probability combined-switch guarantee for inner fixed priority restarted from the same predetermined Min policy. No nested expected-work guarantee, bit-cost claim, or resolution of lexicographic/Howard/RandomFacet, mean-payoff or value-iteration questions is made.
+
+6. **Completed verification and its limits.** Reran the unchanged checker successfully and replaced the obsolete interrupted-run record in results/check.txt. It reports 3,120 runs, 2,406 pivots, 2,054 table changes, 34,272 conditional tests, 2,812 exceptional steps tested and 204 nested calls checked. The READMEs and paper now report completion, two scan orders rather than all priority permutations, the finite small-graph scope, and uniform-variable crossing integration rather than Gaussian Monte Carlo. The review's separate linear-system cross-check is not represented as a newly supplied independent checker. Rebuilt paper/main.pdf from the revised source; results/paper.txt records completion.

@@ -1,0 +1,3 @@
+delta=4: all orbit and deviation counts verified; c=13819/26815, limit=40634/865
+delta=5: all orbit and deviation counts verified; c=77/16, limit=93
+Listing 2 transitions and both finite-bias checks passed.

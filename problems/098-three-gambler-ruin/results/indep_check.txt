@@ -1,0 +1,12 @@
+All six ally cases and every second-turn response checked: [(2, Fraction(8, 27), Fraction(7, 36)), (1, Fraction(7, 27), Fraction(7, 36))]
+Exact tail thresholds: 1/12, 7/216; no-trigger threshold: 1/108.
+P3 increment law: 24 conditional cases; public-history witness verified.
+gamma=1/1000: no-trigger ex ante one-time gain = 3773256621563123/615093385500040500000000
+gamma=1/1000: all 192 unilateral pure augmented-state policies pass.
+gamma=1/216: no-trigger ex ante one-time gain = 1733874306649/13493109850936185600
+gamma=1/216: all 192 unilateral pure augmented-state policies pass.
+gamma=1/32: all 192 unilateral pure augmented-state policies pass.
+576 exact policy evaluations, at every clean start (including boundaries).
+PASS: 6100 exact checks. All finite claims survive.
+The interval and arbitrary-history NE conclusions also use the analytical
+single-payment tail bound and first-different-action argument in the review.

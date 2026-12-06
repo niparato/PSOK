@@ -1,0 +1,1 @@
+Passed: exact schedule checks through 128; 85 two-action matrices, both schedules, every iterate through 24. Quadratic optima, potentials and gap bounds verified.

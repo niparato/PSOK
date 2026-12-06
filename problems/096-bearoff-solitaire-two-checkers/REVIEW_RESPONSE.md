@@ -1,0 +1,18 @@
+# Response to the review
+
+claim: For all nonnegative distances, the stated formula is the minimum expected lifetime for two checkers and a fair two-faced die under Sulam's early-bearoff, usual-oversize rules; the separately defined all-home extension has the stated strip correction. The general-r question is not solved here.
+
+## Review round 1
+
+1. **Early bearoff and source correspondence.** The solution specifies early-bearoff rules and proves the formula. The article does not print the package recurrence; round 2 resolves the earlier correspondence reservation using the publicly available source, as detailed below.
+2. **All checkers at home.** The solution separately defines the all-home restriction, gives its exceptional strip correction, and proves it. This is an additional theorem, not an unconditional identification with the original home-stage package.
+3. **Scope.** Only the case of a two-faced die is solved, not the question for general r.
+
+## Review round 2
+
+1. **A: Reproducible source links.** SOLUTION.md, both READMEs and the paper now give the current official article page, `sheshbesh.html`, and the distributed `sheshbesh.pdf`, with the November 15, 2005 date shown on the official page. They also cite the public Sulam source. No obsolete article-page link is used.
+2. **B: Public source and exact correspondence.** Removed the claim in the independent checker's introduction that the implementation is unavailable, and replaced the source-correspondence reservation in SOLUTION.md, the paper, both READMEs and the first response above. SOLUTION.md and the paper explicitly describe `Moves`, `EL` and `BestMove`. Removing zero distances and sorting (retaining duplicates) gives exactly the same successor multisets, terminal value and Bellman recurrence as our early-bearoff, usual-oversize model. Induction on strictly decreasing total distance proves equality with `EL(L(m,n),2)` for every state; no execution of the original package or extrapolation from finite checks is assumed.
+3. **Minimization versus printed `max`.** The source comparison identifies `if muam<shi then` as minimization. The texts distinguish this objective from maximizing lifetime, including the (1,2) comparison 9/4 versus 5/2. They do not claim that the authors acknowledged a typographical error or published a correction.
+4. **All-home and general-r boundaries.** Retained the accepted pathwise and exceptional-strip proofs unchanged. Clarified that `BearoffOneDie` uses a vector of home-point checker counts whose length is the number of die faces; our arbitrary-distance, two-faced all-home theorem is not identified with it. The early formula settles all nonnegative distances for the explicitly mentioned r=2 case, not the full general-r request.
+5. **Related comparisons and limits of the search.** Added the review's comparisons with the February 21 and 25, 2013 course materials and Ross–Benjamin–Munson's *Estimating Winning Probabilities in Backgammon Races*. The texts distinguish home-point multiplicities, general dynamic programming and ordinary-race winning probabilities from our closed form. The absence of a matching result is reported only within the review's search, not as proof of priority. Citations use only the named sources and established metadata.
+6. **Executable checks and results.** Corrected the independent checker's command and stale proof-file reference, updated its scope message, and reran both checkers, refreshing results/check.txt and results/indep_check.txt. The actual source files contain no pasted display escapes requiring syntax repair. All four rule settings, finite Bellman tests and exhaustive path tests pass; no assertion or expected value was weakened. The paper was rebuilt from the revised source.

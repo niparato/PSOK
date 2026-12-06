@@ -1,0 +1,1 @@
+Passed: 40 exact grid max-inf comparisons; growing-arm certificates for n=1 through 6.

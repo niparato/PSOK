@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb}
+\title{A Shape-Promised Uniform Refuter for Integer ReLU Networks}
+\author{PSOK contributors}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the source problem with $n\ge3$ and $k\le\lfloor\log_2(n-1)\rfloor$, a uniform polynomial-time refuter makes at most $2n+2$ evaluations when the zero-bias function is convex or concave separately on every coordinate-maximum cone.
+\end{abstract}
+\section{Introduction}
+The source \cite{source}, Open Problem 1, asks for a uniform polynomial-time refuter of shallow integer-weight ReLU networks computing the maximum. The integer-depth obstruction and lattice-polytope parity method are due to Haase, Hertrich and Loho \cite{hhl}; the source asks for a uniform search algorithm.
+The input explicitly encodes rational affine layers with integer-valued nonbias weights, arbitrary rational biases, $n$ inputs, scalar output, and $k$ hidden ReLU layers. The target is $M(x)=\max_i x_i$. Let $C_i=\{x:x_i\ge x_j\text{ for all }j\}$. The extra promise is that the network with every bias set to zero is convex or concave on each $C_i$, with the choice allowed to differ between cones. Let $w$ be the maximum layer width including input and output and $H$ the maximum of 2, the absolute weights and stored bias numerators. \section{Main result}
+For the source problem with $n\ge3$ and $k\le\lfloor\log_2(n-1)\rfloor$, a uniform polynomial-time refuter makes at most $2n+2$ evaluations when the zero-bias function is convex or concave separately on every coordinate-maximum cone.
+\section{Proof}
+Let $F$ be the bias-free network and $M(x)=\max_i x_i$. Test the directions $\pm\mathbf1,\pm e_i$ at scale $T=((w+1)H)^{k+1}+1$. If $F=M$ on these directions, cone-wise convexity or concavity and positive homogeneity imply equality on every cone: decompose $x\in C_i$ as $x_i\mathbf1+\sum_{j\ne i}(x_i-x_j)(-e_j)$, then use subadditivity and a second decomposition to obtain both inequalities. The known lattice-polytope parity obstruction rules out equality at the prescribed integer depth: support-function representations preserve even normalized face volumes through sums and convex hulls, whereas the target simplex has odd volume. A nonzero directional discrepancy is an integer of absolute value at least one; deleting biases changes the value by at most $T-1$, so the scaled test detects it. Explicit rational arithmetic has polynomial bit length, as detailed in the solution.
+\section{Computational verification}
+The checker tests finite network families, exact rational evaluation, cone identities on grids, parity examples, and the five-input limitation; it does not establish the infinite geometric argument. The included checker is \texttt{../check.py}; run it from the parent directory with \texttt{py -3.12 check.py}. Its recorded run, \texttt{../results/check.txt}, was stopped after 30 minutes without completion. The argument does not treat this unfinished run as a successful verification.
+\section{Remarks}
+This is a partial result and the general source question remains open. The outside review found no gap and searched earlier work. No independent checker was supplied. This work has not been peer reviewed by a person. Full definitions, assumptions, proof details, and limitations are in \texttt{../SOLUTION.md}.
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

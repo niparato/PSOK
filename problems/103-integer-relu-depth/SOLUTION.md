@@ -1,0 +1,83 @@
+# A uniform refuter under a sectorwise shape promise (partial)
+
+Dimitrios Myrisiotis, *A Witnessing Duality for ReLU Network Depth*, arXiv:2610.38281v2, §1.5, p. 11 (spacing and mathematical typography restored):
+
+> **Open Problem 1 (Uniform refutation at logarithmic integer depth).** Is there one polynomial-time refuter that, for every $n\ge 3$, returns a polynomial-length rational disagreement for every rational network with integer-valued nonbias weights, arbitrary rational biases, and at most $\lfloor\log_2(n-1)\rfloor$ hidden layers?
+
+The next sentence in `problem.md`'s quotation is commentary following the question. Its description of the target is accurate, but the paper's $q=2$ denominator condition also allows nonintegers of odd reduced denominator. I checked the theorem scopes in §§6–8 and Corollary 9.7: the common witness-length cutoff is not a common runtime bound; the cone calculation fixes $q,K$ externally. Section 9 also gives constructors, §10 proof translations, Appendix A a short-witness existence argument, and Appendices B–E block certificates, constructions and theory translations. None gives the growing-depth search algorithm. Section 1.5 explicitly distinguishes the algorithm question from the further goal of proving a guarantee in a weak theory.
+
+**Result (partial).** One uniform algorithm using at most $2n+2$ rational network evaluations refutes every candidate in Open Problem 1 whose zero-bias function is, on each coordinate-maximum cone separately, either convex or concave.
+
+## Definitions and algorithm
+
+Use §2.3: the input is an explicit list of rational matrices and bias vectors, representing successive affine maps $v\mapsto Wv+b$, with coordinatewise $\rho(t)=\max(0,t)$ after every map except the last, which has scalar output. Depth $k$ counts only hidden layers, of positive widths; $k=0$ is allowed. Integer-valued means each matrix entry represents an integer (division is exact even for an unreduced encoding). A disagreement is a rational vector $x$ with $N(x)\ne M(x)$, where $M(x)=\max_j x_j$ on $\mathbb R^n$. A polynomial-time refuter must output one such vector on every promised input, in time polynomial in the input code length, with a polynomial independent of $k,n$.
+
+Let $F$ be the same network with **all** biases set to zero. Our additional promise concerns only $F$, not the biased network. On each closed cone $C_i=\{x:x_i\ge x_j\text{ for every }j\}$ there must be a sign $s_i\in\{1,-1\}$ such that $s_iF$ is convex there (the value at a convex combination is at most the same combination of values). The signs need not be supplied. This includes globally convex or globally concave $F$, and permits different signs across cones. No width bound, sign restriction on individual weights, or fixed depth is imposed beyond the original question.
+
+Let $L=k+1$, $w$ the largest dimension including input and output, and $H$ the maximum of 2, the absolute integer weights and the absolute **stored numerators** of the biases. Put $B=(w+1)H$, $T=B^L+1$. With $\mathbf1$ the all-ones vector and $e_j$ the $j$th coordinate unit, test
+\[
+  x=Tz,\qquad z\in S=\{\mathbf1,-\mathbf1\}\cup\{e_j,-e_j:1\le j\le n\}.
+\]
+Return the first disagreement, using exact evaluation. The proof has three ingredients; only the evaluation and scale, not the geometric lower-bound proof below, enter the algorithm.
+
+### 1. Why these directions suffice
+
+Every bias-free network is positively homogeneous: scaling an input by $a\ge0$ scales every value by $a$, by linearity and $\rho(at)=a\rho(t)$. Suppose $F=M$ on $S$. Fix $i$ and set $h(x)=s_i(F(x)-x_i)$ on $C_i$. This is convex and positively homogeneous, hence subadditive by applying convexity at the midpoint and scaling by two. It vanishes on both constant directions, on $e_i$, and on every $-e_j$ for $j\ne i$: at those vectors $i$ attains the maximum. Any $x\in C_i$ decomposes as
+\[
+ x=x_i\mathbf1+\sum_{j\ne i}(x_i-x_j)(-e_j).
+\]
+The first term uses the constant direction of the appropriate sign; all other coefficients are nonnegative. Hence $h(x)\le0$. For $t=x_i-\min_j x_j\ge0$, also $te_i-x\in C_i$, since $t-x_i\ge -x_j$ for $j\ne i$. Now $0=h(te_i)\le h(x)+h(te_i-x)\le h(x)$. Thus $F(x)=x_i$. This includes ties and $t=0$. The cones cover all inputs, so agreement on $S$ implies exact global equality. We next recall **why such equality is impossible**, giving the integer-volume argument so that no complexity/witnessing result is needed as a black box.
+
+### 2. Semantic obstruction (not a search procedure)
+
+Restrict to $d=2^k$ free coordinates, padding the rest by zero. The depth hypothesis gives $d\le n-1$, so the restricted target is $\max(0,x_1,\ldots,x_d)$. It is the support function $h_\Delta(x)=\max_{p\in\Delta}p\cdot x$ of the unit simplex $\Delta=\operatorname{conv}(0,e_1,\ldots,e_d)$ in $\mathbb R^d$.
+
+Here are details of the lattice parity invariant used below. A lattice polytope is the convex hull of finitely many integer points. Faces include the entire polytope; nonempty faces are sets of maximizers of a linear functional, allowing the zero functional. For a face of dimension $a$, measure volume in the coordinates of a basis of the integer lattice in its parallel linear span, multiplying ordinary volume by $a!$; denote this normalized volume by $v$. A point has $v=1$. Such a lattice has an integer basis: induct on ambient dimension using the subgroup of first coordinates, taking one lift of its positive generator if nonzero and adjoining a basis of the kernel in the remaining coordinates. Its rank is the span dimension since integer vertex differences span the space, and rational linear independence of integer vectors is equivalent to real linear independence by elimination. Changes of lattice basis have determinant $\pm1$ by integral invertibility. In these coordinates a lattice simplex has normalized volume the absolute edge determinant. Volumes are integral by decomposing into vertex simplices: choose a vertex, cone to subdivisions of the facets not containing it, recursively; rays from the vertex cover the polytope this way, with overlaps only in lower dimension. A face of a face is a face: add a sufficiently small positive multiple of the second exposing functional to the first (there are only finitely many vertices and strict gaps outside the first face).
+
+Say $P$ has property $E_r$ if every face of dimension at least $r$ has even normalized volume. For $r$ a power of two we use the following rules:
+
+* A Minkowski sum $P+Q=\{p+q:p\in P,q\in Q\}$ preserves $E_r$ when both summands have it.
+* $\operatorname{conv}(P\cup Q)$ has $E_{2r}$ when $P,Q$ have $E_r$.
+* In ambient dimension $d$ a power of two, the **ambient** normalized volume $V=d!\operatorname{vol}_d$ satisfies $V(P+Q)\equiv V(P)+V(Q)\pmod 2$, taking $V=0$ for lower-dimensional polytopes.
+
+For clarity we prove all three rules. Lift each of two polytopes by giving its points heights affine in their coordinates, using an independent affine function for each polytope. For a sum take the sum of the lifted graphs; for a hull take their convex hull. Project the lower faces to the base: these cells cover it with disjoint relative interiors for the maximal cells. Indeed the lowest height over each base point is unique and the bottom is a piecewise affine graph (the lower supporting facet planes bound height from below, with the largest lower bound attained on the bottom over the relative interior; boundary points follow by closure). Work in the base affine hull; if the entire lift is a graph in one affine plane, use it as a single cell. For a bottom plane of slope $u$, minimize height minus $u\cdot x$. The minimizing sets on the two graphs project to faces $A,B'$ of the original polytopes. For a sum the cell is $A+B'$; for a hull it is one face alone if the two minima differ, or $\operatorname{conv}(A\cup B')$ if they tie.
+
+Heights can be chosen so that the two direction spaces in every sum cell are independent, and in every two-sided hull cell affine bases from the two faces together are affinely independent. For the sum, if two candidate spaces share a nonzero vector, equality of the two slopes on that vector is necessary (both must equal $u$ there). Exclude this one proper linear equation on the two height functions for each such pair. For the hull, take affine vertex bases for the two faces, labeled by side. If their union is affinely dependent, fix a nonzero dependence. Heights on the union must satisfy it to lie on one plane, but can be assigned freely on each side's basis, so this too excludes one proper hyperplane. There are finitely many face pairs, and finitely many proper hyperplanes cannot cover a real vector space (the product of their nonzero defining polynomials is not the zero polynomial). No lifts are used computationally.
+
+Write $a=\dim A$, $b=\dim B'$. In a sum cell of dimension $s=a+b$, the normalized volume is
+\[
+ J\binom{s}{a}v(A)v(B'),
+\]
+where $J$ is the absolute determinant of the concatenated lattice bases of the two direction spaces in the cell's lattice coordinates. Indeed the product in basis coordinates maps bijectively to the cell by addition up to translation, with ordinary volume multiplier $J$; the factorials give the binomial coefficient. In a two-sided hull cell the dimension is $s=a+b+1$ and the volume is $J'v(A)v(B')$. Here concatenate the bases and the difference of chosen integer base vertices, one from each side, to form the determinant $J'$. To verify the formula, subdivide each face into vertex simplices and join all pairs. These joins cover with disjoint interiors because the affine independence of the spaces and connecting direction makes the two points and their interpolation parameter unique away from the two end faces. Each simplex determinant factors into the two side determinants and $J'$ (changing the connecting edge by side vectors leaves the determinant unchanged). Both multipliers are integers, also when one face is a point and its basis is empty.
+
+Apply these cell calculations to any face of the sum or hull: exposing it first gives the sum of the two exposed faces, or the hull of the tied faces or just one winning face, by the same extremization without heights. The summand faces inherit $E_r$. Add volumes of the cells of full face dimension. For a sum of dimension $s\ge r$, if $a\ge r$ or $b\ge r$ the summand volume factor is even. Otherwise $a,b<r$, so $r\le s<2r$. In arithmetic modulo two, $(1+X)^s=(1+X^r)(1+X)^{s-r}$ by repeated squaring. Since $s-r=a+b-r<a<r$, the coefficient at $X^a$ is zero. Thus every cell contributes even volume. For a hull of dimension $s\ge2r$, a one-sided full cell is already even, and a two-sided one has $a+b+1\ge2r$, forcing $a\ge r$ or $b\ge r$. This proves the first two rules.
+
+For the third rule, if the sum has dimension less than $d$, both summands do also. Otherwise in its full-dimensional cells, all terms with $0<a<d$ vanish modulo two since $(1+X)^d=1+X^d$ modulo two. A full-dimensional $P$ occurs in exactly one full cell $P+$point: the unique plane slope that exposes its whole graph is its height slope, and the minimizing face on $Q$ is then a point by independence. That cell contributes $V(P)$. If $P$ has smaller dimension no such cell occurs. The same argument counts the point$+Q$ cells, distinct since $d\ge1$. This proves the claimed congruence.
+
+Now represent a scalar function by $h_P-h_Q$. Linear coordinate inputs (including padded zeros) use singleton polytopes, which satisfy $E_1$. Addition of support functions is support of the Minkowski sum by independent maximization. Negation of a represented difference swaps its two sides. Hence an integer linear combination of differences with $E_r$ is another such difference: use repeated addition for absolute integer coefficients and the zero singleton for empty sums. This is an existence argument, not an instruction to expand a binary weight. Rectification sends a pair to $(\operatorname{conv}(P\cup Q),Q)$ because support of the hull is the larger support. The two new sides satisfy $E_{2r}$ (for $Q$, $E_r$ already implies this). Induction through the $k$ hidden layers and the linear output gives $h_P-h_Q$ with $P,Q$ satisfying $E_d$, also for $k=0$. Both ambient volumes are even, including zero in lower dimension.
+
+Equality to $h_\Delta$ would give $h_P=h_{Q+\Delta}$, hence $P=Q+\Delta$: any point outside a compact convex polytope is strictly separated from it by the direction from its nearest point to that exterior point (minimize squared distance along each segment from the nearest point). But $V(\Delta)=1$ by its identity edge matrix. The third rule gives odd volume for $Q+\Delta$, a contradiction. This proves the semantic obstruction for the bias-free network with no shape hypothesis.
+
+### 3. Transfer to actual biases and complexity
+
+Section 6 uses bias domination; here a single coarse bound suffices. At the same input, every layer-$j$ value changes by at most $B^j$ upon deleting biases. The input difference is zero. Given the previous bound $B^{j-1}$, a row differs by at most $wHB^{j-1}+H\le B^j$ since denominators are positive integers and $B^{j-1}\ge1$. Rectification cannot enlarge a difference (it preserves or kills it on either half-line and shortens it across zero); the last layer needs no rectification. By steps 1–2 some $z\in S$ has $F(z)\ne M(z)$. These are integers by the weight condition, so their difference has absolute value at least one. Homogeneity of both functions gives
+\[
+ |N(Tz)-M(Tz)|\ge T|F(z)-M(z)|-B^L\ge1.
+\]
+Thus one of the tests really returns a disagreement for the original rational network.
+
+Let $m$ be the explicit input code length. By §2.3, widths, arity, parameter count and component lengths are at most $m$, and $L\le m$ since every layer has a bias entry. Thus $w+1\le 2^m$, $H\le2^m$, $B\le2^{2m}$, $T\le2^{2m^2+1}$. Every output coordinate is an integer of absolute value at most $T$, with denominator one. The vector of $n\le m$ such pairs has polynomial code length also in the paper's array convention: nesting depth is fixed and each pairing of indices $u,v$ is at most $(u+v+2)^2$.
+
+For computation, multiply values by $D$, the product of the bias denominators; $1\le D\le2^{m^2}$. Start with $DTz$, use integer weights, add the scaled biases, and compare the last result with $DM(Tz)$. Positive $D$ commutes with rectification. Unscaled magnitudes at layer $j$ are at most $B^j T$ including preactivations and partial row sums, by the same row bound starting at $T\ge1$. Scaled magnitudes are therefore at most $DB^L T\le2^{5m^2+1}$. Computing the scale by $L$ multiplications, forming $D$, and exact division, multiplication, addition and comparison on these polynomial-length integers take polynomial time (ordinary digit algorithms suffice). Each evaluation scans the explicit rows once. There are $2n+2$ directions, independent of hidden depth. This is a single polynomial-time algorithm on the stated promise; it need not decide whether the promise holds.
+
+## Limit and exact checks
+
+One cannot simply drop the shape assumption from the finite-direction lemma. For $n=5,k=2$ put $p_i=\rho(x_i)$, $q_j=\rho(-x_j)$ for $j=1,2$ (use $p_i$ for all five indices), and set
+\[
+ G=\sum_i p_i-4\min(p_1,p_2)-\min(q_1,q_2).
+\]
+This is an allowed zero-bias integer network: the next layer copies nonnegative entries and forms the two hinges for $\min(u,v)=u-\rho(u-v)$, then the output takes the indicated combination. The cap permits depth two since $2^2=5-1$. At $\mathbf1$ the result is $5-4=1$, at $-\mathbf1$ it is $-1$, at a positive unit it is $1$, and at a negative unit it is $0$. Yet at $e_1+e_3$ it is $2$ instead of $1$. By homogeneity scaling does not help. This is a limitation of these probes, **not** a counterexample to Open Problem 1.
+
+`check.py` implements the scaled finite test, verifies returned points by independent rational layer evaluation, exhausts small affine and one- and two-hidden-layer families, and exercises a family at increasing depth. It checks the cone identities on a finite grid, small cases of the binomial and volume parity calculations, the scale/size inequalities on the examples, and every claimed value for the five-input limitation from its actual matrices. The infinite parity, cone and complexity arguments above are proofs, not inferences from these checks.
+
+The lattice parity invariant and integer-depth obstruction are prior work: Christian Haase, Christoph Hertrich, and Georg Loho, *Lower Bounds on the Depth of Integral ReLU Neural Networks via Lattice Polytopes*, arXiv:2302.12553 (2023). The new contribution here is the stated shape-promised uniform refuter, not the parity obstruction.

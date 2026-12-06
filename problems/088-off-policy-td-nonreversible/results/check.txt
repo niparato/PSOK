@@ -1,0 +1,4 @@
+Three-state witness: c=1, gamma=418/419, A=0, b=25/3; no projected root.
+n=1: all 1 ordered positive quarter-grid kernel pairs, 3 nonzero features per pair passed.
+n=2: all 81 ordered positive quarter-grid kernel pairs, 15 nonzero features per pair passed.
+n=3: all 729 ordered positive quarter-grid kernel pairs, 63 nonzero features per pair passed.

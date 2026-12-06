@@ -1,0 +1,3 @@
+# First hit of a Fibonacci number
+
+For the first hit of a positive Fibonacci number by cumulative fair die rolls, the expected number of rolls is finite for four sides and infinite for six. Other target sets and numbers of sides are not resolved. See [SOLUTION.md](SOLUTION.md) for the proof and [paper/](paper/) for the paper. Run `py -3.12 check.py` and `py -3.12 indep_check.py` in this directory; their outputs are in [results/](results/). An independent checker and two outside reviews found no gap; one review also found no prior equivalent result in the material searched. No person has reviewed the work.

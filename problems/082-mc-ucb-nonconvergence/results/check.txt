@@ -1,0 +1,5 @@
+Both MDPs: exact policy values, optimal Q tables, revisit and survival checks passed.
+1214 non-OPFF history checks; 112 OPFF correspondence checks passed.
+Positive-return initialization, probability 1/2, and cap/discard distinctions checked.
+2048 certified UCB episode steps (all four initial prefix policies, both visit rules); 3072 no-tie coefficient checks passed.
+All exact checks passed; universal and asymptotic assertions are proved in PROOF.md.

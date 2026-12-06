@@ -1,0 +1,5 @@
+Lower bound: 150 point/die cases, 25 hit cases; 240 labelled departure histories (445 edges).
+Required Black steps: 12 high + 32 other = 44; <=21-turn capacities: 40 / 42.
+Replay: 22 turns, 15 doubles, 7 forced passes; Black 12 high / 32 other steps; hits Black/White 16/1.
+Original paper paths and hit marks match; exhaustive legal-turn enumeration: 1912 cached subproblems.
+Final: Black 15 off, White 15 on bar. All independent checks PASS; minimum = 22 turns.

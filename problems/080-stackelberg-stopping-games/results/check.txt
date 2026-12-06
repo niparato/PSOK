@@ -1,0 +1,3 @@
+Exact checks passed: game data, value bounds, 2853 local action cases,
+threshold integrals, calibration, and both moment tests (216 small profiles).
+Continuum conclusion: the two analytic-gap cases are excluded in PROOF.md.

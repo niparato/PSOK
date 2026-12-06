@@ -1,0 +1,5 @@
+Command (from the problem folder): tectonic paper/main.tex
+Exit status: 0
+Output: paper/main.pdf rebuilt successfully.
+Bibliography processing completed; no bibliography or typesetting warnings in the final build.
+A nonfatal font-configuration diagnostic reported that the default configuration was unavailable; PDF generation completed despite it.

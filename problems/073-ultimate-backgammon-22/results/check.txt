@@ -1,0 +1,3 @@
+All local bounds checked: Black needs 12 high and 32 other steps.
+Packard replay legal: 22 turns, 15 doubles; Black all off, White all on bar.
+Minimum = 22 turns.

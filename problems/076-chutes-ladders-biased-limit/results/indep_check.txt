@@ -1,0 +1,8 @@
+Paper board: 19 jumps, 81 transient states, all 486 face outcomes agree with Listing 2.
+delta=4: psi=31; cycles=[(60,), (73, 77, 81, 85, 89), (78, 82, 86, 90, 94), (97,), (99,)]; all 36 table cells and loop costs PASS.
+  c=13819/26815; limiting mean=40634/865; full zero-system rank=81; derivative agrees.
+  Winning words <= 34 rolls (claimed bound 201); q=1/1000000 error <= 15683/250000000 < 1/100.
+delta=5: psi=16; cycles=[(6, 11), (73, 78, 83, 88), (96,), (97,), (99,)]; all 36 table cells and loop costs PASS.
+  c=77/16; limiting mean=93; full zero-system rank=81; derivative agrees.
+  Winning words <= 16 rolls (claimed bound 201); q=1/1000000 error <= 216679/500000000 < 1/100.
+PASS: every finite claim checked exactly; both claimed coefficients survive.

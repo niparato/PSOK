@@ -1,0 +1,3 @@
+# Counterexamples to convergence of the MC-UCB Q-function to Q*
+
+In a fixed-start non-OPFF MDP, synchronized deterministic tie-breaking keeps an infinitely updated estimate at zero while its optimal Q value is one. This refutes convergence to the full optimal Q table, not necessarily convergence to any limit or convergence of the learned policy. See [SOLUTION.md](SOLUTION.md) for the proof and [paper/](paper/) for the paper. Run `py -3.12 check.py` and `py -3.12 indep_check.py` in this directory; their outputs are in [results/](results/). An independent checker and two outside reviews found no gap; one review also found no prior equivalent result in the material searched. No person has reviewed the work.

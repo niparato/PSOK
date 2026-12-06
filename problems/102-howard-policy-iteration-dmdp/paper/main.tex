@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb}
+\title{Fixed Discount and Polynomial Integer Rewards}
+\author{PSOK contributors}
+\begin{document}
+\maketitle
+\begin{abstract}
+For fixed $0<g<1$, integer rewards of magnitude at most $W$ give $O_g(n\log^2((2n+2)16W))$ Howard iterations; polynomially bounded rewards give $O_{g,A,k}(n\log^2(2n))$.
+\end{abstract}
+\section{Introduction}
+The source \cite{source}, Section 5, asks whether its techniques extend to a quadratic lower bound for a constant discount. Hansen \cite{hansen} gives a fixed-discount quadratic lower bound without the polynomial reward restriction. Scherrer \cite{scherrer} gives a general fixed-discount $O_g(m)$ upper bound.
+We consider a directed graph with $n$ vertices and $m$ edges, each vertex having an outgoing edge and integer rewards bounded in absolute value by $W\ge1$. A policy chooses one outgoing edge per vertex; its value is the infinite discounted reward sum. Howard iteration simultaneously chooses a maximizing edge at each vertex and retains an incumbent on ties. Changing updates and the final unchanged test are counted. For polynomial rewards assume $W\le An^k$ for fixed $A,k$. \section{Main result}
+For fixed $0<g<1$, integer rewards of magnitude at most $W$ give $O_g(n\log^2((2n+2)16W))$ Howard iterations; polynomially bounded rewards give $O_{g,A,k}(n\log^2(2n))$.
+\section{Proof}
+The Bellman operator is a $g$-contraction. If $b_s$ is the largest optimal slack on a policy and $E_s$ its maximum value error, then $b_s\le E_s\le b_s/(1-g)$; each greedy step makes $E$ at most $g$ times its previous value. Optimal values have lasso representations. Clearing their denominators expresses each slack by an integer polynomial of degree at most $2n+1$ and height at most $16W$. The gcd-of-prefixes lemma in the solution covers all nonzero evaluations by $O_g(\log(nW))$ intervals, each with logarithmic endpoint ratio $O_g(n\log(nW))$. Counting contractions in each interval proves the bound. This is a proof for arbitrary real $g$, not a numerical extrapolation.
+\section{Computational verification}
+The checker enumerates small graphs and policies, reconstructs lasso values and tests slack polynomials, greedy contraction and the interval bound; these finite tests do not prove the asymptotic theorem. The included checker is \texttt{../check.py}; run it from the parent directory with \texttt{py -3.12 check.py}. Its recorded run, \texttt{../results/check.txt}, was stopped after 30 minutes without completion. The argument does not treat this unfinished run as a successful verification.
+\section{Remarks}
+This is a partial result and the general source question remains open. The outside review found no gap and searched earlier work. No independent checker was supplied. This work has not been peer reviewed by a person. Full definitions, assumptions, proof details, and limitations are in \texttt{../SOLUTION.md}.
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

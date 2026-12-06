@@ -1,0 +1,8 @@
+PASS: 3444 multiset states, 6880 state/roll checks across four rules;
+      all pairs 0..40 (symmetry reduced), exact Bellman minima and policy costs;
+      pooled and strip identities through 200;
+      10923 exhaustive start/string cases through total 10,
+      all-policy path bounds and 43692 legal policy runs, including home strips.
+Diagnostic: at (1,2), standard early-bearoff min=9/4 but max=5/2.
+Scope: r=2; usual early-bearoff correspondence with Sulam is proved in SOLUTION.md,
+       not by executing that package; all-home is a separate extension, not general r.

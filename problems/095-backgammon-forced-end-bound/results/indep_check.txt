@@ -1,0 +1,5 @@
+Local audit: 91 move/hit/bearoff cases; minimum descent 1.
+Exhaustive small games: 107253 valid ordered states (including wins); 601 one-per-side starts, max 9 rolls; 105951 other live starts, max 34 rolls.
+Full-board structural cases: 3564 entry trials, 5796 legal outcomes; stuck/no-new-stuck witnesses and permanent-lock exclusion passed.
+Schedules: position-dependent prefix <= 6; 30855 masks/bar-count pairs; fixed word 51697 rolls.
+PASS: all independent exact checks survived. General 15-checker coverage rests on the reviewed lemmas, not small-game extrapolation.

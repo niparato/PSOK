@@ -1,0 +1,17 @@
+Cube dimension=2, odd diameter=1: max=2
+Cube dimension=3, odd diameter=1: max=2
+Cube dimension=4, odd diameter=1: max=2
+Cube dimension=4, odd diameter=3: max=8
+Paper example (m,n)=(3,5): D = 9/728
+Exact independent check counts:
+  boundary perturbations: 1558
+  candidate formulas: 99
+  compression operations: 66253
+  cube families: 131344
+  rational dice tuples: 3858
+  reflected-pair tuples: 3541
+  single-die symmetrizations: 13009
+  symmetric mixture supports: 61
+  tail inequalities: 3506
+PASS: all finite claims tested survived; no floats or solver imports used.
+The unrestricted result still rests on the mathematical proof, not grid sampling.

@@ -1,0 +1,7 @@
+Universal k>=1024 scalar bounds OK; 9840 histories recomputed.
+k=1024: matrix bounds, unique interior saddle, 1444 strategy pairs, and t=0..32 literal interval updates OK.
+k=1025: matrix bounds, unique interior saddle, 1444 strategy pairs, and t=0..32 literal interval updates OK.
+k=2048: matrix bounds, unique interior saddle, 1444 strategy pairs, and t=0..32 literal interval updates OK.
+k=4096: matrix bounds, unique interior saddle, 1444 strategy pairs, and t=0..32 literal interval updates OK.
+PASS: no contradiction found; universal scalar certificate covers min_{1<=t<=64*k^5} DG >= 1/(1024*k^2).
+Analytic dependencies, rather than a full long-horizon simulation, are explicitly audited in REVIEW.md.

@@ -1,0 +1,12 @@
+binary search: 20 instances, 72 incompatible ordered pairs; 34 columns, exact primal/dual value 1/2
+row predicate: 5472 labels exhaustively matched to mean witnesses
+hard constructions: 5760 support subsets, 1452 heterogeneous alternatives
+point-mass converse: 4584 strict alternatives, 162 intermediate ties
+two-arm T for D=3/8: [2894156513/100000000, 2894156514/100000000]; integer optimum at chosen confidence = 96
+two-arm T for D=3/16: [11427704855/100000000, 11427704856/100000000]; integer optimum at chosen confidence = 320
+pilot/verification: 816 conditional wrong-answer cases plus all path probabilities
+coding: 21 evaluation laws, 214 exhaustive event simulations; all repairs exact
+adaptivity/couplings: 27744 depth-two comparisons with early stopping
+horizons, truncation, clipping, risk/cost reserves: 72 parameter tuples
+PASS: 193814 exact checks; no finite counterexample found.
+Scope: these checks do not enumerate the precision-index matrices (5), or prove universal/limiting assertions; see REVIEW.md for the analytic audit.

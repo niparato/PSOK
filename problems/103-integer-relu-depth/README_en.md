@@ -1,0 +1,17 @@
+# Uniform refutation for shape-promised integer ReLU networks
+
+## Question
+
+Dimitrios Myrisiotis, A Witnessing Duality for ReLU Network Depth, arXiv:2610.38281v2, Section 1.5, Open Problem 1. See the exact quotation in [SOLUTION.md](SOLUTION.md).
+
+## Answer and method
+
+For the source problem with $n\ge3$ and $k\le\lfloor\log_2(n-1)\rfloor$, a uniform polynomial-time refuter makes at most $2n+2$ evaluations when the zero-bias function is convex or concave separately on every coordinate-maximum cone. The integer-depth obstruction and lattice-polytope parity method are due to Haase, Hertrich and Loho; the source asks for a uniform search algorithm. See the detailed argument in [SOLUTION.md](SOLUTION.md) and the short paper in [paper/](paper/).
+
+## Reproduction and checks
+
+Run `py -3.12 check.py` from this folder. The recorded run was stopped at 30 minutes and did not complete: [results](results/check.txt). The outside review found no gap and searched earlier work. No independent checker was supplied.
+
+## Limitations
+
+This is a partial result, not a resolution of the full source question. It has not been peer reviewed by a person.

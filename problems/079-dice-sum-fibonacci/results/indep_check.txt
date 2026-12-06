@@ -1,0 +1,7 @@
+PASS: 18 composition enumerations; both seed tables; one-target bounds through distance 610.
+PASS: 63737 exhaustive stopped words at all Fibonacci cutoffs <=21, agreeing with forward flow and the paper's backward equations.
+PASS: exact survival and every crossing overshoot for k=8..14; iterated survival bounds through F_15=610.
+PASS: surviving six-sided prefix, all rational constants, Fibonacci growth bases (and 101 instances), and both quoted decimal roundings.
+Four-sided mean upper bound: 6761/5; upper ratio: 507/512.
+Six-sided mean lower bound: (21/6^5)*(56/55)^j, unbounded as j grows.
+ALL CHECKS PASSED. Infinite-window and expectation arguments still require the mathematical proof, reviewed separately in REVIEW.md.

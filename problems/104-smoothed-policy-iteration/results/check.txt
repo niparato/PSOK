@@ -1,0 +1,1 @@
+Exact small-game checks passed: 3120 runs, 2406 pivots, 2054 table changes, 34272 conditional tests, 2812 exceptional steps tested, 204 nested calls checked

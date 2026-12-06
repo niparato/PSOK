@@ -1,0 +1,7 @@
+D=10: targets 1..5120, no reversal through center 1939; tail certified.
+D=2: targets 1..512, all horizons. Transition moments and coarse signs checked.
+Caps 1..70: targets 1..256, no reversals; largest tail index 107.
+Larger caps dominated on this interval. Direct throw laws, old peak table,
+token inequalities and one-die hitting-time checks passed.
+
+exit code 0

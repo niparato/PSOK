@@ -1,0 +1,6 @@
+PASS: original finite suite: 82 games, both algorithms, 9 starts, 3 steps (4428 steps).
+PASS: extended rational, rectangular, 1-action, 3x3, degenerate, constant and scaled games;
+      two stepsizes, unequal-mass comparators and independent off-path histories.
+COUNTS: cell_vertices=539, checks=592020, comparators=29410, games=93, off_path_steps=44, projections=26060, trajectory_steps=6276, updates=5882
+PASS: all finite checks survived. No claim of exhaustive real-game/time coverage,
+      exact minimization over comparator metrics, or a result for alternating PRM+.

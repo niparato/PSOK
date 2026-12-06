@@ -1,0 +1,274 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{hyperref}
+\usepackage{longtable,booktabs,array,calc}
+\usepackage{graphicx}
+\usepackage{geometry}
+\geometry{margin=1in}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\title{Two checkers and one two-faced die}
+\author{PSOK contributors}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For two checkers and a fair two-faced die, we give exact optimal
+expected lifetimes under both early-bearoff and all-home rules. For early bearoff the value is $2s/3+2(1-(-1/2)^s)/9$ plus $2^{-s/2}$ if both distances are odd, where $s=m+n$.
+\end{abstract}
+\section{Introduction}\label{introduction}
+
+Ekhad and Zeilberger \cite{source} ask for an exact expected duration of optimal bearoff solitaire for two checkers and a fair $r$-faced die, and give $2(m+n)/(r+1)$ as a leading asymptotic. Although the article does not print the recurrences, the public accompanying source Sulam \cite{sulam} fixes the early-removal rules and minimizes the expected duration. We settle its explicitly mentioned $r=2$ case for all nonnegative distances, and prove an additional all-home theorem. We do not settle the general-$r$ request.
+
+\section{Main result}\label{main-result}
+
+Put $s=m+n$ and $G(s)=2s/3+2(1-(-1/2)^s)/9$. Under the early-bearoff rules defined below, the value is $G(s)+2^{-s/2}$ if $m,n$ are both odd and $G(s)$ otherwise. Under the all-home rule this changes only when $\{m,n\}=\{1,b\}$ with $b\ge4$, where the correction is $1/6+(1/3)(-1/2)^{b-1}$.
+
+\section{Proof}\label{proof}
+
+Source: Shalosh B. Ekhad and Doron Zeilberger, How to Play Backgammon
+(if you must) and how to Research it (if you have time), The Personal
+Journal of Shalosh B. Ekhad and Doron Zeilberger, November 15, 2005.
+The official article page is
+\url{https://sites.math.rutgers.edu/~zeilberg/mamarim/mamarimhtml/sheshbesh.html};
+the distributed PDF is
+\url{https://sites.math.rutgers.edu/~zeilberg/mamarim/mamarimPDF/sheshbesh.pdf}.
+
+\textbf{Question.} Ekhad and Zeilberger, \emph{How to Play Backgammon
+(if you must) and how to Research it (if you have time)}, p.~2,
+unnumbered discussion of Bearoff Solitaire (no section or conjecture
+number). Verbatim from the supplied source text:
+
+\begin{quote}
+It should be possible to guess a closed form expression (in some sense,
+using an appropriate ansatz ) for quantities like f (r;m,n ) := the
+expected life of a Bearoﬀ Solitaire with one fair r-faced die, where one
+checker is m points and the other is n points away from the end, and
+then a posteriori prove the conjecture by plugging-in into the obvious
+recurrence. Of course, asymptotically it is easy: 2(m +n)/(r +1) (why?),
+but we want the exact answer. The recurrence, even for f (2;m,n ), is
+not so easy to handle since it involves max in addition to the usual
+four arithmetical operations. This is not a problem for number crunching
+but is a big pain for symbol crunching .
+\end{quote}
+
+\textbf{Result (partial for general \(r\)).} With early bearoff, for all
+nonnegative integers \(m,n\) and \(s=m+n\), the exact value is
+
+\[
+f(2;m,n)=\underbrace{\frac{2s}{3}+\frac{2}{9}\bigl(1-(-1/2)^s\bigr)}_{G(s)}+
+ \begin{cases}2^{-s/2},&m,n\text{ both odd},\\0,&\text{otherwise};\end{cases}
+\]
+
+with the all-home restriction the same answer holds except at
+\(\{m,n\}=\{1,b\}\) with \(b\ge4\), where the term added to \(G(s)\) is
+\(1/6+(1/3)(-1/2)^{b-1}\) instead.
+
+\textbf{Scope and rules.} The two integers are distances from off, not
+multiplicities of checkers. We minimize the expected number of
+independent fair rolls until both distances are zero. After seeing the
+roll one moves one live checker toward off; a roll cannot be split. A
+full move of size \(k\) from \(d\ge k\) leaves \(d-k\). An oversized
+bearoff takes the checker to zero. Under the usual oversize convention
+it is allowed from a furthest checker if all live distances are less
+than \(k\). In the all-home game, no removal (exact or oversized) is
+allowed while a checker is outside home, which for the two-faced die
+consists of points 1 and 2. There are no opponents, blocks or passes.
+Every nonterminal roll reduces the total by at least one, so all
+lifetimes are finite. The formula with early bearoff also holds if
+\emph{any} oversize is allowed: the lower bound below allows this and
+the attaining policy does not need it.
+
+The paper introduces \texttt{BearoffOneDie} in the bearoff stage on p.~1
+and immediately before the question describes \texttt{Sulam} as allowing
+bearoff ``without waiting for all the pieces to be at home.'' The article
+does not print the recurrences, but the accompanying source is public.
+The rest of p.~2 raises a different question about \(m\) and \(n\)
+\textbf{checkers} at points 1 and 2, then ends; it contains no solution or appendix.
+
+\subsection{Exact correspondence with Sulam}
+
+Let $L(m,n)$ be the sorted list of positive entries of $(m,n)$, retaining
+duplicates. For a nonempty sorted list $L$ and face $k$, the procedure
+\texttt{Moves(L,k)} in Sulam \cite{sulam} first tests whether some distance
+is at least $k$. If so, it enumerates every choice of such a checker,
+subtracting $k$ and deleting a zero entry. A shorter checker cannot be
+removed in this branch. Otherwise it deletes one largest entry, the
+usual oversized bearoff. There is no home test before either exact or
+oversized removal. These are exactly our early-bearoff, usual-oversize
+successor multisets. Sorting and deleting zeros only forget labels:
+every legal labelled move gives one such multiset and each listed
+multiset is realized by a legal move.
+
+Write $M_k(L)$ for this successor set. The procedure
+\texttt{BestMove(L,r,k)} evaluates \texttt{EL} on these successors and
+keeps the smaller value (\texttt{if muam<shi then}), retaining ties.
+The procedure \texttt{EL} returns zero for the empty list; otherwise it
+averages the selected continuation values over the die faces and adds
+one. Thus the source and our model both obey
+\[
+ V([])=0,\qquad
+ V(L)=1+\frac12\sum_{k=1}^2\min_{Q\in M_k(L)}V(Q).
+\]
+Each successor has strictly smaller total distance. Induction on that
+total, with the empty list as base, proves
+\[
+ f_{\rm early}(2;m,n)=\operatorname{EL}(L(m,n),2)
+\]
+for all nonnegative $m,n$. This is a source-semantics proof, not an
+extrapolation from finite checks or a claim to have executed the package.
+
+The printed question says \texttt{max}, while the source implements
+minimization. The objectives differ: at $(1,2)$ with early bearoff and
+usual oversize, the maximum is $5/2$ and the minimum is $9/4$.
+We solve the implemented minimization and do not claim that the authors
+issued a correction to the printed word.
+
+The all-home theorem is an additional result. It is not identified with
+\texttt{BearoffOneDie} \cite{bearoff}, which inputs a vector of checker
+counts at home points and uses its length as the number of die faces.
+Our all-home game instead has two die faces and arbitrary starting distances.
+
+\subsection{Pooling the distances}\label{pooling-the-distances}
+
+Fix a starting position and use the same infinite roll sequence for
+every comparison. Let \(T_s\) be the first time the cumulative sum of
+rolls reaches or exceeds \(s\), with \(T_0=0\). This is the life of a
+single pooled distance \(s\). Its mean \(G\) has \(G(0)=0\), \(G(1)=1\),
+and, by conditioning on the first roll, \(G(s)=1+[G(s-1)+G(s-2)]/2\) for
+\(s\ge2\). To verify the displayed closed form, the linear term \(2s/3\)
+is one more than the average of its two predecessors, and the constant
+and exponential terms equal the averages of theirs (since
+\(2(-1/2)^2=(-1/2)+1\)). The values at zero and one agree, so induction
+proves the formula.
+
+Every two-checker life is at least \(T_s\) on every sequence: no move
+uses more distance than was rolled. If \(m,n\) are both odd, let \(E\)
+be the event that the first \(s/2\) rolls are all twos. On \(E\),
+\(T_s=s/2\), but even to finish a checker of odd distance \(d\) requires
+at least \((d+1)/2\) separate rolls of size at most two. Adding for the
+two checkers gives at least \(s/2+1\) rolls. Thus every policy costs at
+least \(T_s+\mathbf1_E\) in this case. Independence gives
+\(\Pr(E)=2^{-s/2}\). For the other parity cases take \(E\) empty.
+
+\subsection{Attaining the bound}\label{attaining-the-bound}
+
+Use the following policy until finished:
+
+\begin{itemize}
+\tightlist
+\item
+  On a two, move a furthest checker.
+\item
+  On a one, if exactly one distance is odd, move that checker; otherwise
+  move a furthest checker.
+\end{itemize}
+
+Ties can be resolved either way. With early bearoff these moves are
+always legal: the selected distance is positive, and if a two
+overshoots, no full move exists. A two uses its full distance unless the
+furthest checker is at one. If there is just one such checker left, that
+roll finishes the pooled and actual games together. The only possible
+loss of distance \emph{before} finishing is therefore a two from
+\((1,1)\).
+
+Once the distances are not both odd, they cannot become both odd under
+this policy. Indeed, from two evens a one makes just one odd, and from
+mixed parity it makes the odd even. A full two preserves both parities,
+and a short two in a state not both odd ends the game. From two odds, a
+one makes them mixed. It follows that the exceptional roll from
+\((1,1)\) can occur only when starting at two odds and rolling nothing
+but twos up to and including that roll. Conversely, starting at two
+odds, every two preserves two positive odd distances and reduces the
+total by two as long as the total exceeds two (the larger odd is then at
+least three). Hence precisely \(s/2-1\) such rolls reach \((1,1)\), and
+one more two is the exceptional roll. This identifies its occurrence
+exactly with \(E\), including when the start is \((1,1)\).
+
+Off \(E\) every roll before the final one is used in full, and the final
+one reaches or exceeds the remaining total, so life equals \(T_s\) (also
+true for \(s=0\)). On \(E\) the exceptional roll leaves one checker at
+one when the pooled game ends; exactly one further roll suffices. This
+proves equality path by path in the lower bound, hence the stated mean
+and optimality. In particular no search over policies is needed in the
+formula.
+
+\subsection{If all checkers must be home before
+removal}\label{if-all-checkers-must-be-home-before-removal}
+
+Call the positions with distances \(1,b\) in either order, \(b\ge4\),
+the strip. Outside the strip the same policy stays outside and obeys the
+restriction. Here are the details. With a zero distance it only plays
+the live checker, which cannot be removed from outside home in one roll,
+and it never creates a second live checker. With two live checkers and
+largest distance at most three, neither distance can grow to four. A
+removal while the largest is three would have to move the \emph{smaller}
+checker; the policy on two moves the largest, and on one it cannot
+select a one in preference to a three (they are both odd). With largest
+distance at least four and both checkers live outside the strip, the
+smaller is at least two. A two moves the largest and leaves it at least
+two. A one could produce a one only by moving a two, but against a
+distance at least four this two is neither the unique odd nor a furthest
+checker. Thus no removal or entry into the strip occurs in this last
+case. These facts cover every nonterminal position outside the strip.
+The policy therefore still attains the same lower bound there.
+
+Write \(D_b=f_{\rm home}(2;1,b)-G(b+1)\) for \(b\ge1\). From outside the
+strip we already know \(D_1=1/2\), \(D_2=0\) and \(D_3=1/4\). For
+\(b\ge4\) the checker at one cannot move without being removed, so
+either die face must move the checker at \(b\). Conditioning and
+subtracting the pooled recurrence gives \(D_b=(D_{b-1}+D_{b-2})/2\). The
+expression \(1/6+(1/3)(-1/2)^{b-1}\) gives exactly the three listed
+initial values, and its constant and exponential parts each obey this
+averaging recurrence. Induction gives the claimed strip correction and
+completes the all-home case.
+
+\textbf{Exact checks.} \texttt{check.py} computes optimal means
+independently by enumerating legal successors for both rolls and
+averaging their minima for every pair of distances from 0 through 40. It
+checks the formula with and without the home restriction, under both
+oversize conventions, and checks the proposed policy's continuation cost
+(forced moves on the restricted strip). It also tests the pooled
+recurrence, the strip recurrence and initial values, and exhausts roll
+strings for totals through 8 to compare the actual stopping times with
+the pathwise bounds in the cases where equality is claimed. These are
+checks of the proof, not extrapolations used in it.
+
+\section{Computational verification}\label{computational-verification}
+
+The included checker exhausts precisely the finite cases described in
+the proof, not the underlying infinite problem. Run
+\texttt{py\ -3.12\ check.py} from the parent directory. The independent
+checker can be run as \texttt{py\ -3.12\ indep\_check.py}. Output files
+are in \texttt{../results/}.
+
+\section{Remarks}\label{remarks}
+
+The independent checker also passes: it checks 861 symmetry-reduced
+states per setting (3,444 across four rule settings), 6,880 state/roll
+pairs, scalar identities through 200, 10,923 exhaustive start/string
+cases through total distance 10 and 43,692 legal policy runs. These
+computations supplement the proof; the all-state source correspondence
+follows from the recurrence and induction above.
+
+The round-2 review compared Zeilberger's 2013 course materials
+\cite{lectures}. The February 21 variables count checkers at the two
+home points, not the distances of two checkers. The February 25 material
+gives dynamic programming for optimal expected duration at more general
+configurations, not the closed form proved here. The review also
+compared Ross--Benjamin--Munson, \emph{Estimating Winning Probabilities
+in Backgammon Races} \cite{races}, on ordinary races, single-checker
+approximations and winning probabilities rather than this two-faced-die,
+two-checker formula. No matching formula was found in those comparisons
+or in the review's searches of the article, author/program lists and
+related literature. This reports a bounded search, not a proof of
+priority or of the absence of earlier results.
+
+The review accepted the mathematical proof and classified the resolution
+as partial: all nonnegative distances are solved for the explicitly
+mentioned $r=2$ case, but the general-$r$ request is not settled here.
+The all-home result remains an explicitly defined extension. No person
+has peer reviewed this work.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

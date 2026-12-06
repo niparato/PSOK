@@ -1,0 +1,7 @@
+At 99/100: no strict triangle through maximum length nine.
+Strict cycle certified on the full interval and its reflection.
+All length-at-most-eight races checked up to profile identity; 1 inconclusive pair(s) kept in both directions; no possible triangle.
+At 99/100: maximum length 120 suffices (as also at 1/100).
+Grid strict-win lower bound (millionths): 500339
+Grid strict-win lower bound (millionths): 500627
+Grid strict-win lower bound (millionths): 500426

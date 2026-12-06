@@ -1,0 +1,3 @@
+n=2: 3 digraphs, 9 tables per graph, both tie rules: OK
+n=3: 63 digraphs, 125 tables per graph, both tie rules: OK
+Exact MPC returns, order extraction, and feedback-arc thresholds verified.

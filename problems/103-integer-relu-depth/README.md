@@ -1,0 +1,31 @@
+# 整数重み ReLU 網の条件付き一様反証
+
+## 問い
+
+Dimitrios Myrisiotis, A Witnessing Duality for ReLU Network Depth（arXiv:2610.38281v2）、第1.5節、Open Problem 1の原文です。
+
+> **Open Problem 1 (Uniform refutation at logarithmic integer depth).** Is there one polynomial-time refuter that, for every $n\ge 3$, returns a polynomial-length rational disagreement for every rational network with integer-valued nonbias weights, arbitrary rational biases, and at most $\lfloor\log_2(n-1)\rfloor$ hidden layers?
+
+## 答え
+
+バイアスをすべてゼロにした関数が、各座標最大錐でそれぞれ凸または凹なら、一つの多項式時間算法が高々 $2n+2$ 回の評価で不一致点を返します。一般の網については未解決です。
+
+## 方法
+
+全1ベクトルとその逆、および各単位ベクトルとその逆を拡大して調べます。錐上の凸性または凹性と整数重みの深さ下界から、少なくとも一つが不一致になると示します。 詳しい条件と証明は [SOLUTION.md](SOLUTION.md) に記載しました。
+
+## 再現のしかた
+
+このフォルダで次を実行します。ただし、下記の実行では30分で停止しました。
+
+```text
+py -3.12 check.py
+```
+
+## 確かめ
+
+外部レビューは証明に穴を見つけず、先行研究も調べました。 同梱の検査は30分を超えたため停止しており、完了を確認できていません。[実行記録](results/check.txt) を参照してください。独立検算器は提供されていません。
+
+## 限界
+
+凸か凹かの条件を外した一般の問題は解決していません。この有限個の方向だけでは不十分な5変数の例があります。 人による査読は受けていません。

@@ -1,0 +1,5 @@
+PASS: exact constants C(0)=619523, C(1)=2730243, Cprime(1)=160.
+PASS: 13 MDPs, 28 deterministic initial states; 4274 terminal rational-step trajectories: mixing, roots, every centered increment, exact recursion, and moment induction.
+PASS: 65193 terminal trajectories with rational enclosures of the actual T=9 paper schedule: moment bounds and last-iterate inequality (2).
+PASS: gamma=1 undefined-target caveat reproduced; unique-root gamma=1 cases tested.
+LIMIT: these finite tests do not prove the all-horizons/all-dimensions analytic claim; T=9 satisfies (1), not the original theorem's much larger horizon threshold.

@@ -1,0 +1,7 @@
+finite two-arm search (instances, incompatible ordered pairs): (20, 72)
+finite matrix certificates, row labels, decoder/repair and horizon: passed
+hard laws: all 5760 support subsets checked
+point masses: 1614 admissible strict alternatives checked
+interval certificates: 4032 wrong-output cases checked
+two-arm design: 130 split tests plus midpoint lower bounds
+confidence, scaling, and fallback arithmetic: passed (all exact)

@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb}
+\title{Exponent Bounds for Greedy Two-Choice Linear Probing}
+\author{PSOK contributors}
+\begin{document}
+\maketitle
+\begin{abstract}
+In the regime $\epsilon^{-1}=n^{o(1)}$, the infimum of exponents admissible in the source theorem lies in $[1/10,2/3]$. Expected insertion cost is between $\epsilon^{-11/10}/2048$ and $32\epsilon^{-5/3}$; fixed absent-key queries cost at least $\epsilon^{-1/10}/32768$, while fixed queries cost at most $4+36\epsilon^{-2/3}$.
+\end{abstract}
+\section{Introduction}
+The source \cite{source}, Section 1 following Theorem 1.1, asks for the precise exponent and conjectures that it exceeds $1/2$. The result below addresses only the restricted case described here. The source theorem proves non-explicit polynomial improvements. Its exponent is not stated as a unique exact power law.
+The table has $n$ cyclic slots and $m=\epsilon n$ free slots after inserting distinct keys, each with two independent uniform hashes. Greedy insertion compares the distances to the next free slot, uses the nearer one and breaks ties by candidate order. A run consists of occupied slots followed by a free slot. Query bounds concern a fixed key, not a key chosen after seeing the table; the lower query bound concerns an absent key. Limits require sufficiently large $n$ and $\epsilon^{-1}=n^{o(1)}$. \section{Main result}
+In the regime $\epsilon^{-1}=n^{o(1)}$, the infimum of exponents admissible in the source theorem lies in $[1/10,2/3]$. Expected insertion cost is between $\epsilon^{-11/10}/2048$ and $32\epsilon^{-5/3}$; fixed absent-key queries cost at least $\epsilon^{-1/10}/32768$, while fixed queries cost at most $4+36\epsilon^{-2/3}$.
+\section{Proof}
+Condition on the bag of run lengths. Size-biased candidates of lengths $s\le t$ select the longer with probability $s/(2t)$, and the successor is uniformly distributed among the other runs. For $N=n^{-1}\sum\sqrt{s}$ an inverse-root drift inequality with constant $11/20$ gives $\mathbb EN\le2\epsilon^{11/20}$, yielding the insertion lower bound. For $F=n^{-1}\sum s^{3/2}$ a second drift inequality with constant $5/6$, together with a fourth-moment error bound, gives $\mathbb EF^2\le2\epsilon^{-5/3}$, leading to the upper bounds. The two inequalities are certified on every one of $131328$ cells: symmetry and homogeneity normalize the largest root to 512, monotonic endpoint bounds and integer square roots cover each whole cell, not merely its vertices. The displacement potential gives the absent-query lower bound after discarding runs with ambiguous hashes. An effective-hash sorted insertion preserves correct searches; its scans are bounded by those in the ideal fixed-hash model, and the original-hash displacement is invariant under reordering. The exact inequalities and all finite-size conditions are in the solution.
+\section{Computational verification}
+The checker is intended to exhaust both 131328-cell integer certificates and small occupancy and fixed-hash ordering states. Its ordering test does not test the effective-hash correction. The included checker is \texttt{../check.py}; run it from the parent directory with \texttt{py -3.12 check.py}. Its recorded run, \texttt{../results/check.txt}, was stopped after 30 minutes without completion. The argument does not treat this unfinished run as a successful verification.
+\section{Remarks}
+This is a partial result and the general source question remains open. The outside review identified a fixable gap in the ambiguous-hash implementation and searched earlier work; the solution adds the effective-hash ordering and comparison. No independent checker was supplied. This work has not been peer reviewed by a person. Full definitions, assumptions, proof details, and limitations are in \texttt{../SOLUTION.md}.
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

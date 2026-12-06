@@ -1,0 +1,36 @@
+Rule controls: 9 passed.
+Munitz first diagram: rank (4,20), final blot counts {13}.
+Pass bound: verified for both targets and all six dice.
+target=14, last die=1: 0 states
+target=14, last die=2: 0 states
+target=14, last die=3: 0 states
+target=14, last die=4: 0 states
+target=14, last die=5: 3104 states
+  roll=(5, 1), length=1: testing 3104 starts
+  roll=(5, 1), length=2: testing 37017 starts
+  roll=(5, 2), length=1: testing 3104 starts
+  roll=(5, 2), length=2: testing 30911 starts
+  roll=(5, 3), length=1: testing 3104 starts
+  roll=(5, 3), length=2: testing 24805 starts
+  roll=(5, 4), length=1: testing 3104 starts
+  roll=(5, 4), length=2: testing 18699 starts
+  roll=(5, 5, 5, 5), length=1: testing 3104 starts
+  double suffix 2: 14676 reverse states, 8 universally good
+  roll=(5, 5, 5, 5), length=2: testing 8 starts
+  double suffix 3: 24 reverse states, 8 universally good
+  roll=(5, 5, 5, 5), length=3: testing 8 starts
+  double suffix 4: 16 reverse states, 0 universally good
+  roll=(5, 5, 5, 5), length=4: testing 0 starts
+  roll=(5, 6), length=1: testing 3104 starts
+  roll=(5, 6), length=2: testing 17772 starts
+target=14, last die=6: 0 states
+Last-step row for 14: [0, 0, 0, 0, 3104, 0]
+target=15, last die=1: 0 states
+target=15, last die=2: 0 states
+target=15, last die=3: 0 states
+target=15, last die=4: 0 states
+target=15, last die=5: 0 states
+target=15, last die=6: 0 states
+Last-step row for 15: [0, 0, 0, 0, 0, 0]
+PASS: 147844 candidate-start/roll/length tests; no forcing witness.
+Both 14 and 15 are excluded, including prior bearoff and partial rolls.

@@ -1,0 +1,24 @@
+n=1 AB: states=7, labels=4, markings=16, Bob strategies=4
+  winning histogram by number of marks: [0, 0, 4, 4, 1]
+n=1 Ab: states=7, labels=4, markings=16, Bob strategies=4
+  winning histogram by number of marks: [0, 0, 4, 4, 1]
+n=1 aB: states=7, labels=4, markings=16, Bob strategies=4
+  winning histogram by number of marks: [0, 0, 4, 4, 1]
+n=1 ab: states=7, labels=4, markings=16, Bob strategies=4
+  winning histogram by number of marks: [0, 0, 4, 4, 1]
+n=2 AB: states=31, labels=16, markings=65536, Bob strategies=1024
+  winning histogram by number of marks: [0, 0, 0, 0, 64, 640, 2656, 6176, 9284, 9760, 7488, 4272, 1812, 560, 120, 16, 1]
+n=2 Ab: states=27, labels=12, markings=4096, Bob strategies=1024
+  winning histogram by number of marks: [0, 0, 0, 0, 49, 252, 534, 624, 455, 216, 66, 12, 1]
+n=2 aB: states=25, labels=12, markings=4096, Bob strategies=256
+  winning histogram by number of marks: [0, 0, 0, 16, 152, 460, 738, 736, 488, 220, 66, 12, 1]
+n=2 ab: states=22, labels=9, markings=512, Bob strategies=256
+  winning histogram by number of marks: [0, 0, 0, 17, 69, 104, 81, 36, 9, 1]
+P_ab(2,p) - P_aB(2,p), ascending power coefficients: [0, 0, 0, 1, -41, 194, -415, 510, -395, 199, -64, 12, -1]
+Exact nonnegative Bernstein certificates verify the bound on [0,1].
+P_AB(2,1/1000) = 63871840735299617550257115552111984001/1000000000000000000000000000000000000000000000000
+P_Ab(2,1/1000) = 48860141967955031997996001/1000000000000000000000000000000000000
+P_aB(2,1/1000) = 16007820429472401800063988001/1000000000000000000000000000000000000
+P_ab(2,1/1000) = 16967014014982006999/1000000000000000000000000000
+Exact reversal: 959193585509605198936011999/1000000000000000000000000000000000000 >= 403/1000000000000 > 0.
+PASS: all 74,304 markings, all state strategies, triple cases, and exact interval/numerical bounds checked.

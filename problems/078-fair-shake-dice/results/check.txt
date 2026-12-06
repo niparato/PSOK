@@ -1,0 +1,4 @@
+Cube bound: checked 131344 family/bound combinations.
+Supporting inequality and pattern formulas: checked 1686 pair tuples.
+Direct D, equality and symmetrization: checked 3858 rational dice tuples.
+All exact checks passed.

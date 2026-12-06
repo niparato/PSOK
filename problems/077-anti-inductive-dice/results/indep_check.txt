@@ -1,0 +1,8 @@
+PASS: rational/exponential comparisons, multinomial offsets, Fourier and cutoff constants
+PASS: return/margin generating-series identity through degree 24
+PASS: scale realization, moments/span, and nonvacuous two-sided tie removal
+PASS: brute-force ordered rolls 1..3 for 48 initially winning balanced small dice
+PASS: planar moments/Gaussian polynomial and 626 slope/equality cells through 20 rolls
+PASS: lexicographic margins 1..1999; ordered words 1..7: [1, 1, 1, 9, 31, 313, 1121]
+SURVIVES: all independent exact finite checks passed; infinite arguments reviewed in REVIEW.md.
+Elapsed whole seconds: 62

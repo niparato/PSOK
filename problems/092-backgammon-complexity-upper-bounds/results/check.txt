@@ -1,0 +1,7 @@
+Exact four-use switch search, ordered witnesses on n=12..15: [0, 0, 0, 111]
+Finite controller products, periodic switch queries and period recovery passed.
+Exhaustively checked adversarial arenas: 2401
+One-checker boards with side to move: 366; sure-winning (including targets): 62; max winning rank: 1.
+State bounds, minimax distances, forced capture cycle, and winning exit passed.
+
+exit code 0

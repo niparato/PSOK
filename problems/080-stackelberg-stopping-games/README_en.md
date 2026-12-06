@@ -1,0 +1,3 @@
+# Nonexistence of a randomized feedback equilibrium
+
+A discounted stopping game on a Polish space with bounded rewards and bounded transition densities has no randomized feedback equilibrium under Definition 3.4. Existence under additional assumptions is not settled. See [SOLUTION.md](SOLUTION.md) for the proof and [paper/](paper/) for the paper. Run `py -3.12 check.py` and `py -3.12 indep_check.py` in this directory; their outputs are in [results/](results/). An independent checker and two outside reviews found no gap; one review also found no prior equivalent result in the material searched. No person has reviewed the work.

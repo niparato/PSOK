@@ -1,0 +1,6 @@
+MDP: 8 exact policy systems; optimal Q=(Fraction(1, 1), Fraction(1, 1), Fraction(0, 1), Fraction(1, 1), Fraction(-1, 1), Fraction(0, 1)); 8191 survival strings; optimal revisit probability=1/2.
+Adversarial support: 112 single-trace sweep checks; 12070 sequence transitions (caps 2..8, depth 4, both rules).
+Certified UCB: 5137 support transitions over 24 episodes, caps 2..6; 3934 absorbed, 1203 truncated; greedy pair-loop override in Algorithm 2.
+Uncapped Algorithm 1: 13 completed support paths through length 12; only omitted geometric tail has mass 1/1024 in the all-g suffix case.
+Exploration: 768 exact inequality instances; infinite-update proof is analytic.
+PASS: all independent finite checks passed; Q(x,b)=0 versus Q*(x,b)=1.

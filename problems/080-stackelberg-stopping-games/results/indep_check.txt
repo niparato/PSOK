@@ -1,0 +1,16 @@
+PASS: independent exact audit; all checks survived.
+  Lebesgue profiles: 216
+  algebra: 12
+  bounds: 5
+  data: 111
+  kernel: 142
+  local: 1405
+  moments: 36
+  profiles: 703
+  rejected local policies: 7936
+  scope: 5
+Verified: six rewards, kernel masses/density bounds, local action cases,
+symbolic threshold integrals and factorizations, both integral identities,
+Bernstein moments, final strict bound, and failure of Theorem 3.33 hypothesis.
+Not a finite-state nonexistence inference: analyticity, Polish/Borel facts,
+and uniqueness from all moments are reviewed mathematically in REVIEW.md.

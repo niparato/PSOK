@@ -1,0 +1,366 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,booktabs,longtable,array,calc}
+\usepackage[hidelinks]{hyperref}
+\usepackage{geometry}
+\geometry{margin=1in}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setlength{\emergencystretch}{3em}
+\title{A counterexample to MC-UCB convergence to optimal Q}
+\author{PSOK contributors}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every positive exploration coefficient there is a fixed-start finite non-OPFF episodic MDP and deterministic initialization and tie-breaking for which an infinitely updated estimate remains $Q(x,b)=0$ although $Q^*(x,b)=1$.
+\end{abstract}
+\section{Introduction}
+The source asks for a non-OPFF counterexample to MC-UCB convergence to the optimal Q function, and states an OPFF convergence theorem. We use its stored-policy episode-then-sweep pseudocode, including its rule on a capped episode. The source is \cite{source}.
+\section{Main result}
+For every $c>0$, in the explicitly specified finite MDP below, initialize all estimates to zero and the policy to $b$, and break ties toward $b$ at both prefix states. Under the fixed-start algorithm, $Q(x,b)=0$ after every episode almost surely, $Q^*(x,b)=1$, and $(x,b)$ is updated infinitely often. The example applies to the capped algorithm with at least three transitions and to the uncapped pseudocode. It is non-OPFF because an optimal policy can revisit a reachable state.
+\section{Proof}
+Algorithms 1 (§2.1) and 2 (§4) generate an episode with a stored policy
+table, then update it in the backward sweep. Counts and UCB decisions
+are \textbf{not} recomputed after each forward transition. At a counted
+visit, the state and pair counts are incremented, the return is appended
+to Returns(s,a), and Q(s,a) becomes that list's mean. Empty lists have
+initial estimate zero. The updated policy maximizes
+
+\[
+I(s,a)=Q(s,a)+c\sqrt{\ln N(s)/N(s,a)},\qquad c>0,                 \tag{1}
+\]
+
+with bonus +infinity for an untried action, as in Appendix A. Here ln is
+the natural logarithm. Algorithm 1 prints C outside the square root,
+whereas the surrounding prose and Algorithm 2 put C inside: (1) covers
+both conventions by c=C and c=sqrt(C), respectively, for \textbf{every
+C\textgreater0}, including the Appendix A--B choice C=2 inside the root.
+The deterministic result also works for any fixed logarithm base greater
+than one, by rescaling c.
+
+Algorithm 1 counts every visit. Algorithm 2 counts first visits to
+\textbf{pairs}, overrides an action greedily if that pair would form a
+loop, and uses a cap. Our main capped setting is M\textgreater=3
+transitions (e.g.~M=4, the number of states including the terminal
+state). We use zero-based transitions t=0,\ldots,T-1, so the loop
+t\textless M allows M transitions. On reaching the cap while
+nonterminal, the backward sweep still runs with G initially zero and
+uses the rewards actually collected; this is the reading of lines 9--19
+of Algorithm 2. Under this reading the argument also covers M=2. It does
+not identify this rule with stopping training permanently or discarding
+capped episodes; those interpretations are discussed separately below.
+
+\subsubsection{Non-OPFF MDP and optimal
+values}\label{non-opff-mdp-and-optimal-values}
+
+Actions are \texttt{b,g}, every episode starts at \texttt{x}, and entry
+into \texttt{end} terminates with no additional reward. Rewards are
+deterministic.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}llrl@{}}
+\toprule\noalign{}
+State & Action & Reward & Next state \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+x & either & 0 & y \\
+y & b & 0 & end \\
+y & g & 1 & z \\
+z & b & -1 & end \\
+z & g & 0 & z or end, each with probability 1/2 \\
+\end{longtable}
+}
+
+The return is the undiscounted reward sum until termination. V\emph{(s)
+is the supremum of its expected value, and Q}(s,a) fixes the first
+action but permits optimal continuation. All policies, even
+history-dependent ones, terminate almost surely: \texttt{x,y} occur at
+most once, and conditional on any history at \texttt{z}, the chance to
+stay there one more transition is at most 1/2. Multiplying conditional
+bounds gives survival for at least j further transitions at most
+2\^{}(-j), for every integer j\textgreater=0. This also gives finite
+expected length. For sequential uncapped training, let F\_n be the event
+that the first n episodes finish. Conditional on their history, on F\_n
+the next episode finishes with probability one. Thus P(F\_n)=1 by
+induction and P(intersection over n of F\_n)=1. All subsequent uncapped
+arguments are on this probability-one event.
+
+At \texttt{z}, rewards are nonpositive and always taking \texttt{g}
+realizes zero, so V\emph{(z)=0, Q}(z,b)=-1, Q\emph{(z,g)=0. At
+\texttt{y}, Q}(y,b)=0 and Q\emph{(y,g)=V}(y)=1. Either action at
+\texttt{x} gives zero reward and moves to \texttt{y}, hence
+
+\[
+Q^*(x,b)=Q^*(x,g)=V^*(x)=1.                                  \tag{2}
+\]
+
+Taking \texttt{g} everywhere is stationary and optimal from every state.
+From \texttt{x} it reaches \texttt{z}, which is revisited with
+probability 1/2 on its next transition. Thus the MDP is not OPFF (OPFF
+means no state is revisited under any optimal policy). The cycle is
+reachable under an optimal policy, not a nonterminating exploration
+trap.
+
+\subsubsection{Synchronization and infinitely many erroneous
+updates}\label{synchronization-and-infinitely-many-erroneous-updates}
+
+Initialize the policy to \texttt{b} at all states and use the same
+deterministic argmax tie rule, favoring \texttt{b}, at \texttt{x,y}.
+Other choices at \texttt{z}, including arbitrary loop overrides, will
+not affect the following argument.
+
+\textbf{Invariant.} At the start of every episode, \texttt{x,y}
+prescribe the same action; their state counts agree; and for each action
+their pair counts, return lists, and Q estimates agree (including empty
+lists with estimate zero).
+
+Initially this holds. Assume it holds before an episode. The first two
+states are \texttt{x,y}, each visited exactly once, regardless of the
+action at \texttt{x}. The prefix is not cut off when M\textgreater=2. No
+loop override acts there. The chosen actions have a common label a. If R
+is the return starting at \texttt{y}, the return at \texttt{x} is also
+R, because the reward at \texttt{x} is zero. There are exactly two
+cases:
+
+\begin{itemize}
+\tightlist
+\item
+  a=b: \texttt{y} terminates with reward zero, so R=0.
+\item
+  a=g: \texttt{y} contributes 1. The suffix at \texttt{z} contributes
+  zero unless \texttt{b} is taken, when it contributes -1 and
+  terminates. Therefore R is 0 or 1, also with truncation and any loop
+  override.
+\end{itemize}
+
+Both sweep rules append this same R once to each prefix pair and
+increment the corresponding counts once. Although \texttt{y} is updated
+first, its local operands in (1) are exactly those subsequently used at
+\texttt{x}. All indices, including infinite ones, agree action by
+action. The common tie rule therefore gives the same next prescription.
+This proves the invariant by induction for every finite training
+history, without assuming independent decisions.
+
+Every sample at (x,b) is consequently zero. It is sampled in episode 1,
+so Q(x,b)=0 after every episode. To prove infinitely many such updates
+for \textbf{arbitrary c\textgreater0}, suppose instead that after some
+episode n\_0 its count is permanently k\textgreater=1. After
+n\textgreater=n\_0 episodes, N(x)=n and N(x,g)=n-k. Choose
+n\textgreater=n\_0 large enough that
+
+\[
+n-k\ge4k,\qquad c^2\ln n>4k.
+\]
+
+Such n exists since c\textgreater0. In particular
+n-k\textgreater=4\textgreater0, so the \texttt{g} estimate is a defined
+sample mean and is at most 1. Put u=c sqrt(ln n/k)\textgreater2. The
+\texttt{b} index is u, while the \texttt{g} index is at most
+
+\[
+1+c\sqrt{\ln n/(n-k)}\le1+u/2<u.
+\]
+
+This forces \texttt{b} in episode n+1, a contradiction. Thus the error
+at this infinitely updated pair is always exactly 1. UCB explores
+\texttt{b} at \texttt{x} but never explores its optimal continuation
+\texttt{g} at \texttt{y} conditional on that upstream choice. This
+proves the asserted failure of convergence to Q*, not necessarily
+failure of convergence to some other table.
+
+\subsubsection{Independent random
+tie-breaking}\label{independent-random-tie-breaking}
+
+The deterministic proof above needs no arithmetic restriction on c.~For
+the following extension take natural logarithms and \textbf{positive
+algebraic c} (hence it includes either coefficient convention with C=1
+or C=2). At each state ties may now be broken independently and
+uniformly, or in fact by any random rule. Initialize \texttt{x,y} to
+\texttt{b} but \textbf{z to g}; this change is permitted by both
+algorithms.
+
+We use the following no-tie fact. If n\textgreater=2, k,l\textgreater=1,
+k+l=n, and q\textgreater0 is rational, then
+
+\[
+c\sqrt{\ln n/k}\ne q+c\sqrt{\ln n/l}.                       \tag{3}
+\]
+
+If k=l the two sides differ by q. Otherwise equality would imply
+
+\[
+\ln n=\frac{q^2}{c^2(1/\sqrt{k}-1/\sqrt{l})^2},               \tag{4}
+\]
+
+an algebraic number. The standard Hermite--Lindemann theorem says that
+the exponential of a nonzero algebraic number is transcendental. Since
+exp(ln n)=n is algebraic and ln n is nonzero, ln n is transcendental, a
+contradiction. This is the only transcendence-theoretic input; we do not
+claim the checker proves this theorem. For nonalgebraic c no
+independent-random-tie conclusion is asserted here; the all-c
+deterministic result is unaffected.
+
+Episode 1 has prefix \texttt{b,b}, return zero, and forces the untried
+\texttt{g} at both prefix states. In uncapped Algorithm 1, episode 2 has
+\texttt{g} throughout the \texttt{z} suffix because the stored policy
+there is still its initial \texttt{g}. It terminates almost surely, with
+prefix return 1. For Algorithm 2 with M\textgreater=3, let E be the
+event that the first \texttt{z,g} transition in episode 2 goes directly
+to \texttt{end}. It has probability 1/2, encounters no loop and yields
+return 1 before any nonterminal truncation. With M=2, episode 2 instead
+necessarily has prefix return 1 by truncation, so E can be the whole
+sample space.
+
+After this positive-return episode, provided the prefix choices have
+remained synchronized, Q(b)=0 and Q(g)=q\textgreater0 at both states: q
+is rational, and its numerator cannot decrease when further returns in
+\{0,1\} are appended. Counts for both actions are positive. Equation (3)
+rules out all subsequent ties at these states. Their equal operands
+therefore force equal prescriptions regardless of independent tie coins,
+maintaining the invariant forever. The infinite-update argument still
+applies. Consequently Algorithm 1 fails to converge to Q* almost surely
+with this initialization, while Algorithm 2 fails with probability at
+least 1/2 for every M\textgreater=3 (and with probability one for M=2
+under the specified sweep rule). Positive failure probability already
+disproves almost sure convergence. No claim is made for all initial
+policies of the non-OPFF example, or for arbitrary nonalgebraic
+coefficients with independent tie-breaking.
+
+\subsubsection{Caps, discarded episodes, and stopping
+training}\label{caps-discarded-episodes-and-stopping-training}
+
+The principal result uses the pseudocode's backward sweep even after a
+cap. In particular M=2 counts no visits to \texttt{z}; nevertheless it
+fully executes \texttt{x,y}, so the claimed prefix error and infinite
+updates hold. It is not an example of exploration of every pair in the
+capped MDP.
+
+For completeness, the \textbf{deterministic-tie} result also holds for a
+variant that discards a nonterminal capped episode without updating,
+provided M\textgreater=3 and training continues. Each attempted episode
+completes with conditional probability at least 1/2: the \texttt{b}
+prefix terminates after two transitions; the \texttt{g} prefix reaches
+\texttt{z} on transition two, where \texttt{b} terminates certainly and
+\texttt{g} terminates with probability 1/2 on transition three. No loop
+override has yet acted at \texttt{z}. The probability of r consecutive
+failed attempts, conditional on any past, is at most 2\^{}(-r). Hence
+after any finite number of accepted episodes another is accepted almost
+surely, and by induction infinitely many are accepted almost surely.
+Discarded episodes do not alter the prefix data or prescriptions. Apply
+the invariant and the infinite-update proof with n counting
+\textbf{accepted} episodes, not attempts. This claim does not include
+M=2: there the first \texttt{g} episode is forever discarded and
+infinite \texttt{b} updates need not occur. If ``terminate the
+algorithm'' in the prose is read as stopping training permanently, there
+is no infinite training sequence to which our infinite-update assertion
+applies; we do not claim otherwise.
+
+\subsubsection{Comparison with the source's Theorem 1: an OPFF
+counterexample}\label{comparison-with-the-sources-theorem-1-an-opff-counterexample}
+
+The state \texttt{z} supplies non-OPFF status, not the synchronization
+mechanism. Delete it entirely and replace \texttt{(y,g)} by reward 1
+followed by \texttt{end}. Now there are just two nonterminal states,
+with transitions \texttt{x\ -\textgreater{}\ y\ -\textgreater{}\ end}
+for every policy, reward zero at \texttt{x}, and rewards 0,1 at
+\texttt{y} for \texttt{b,g}. Every episode has exactly two transitions.
+This MDP is deterministic, OPFF, and has horizon two; its optimal Q
+table is
+
+\[
+(Q^*(x,b),Q^*(x,g),Q^*(y,b),Q^*(y,g))=(1,1,0,1).
+\]
+
+With initial prefix policy \texttt{b,b} and common deterministic
+tie-breaking, the preceding invariant applies for \textbf{every
+c\textgreater0}, now with R=0 for \texttt{b} and R=1 for \texttt{g}. It
+proves Q(x,b)=0 forever and infinitely many updates. Both algorithms
+coincide here, with M\textgreater=2, no repeated pairs, no truncation
+and no override. Thus this is a direct counterexample to the
+\textbf{Q-convergence assertion}, not necessarily the V-convergence
+assertion, of §4 Theorem 1, which states:
+
+\begin{quote}
+Suppose the MDP is OPFF. Then V\_n(s) converges to V\emph{(s) w.p.1, for
+all s in S; Q\_n(s,a) converges to Q}(s,a) w.p.1, for all s in S and a
+in A.
+\end{quote}
+
+(Mathematical notation normalized from the extracted text.) It also
+contradicts the fixed-horizon Q-convergence consequence in the paragraph
+following that proof, p.~9; this consequence is not separately numbered.
+Time-augmentation changes nothing in this example since \texttt{x}
+always occurs at time zero and \texttt{y} at time one. Fixed starts are
+explicitly allowed in §2.1 and both algorithms. The statement imposes
+neither unique optimal actions nor random starts. This contradiction
+cannot be avoided by appealing to the OPFF hypothesis, reachability,
+missed pair exploration, or a cap.
+
+For algebraic c\textgreater0 and ln, the OPFF example is even
+independent of \textbf{all four} choices of initial prefix actions and
+of \textbf{any} subsequent tie rule. To see this, let f be the
+permutation of the two labels sending the initial action at \texttt{x}
+to the initial action at \texttt{y} (identity if they agree, swap if
+they differ). Couple lists under
+\texttt{(x,a)\ \textless{}-\textgreater{}\ (y,f(a))}. Episode 1 updates
+these matched pairs; the other pair at each state is untried, so episode
+2 necessarily takes the other matched pair. Each pair has now been
+sampled once. At \texttt{y}, the means are exactly 0,1, and the
+corresponding means at \texttt{x} are 0,1 under f.~Thereafter all
+matched operands agree and (3), with q=1, makes each maximizer unique,
+preserving this correspondence. All samples at \texttt{(x,f\^{}(-1)(b))}
+are zero, although its optimal value is 1. Both labels are sampled
+infinitely often by the same bounded-mean UCB argument. Thus random
+initialization and independent random tie coins do not repair this OPFF
+example for the stated algebraic coefficients. This does not remove the
+restriction to a fixed \textbf{initial state}.
+
+The precise gap in the paper's induction is on p.~6, immediately before
+(3): it asserts that the downstream returns selected by an upstream pair
+have optimal mean because the downstream state's overall average
+converges and the selected transition occurs infinitely often. An
+infinite adaptively selected subsequence need not have the same limiting
+average. Here the subsequence of visits to \texttt{y} following
+\texttt{(x,b)} consists entirely of action \texttt{b} returns, all zero.
+Both actions at \texttt{x} are truly optimal, so the invalid step
+already occurs in the proof's optimal-action case. Another displayed
+strict-gap assertion later in the source, for every action different
+from a chosen optimal action, also needs care when optimal actions tie;
+the earlier subsequence inference is already invalid without needing
+that later step.
+
+\subsubsection{Exact verification and what is
+analytic}\label{exact-verification-and-what-is-analytic}
+
+\texttt{check.py} uses only integers and fractions. It checks transition
+normalization, all stationary deterministic policies and optimal Q
+values in both MDPs, the optimal self-return probability 1/2, and
+survival strings through length eight. It enumerates capped traces for
+M=2,\ldots,5 and their concatenations through three episodes for both
+visit rules, checks backward returns/counts/estimates and the invariant,
+and verifies the positive-return initialization and the cap/discard
+distinctions. It checks the OPFF correspondence for both label
+permutations, all four initial policies and both sweep rules. Additional
+finite OPFF runs select the actual UCB maximizer using certified
+rational bounds for ln and square roots, for c\^{}2 in \{1/4,1,2,4\}; no
+floating-point comparison is used. Algebraic coefficient identities from
+the no-tie argument are checked exactly on small integer count pairs and
+rational means.
+
+The all-c induction, the existence of arbitrarily large thresholds in
+the infinite-update argument, the probability-one and
+positive-probability statements, and the no-tie theorem (including
+Hermite--Lindemann) are analytic arguments above, not conclusions
+extrapolated from finite checks. The finite enumerations deliberately
+permit more suffix choices than the algorithms require, testing the
+pathwise invariant rather than assuming independence or approximating
+UCB ties.
+
+\section{Computational verification}
+Run \texttt{py -3.12 check.py} and \texttt{py -3.12 indep\_check.py} from the parent directory. The recorded outputs are in \texttt{../results/}. The checkers calculate exact policy values and enumerate finite MDP histories and bounded UCB transitions, including caps and loop overrides. The searches exhaust their finite state/action and depth ranges by construction; they do not establish the infinite-update statement. The proof uses synchronization induction and divergence of the exploration bonus for that statement.
+\section{Remarks}
+The conclusion concerns convergence to $Q^*$, not necessarily oscillation or policy nonoptimality. It does not cover uniform-random starts or require a unique optimal policy. Applying the uncapped pseudocode to the non-OPFF example is an extension beyond the setting in which the source introduces that algorithm. This work has not been peer reviewed.
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

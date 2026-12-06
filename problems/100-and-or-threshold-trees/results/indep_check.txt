@@ -1,0 +1,13 @@
+Threshold counterexample: all 16 inputs; all 24 leaf orders (12 legal, 12 illegal).
+  Exact primal/dual certificates: R_DF = 7/2, R_dir = 18/5, gap = 1/10.
+Boxes: 63 instances, n=1..6, every k, three integer/rational weight profiles;
+  all marked sets, all permutations, and minimum/maximum over all adaptive rules agree.
+Majority: leaf: 2 inputs, 1 orders, both values = 1.
+Majority: Maj3: 8 inputs, 3 orders, both values = 8/3.
+Majority: Maj5: 32 inputs, 20 orders, both values = 9/2.
+Majority: unbalanced 5-leaf Maj3: 32 inputs, 9 orders, both values = 242/57.
+Majority: 7-leaf nested Maj3: 128 inputs, 27 orders, both values = 178802/30837.
+Majority: 7-leaf branching Maj3: 128 inputs, 27 orders, both values = 121/21.
+Majority: Maj5 with a Maj3 child: 128 inputs, 60 orders, both values = 73/12.
+Finite tests support, but do not replace, the general mathematical induction.
+PASS: every independent exact check passed (standard library; no floating point).

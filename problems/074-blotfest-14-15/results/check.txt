@@ -1,0 +1,14 @@
+Munitz first diagram: all legal plays of 5-5 give 13 blots.
+n, last die, last-step states: 15 1 0
+n, last die, last-step states: 15 2 0
+n, last die, last-step states: 15 3 0
+n, last die, last-step states: 15 4 0
+n, last die, last-step states: 15 5 0
+n, last die, last-step states: 15 6 0
+n, last die, last-step states: 14 1 0
+n, last die, last-step states: 14 2 0
+n, last die, last-step states: 14 3 0
+n, last die, last-step states: 14 4 0
+n, last die, last-step states: 14 5 3104
+n, last die, last-step states: 14 6 0
+Neither target can be forced.

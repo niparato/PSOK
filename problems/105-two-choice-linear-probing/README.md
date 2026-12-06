@@ -1,0 +1,31 @@
+# 二択線形探索法の指数の上下界
+
+## 問い
+
+Amir Azarmehr, Michael A. Bender, William Kuszmaul, Rose Silver, The Power of Two-Choice Linear Probing（arXiv:2610.00688v1）、第1節、定理1.1に続く番号なしの問いの原文です。
+
+> It remains open what the precise value of $c$ is in Theorem 1.1. We conjecture based on preliminary experimental work that $c > 0.5$. This suggests that greedy two-choice linear probing reduces but does not eliminate clustering – it still falls short of the ideal bound envisioned by Peterson [Pet57].
+
+## 答え
+
+原論文の漸近条件で、定理1.1の挿入と問い合わせに共通する許容指数の下限は $1/10$ 以上 $2/3$ 以下です。正確な値と $1/2$ を超えるかは未解決です。
+
+## 方法
+
+空き位置で区切った連続領域の長さについて二つの分数モーメントを追います。131328 個の格子領域を整数演算で覆う証明書を使い、上下の drift 不等式を示します。 詳しい条件と証明は [SOLUTION.md](SOLUTION.md) に記載しました。
+
+## 再現のしかた
+
+このフォルダで次を実行します。ただし、下記の実行では30分で停止しました。
+
+```text
+py -3.12 check.py
+```
+
+## 確かめ
+
+外部レビューはハッシュの曖昧さと正しい検索の接続に修正可能な穴を指摘し、先行研究も調べました。挿入時から実効ハッシュ順を保つ説明を追加しました。 同梱の検査は30分を超えたため停止しており、完了を確認できていません。[実行記録](results/check.txt) を参照してください。独立検算器は提供されていません。
+
+## 限界
+
+指数の上下界は一致していません。存在キーの問い合わせの下界は主張していません。問い合わせ時だけ曖昧なハッシュを読み替える方法は誤りで、挿入時から実効ハッシュ順を保つ修正が必要です。 人による査読は受けていません。

@@ -1,0 +1,7 @@
+Witness: c=1, D=8, gamma=418/419, A=0, b=25/3; PBE^2=625/627.
+Pair chain: positivity, stationary law, powers 1..4 and Abel identities passed.
+Positive quarter grid n=1: 1 ordered pairs, 3 integer features per pair and all-real-feature PSD checks passed.
+Positive quarter grid n=2: 81 ordered pairs, 15 integer features per pair and all-real-feature PSD checks passed.
+Positive quarter grid n=3: 729 ordered pairs, 63 integer features per pair and all-real-feature PSD checks passed.
+Sparse supports: 36 ordered pairs on 3/4 states passed (including no loops).
+PASS: every independent finite check survived; asymptotic arguments require the written review.

@@ -1,0 +1,6 @@
+n=2: all 3 nonempty simple digraphs; 5 complete comparison cells plus every rank table: PASS
+n=3: all 63 nonempty simple digraphs; 61 complete comparison cells plus every rank table: PASS
+n=4: six structural graphs, 81 additional tables and all 24 orders: PASS
+Exact counts: graphs=72, tables=4872, policies=7272, episodes=1432, ties=2029, cells=66
+PASS: explicit laws, policy observations, replanning, all tie choices, order extraction, deletion optima, and thresholds. No floating-point arithmetic.
+Finite checks support the claim; arbitrary-size hardness still uses the written reduction.

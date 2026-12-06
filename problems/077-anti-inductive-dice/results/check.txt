@@ -1,0 +1,5 @@
+Small balanced initially winning dice brute-forced: 48
+Planar moments, odd polynomial, constants, and all slope cells through 20 rolls: OK
+Five-face lexicographic margins strictly positive for n=1..1999.
+First margins, also by labeled-word enumeration: [1, 1, 1, 9, 31, 313, 1121]
+Exact tail inequalities verified from n=2000 onward by base and ratio. OK

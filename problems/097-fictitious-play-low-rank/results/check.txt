@@ -1,0 +1,11 @@
+Exact 3x3 search at t=4096: max numerator 140, 2 maximizers.
+Exact 4x4 search at t=4096: max numerator 96, 4 maximizers.
+All 3-row binary games: certified 109600 reduced column lists, 5 exact limiting ratios.
+Binary mixed rank <=2: H^2 <= 5t; largest limiting H^2/t = 9/4.
+Binary 4x4: all-time certificates for 65352 of 65536, other 184 in one structural class.
+Exhaustive 2x2: 81 games, max t*g^2 = 8 through t=256.
+Exhaustive 3x3: 512 games, max t*g^2 = 4 through t=256.
+5x5 common-priority search: all 59049 ternary skew games, maximum height 205 at t=32768.
+Rank induction checked on 763 skew score systems with zero and biased starts.
+All 1296 small outer-product games and 275 planar skew games passed (including zero games).
+Sharpness: both fixed-order examples and padded copies verified step by step through t=4752.

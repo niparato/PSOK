@@ -1,0 +1,1 @@
+Exact checks passed: constants; centered increments and recursion on 2048 paths; theorem-schedule interval enclosures and last-iterate bound on 4096 paths.

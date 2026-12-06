@@ -1,0 +1,119 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb}
+\title{Fixed-Priority Policy Iteration on Small Components}
+\author{PSOK contributors}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Direct fixed-priority single-switch policy iteration with exact best responses has polynomial expected arithmetic complexity under independent Gaussian reward perturbations when each strongly connected component has polynomially many local policy pairs. The bound is uniform in the discount factor and independent of component-DAG height. This is a partial result, not a solution on unrestricted graphs.
+\end{abstract}
+
+\section{Question and comparisons}
+The source \cite{source}, Section 9, item 1, asks about standard and other combinatorial policy-iteration rules. Its Theorems 7.12 and 7.13 bound direct Howard and Dantzig iteration, respectively, at a fixed discount; those bounds depend on $1/(1-\gamma)$. Theorem 7.14 gives condition-number bounds for IncreasingDiscountPI and IncreasingDiscountPI2. The policy-iteration part of Theorem 8.13 gives Gaussian high-probability bounds for those increasing-discount algorithms. These latter, discount-independent guarantees are not guarantees for a direct fixed-target-discount run.
+
+Qiao and Yao \cite{qiaoyao}, Theorem 6.4, give a worst-case bound for any strictly improving single-Max-state switch sequence with exact all-state best responses:
+\[
+ T\le r(S_{\max}-1)\sum_{j=0}^{h_{\mathrm{DAG}}-1}
+                 (d_{\mathrm{out}}S_{\max})^j.
+\]
+Here $S_{\max}$ is the largest local Max policy count. In the component DAG, $d_{\mathrm{out}}$ is the maximum outdegree, $r$ is the number of sources, and $h_{\mathrm{DAG}}$ is the height. The geometric sum can be exponential in height even for constant component sizes and vertex outdegrees. Our result is an expectation bound under Gaussian perturbations for fixed priority. It counts local policy pairs of both players and has no height term.
+
+Asadi, Chatterjee and Luo \cite{repi}, Theorem 16, give expected smoothed polynomial time on general graphs for restarting policy iteration (RePI). It uses discount thresholds, restarts, optimality tests and a fallback, not the direct fixed-discount Bland trajectory considered here. We do not claim the first expected-time smoothed guarantee. The lower bounds in \cite{dissermosis,ranking} concern worst-case pivot trajectories, not the restricted Gaussian expected upper bound here. These comparisons are not an exhaustive novelty claim.
+
+\section{Model and result}
+There are $n\ge1$ vertices, $m$ edges, at least one outgoing edge per vertex, and a fixed Max/Min ownership partition. Rewards are independent $r_e=\bar r_e+Z_e$, $|\bar r_e|\le1$, $Z_e\sim N(0,\rho^2)$, $\rho>0$. The normalized payoff is $(1-\gamma)\sum_{t\ge0}\gamma^t r_{e_t}$, $0\le\gamma<1$. Fix an edge order and initial Max policy before perturbation. At each step evaluate that policy against an exact minimizing response from all states, then switch the first edge $e=(i,j)$ at Max with
+\[
+ Q_e(v):=(1-\gamma)r_e+\gamma v_j>v_i.
+\]
+If none exists, stop. This is Bland/fixed-priority iteration, not largest-gain, simultaneous, or Laurent-expansion lexicographic iteration for Blackwell optimality.
+
+For a strongly connected component (SCC) $C$, put
+\[
+ m_C=\sum_{i\in C}d_i,\quad P_C=\prod_{i\in C}d_i,\quad
+ P=\max_C P_C,\quad H=nP,
+\]
+where $d_i$ counts all outgoing edges, including exits. Thus $P_C$ counts local policy pairs of both players. For the total outer Max switch count $T$ we prove
+\begin{equation}
+ \mathbb E T\le nP+mP^2B,\qquad B=2H+8nH(1/\rho+m).
+ \label{eq:expected}
+\end{equation}
+For polynomially bounded $P$, exact local enumeration makes expected arithmetic work polynomial in $n,m,1/\rho$, uniformly in $\gamma$. This counts exact real operations and comparisons, not bit complexity. On simple directed graphs with SCC size at most a fixed $k$, $P\le n^k$. There is no restriction on the product of policy counts over the whole graph or on the number or height of components.
+
+\section{Proof of the expected bound}
+\paragraph{Evaluation and strict progress.}
+The Bellman operator with some choices fixed and others minimized or maximized is monotone and a $\gamma$-contraction in the sup norm. Its iterates converge to a unique fixed point; choices attaining the extrema give stationary optimal policies by telescoping the discounted inequalities, with a bounded remainder tending to zero. This applies locally with fixed exit continuation values as well. After a strict Max switch, the new fixed-Max, free-Min operator applied to the old value $v$ is at least $v$, strictly at the switched vertex. Iteration gives $v'\ge F(v)\ge v$ with strict progress there. The same Max policy has the same value, so no policy repeats and the run terminates. Min response ties do not change the unique evaluation vector.
+
+\paragraph{Independent boundary list.}
+Fix $C$ and let $D$ be the vertices outside $C$ reachable from it. This set is successor-closed: a return to $C$ would put that vertex in the same SCC. Values and improvement tests in $D$ depend only on rewards with tails in $D$ and its restricted Max policy. Erasing all other switches leaves exactly the fixed-priority run on $D$: its next switch is the first improvement in the restricted order, and termination excludes infinite external delays. Hence the entire list of evaluated boundary vectors $w^0,\ldots,w^L$ is nondecreasing and independent of all rewards with tails in $C$. For empty $D$, use one empty vector.
+
+\paragraph{All-pair sign tables.}
+For every local pair $b$ in $C$, let $u^t$ be its value with boundary $w^t$, extended by $w^t$ on $D$. For every edge $e=(i,j)$ not chosen by $b$ with tail in $C$, record the sign of $Q_e(u^t)-u_i^t$. Let $K_C$ sum the numbers of sign changes of these tests over consecutive boundary steps. The table uses all pairs, not just the pair currently used. With a local Max policy fixed, a Min policy is a best response exactly when all its Min deviation tests are nonnegative: this is the free-Min fixed-point equation. Thus in a block with identical tables the set of best Min responses and the set of strictly improving Max edges for every local Max policy are unchanged. Uniqueness of evaluation makes the latter independent of response ties. Freeze exits at the block's first vector. The local switches in $C$ follow the same fixed-priority map as in the frozen problem; interleaved outside switches cannot change it. Strict progress in that frozen problem permits at most $P_C$ switches per block. Consequently
+\[
+ T_C\le P_C(1+K_C).
+\]
+Local policies may recur across blocks; that does not affect this inequality.
+
+\paragraph{One conditional crossing count.}
+Fix a test $(b,e)$ and condition on all rewards except $r_e$. The entire boundary list and $u^t$ are fixed, since neither uses $e$. The test is the sign of $r_e-a_t$, where
+\[
+ a_t=\frac{u_i^t-\gamma u_j^t}{1-\gamma}.
+\]
+There are finitely many thresholds, so equality has conditional probability zero. A sign change has conditional probability at most
+$\min\{1,|a_{t+1}-a_t|/\rho\}$, using the Gaussian density bound $1/(\sqrt{2\pi}\rho)\le1/\rho$. No independence between steps is needed.
+
+Set $R=\max(\{1\}\cup\{|r_f|:f\ne e\})$. List as centers the discounted cycle values with each possible starting phase for every simple directed cycle avoiding $e$. There are at most
+\[
+ \sum_A |A|P_A\le nP=H
+\]
+centers: a cycle is contained in one SCC $A$, extends to a local pair there, and a local pair and a starting vertex determine at most one phased cycle. No multiplication of policy counts across components is required.
+
+The two coordinate sequences $u_i^t,u_j^t$ are nondecreasing. A fixed local path either stays forever or exits with a term $\gamma^q w_h^t$; on $D$ use monotonicity of $w^t$. Each coordinate at each time is a deterministic path payoff avoiding $e$, using an attaining stationary response downstream. It enters its eventual cycle within $n$ steps. If $q$ is its entry time and $c$ its entry-phase center, its distance to $c$ is at most
+\[
+ 2R(1-\gamma^q)\le 2n(1-\gamma)R.
+\]
+Thus all values lie in at most $H$ intervals of radius $2n(1-\gamma)R$. Merging touching intervals gives total length at most $4nH(1-\gamma)R$. Each monotone coordinate moves between merged intervals at most $H-1$ times. Call a step exceptional if either coordinate changes interval, giving at most $2H$ such steps. On ordinary steps the sum of increments of each coordinate is at most the total interval length. Therefore
+\[
+ \sum_{\mathrm{ordinary}}|a_{t+1}-a_t|
+ \le \frac{8nH(1-\gamma)R}{1-\gamma}=8nHR.
+\]
+Charge probability one to each exceptional step. The conditional expected sign-change count is at most $2H+8nHR/\rho$. This handles $\gamma=0$, a self-loop deviation, or a constant boundary list without division by $\gamma$.
+
+Finally, $R\le1+\sum_{f\ne e}|Z_f|$ and $\mathbb E|Z_f|\le\rho$, so each test costs at most $B$ after removing conditioning. There are at most $P_Cm_C$ tests in $C$. Linearity of expectation gives
+\[
+ \mathbb ET\le\sum_C P_C+B\sum_C P_C^2m_C
+             \le nP+mP^2B,
+\]
+proving \eqref{eq:expected}.
+
+\paragraph{Arithmetic work.}
+Evaluate SCCs in downstream order with Max fixed. Enumerate at most $P_C$ local Min policies, evaluate each pair by paths until exit or repetition, and retain a policy satisfying all Min inequalities; one exists by the Bellman argument. A cycle of length $l$ has value
+$(1-\gamma)\sum_{s=0}^{l-1}\gamma^s r_s/(1-\gamma^l)$, to which prefixes are prepended. Precomputing $\gamma^s$ for $0\le s\le n$ gives $O(|C|^2+m_C)$ operations and comparisons per local pair. A full evaluation and edge scan cost $O(P(n^2+m))$, and are needed $T+1$ times. This proves the expected arithmetic claim. The graph family is already solvable without perturbations by downstream local enumeration; the contribution concerns the prescribed global direct trajectory.
+
+\section{Nested fixed-priority evaluation}
+If the inner Min solver also uses first strictly decreasing single-edge switches in a fixed order, starting every evaluation at the same predetermined Min policy, we prove a different guarantee. Put $A=nP+mP^2B$, fix $0<\varepsilon<1$, and set $J=\lceil2A/\varepsilon\rceil$. With probability at least $1-\varepsilon$, the combined outer and inner switch count is at most
+\begin{equation}
+ J+(J+1)\left[nP+\frac{2(J+1)mP^2B}{\varepsilon}\right].
+ \label{eq:nested}
+\end{equation}
+The inner solver is exact by the strict-progress proof with inequalities reversed, so it does not change the outer trajectory.
+
+For each $C$, project the outer run to its downstream set $D$. Take the initial Max policy on $D$ and the policies after its first $J$ projected switches, or all if fewer. For each of these at most $J+1$ policies, run the inner solver just on $D$ from its restricted predetermined start. These auxiliary lists use no reward with tail in $C$. Every actual evaluation after at most $J$ global outer switches has its inner boundary trajectory among them: at most $J$ switches have occurred on $D$, and inner projection with the same start gives the same restricted run.
+
+Let $W$ sum, over components, $P_C$ times the test sign changes along all their auxiliary lists, using every local pair regardless of the Max policy of a call. Conditional on all but a tested reward, each list is fixed. Inner values are nonincreasing, but visiting merged intervals in reverse order gives the identical absolute-variation bound. Bounding the number of lists by $J+1$ before removing conditioning gives
+\[
+ \mathbb EW\le(J+1)mP^2B.
+\]
+Every actual evaluation in this prefix costs at most $nP+W$ inner switches by the frozen-block argument for Min. Markov's inequality gives $\Pr(T>J)\le\varepsilon/2$ and
+$\Pr(W>2(J+1)mP^2B/\varepsilon)\le\varepsilon/2$.
+A union bound proves \eqref{eq:nested}; no independence of these events or of adaptively selected call policies is assumed. This is not an expected-work bound for the nested implementation.
+
+\section{Computational verification and limitations}
+Run the unchanged checker from the problem folder with \texttt{py -3.12 check.py}. It completed with 3,120 outer runs, 2,406 pivots, 2,054 table changes, 34,272 conditional tests, 2,812 exceptional steps tested, and 204 nested calls checked. See the record in \texttt{../results/check.txt}.
+
+The checker tests lasso evaluation, monotonicity, projection, all-pair tables, threshold variation and nested-call domination. It exhausts non-dead-end simple directed graphs on one and two vertices, binary rewards, ownership assignments and initial Max policies, with two scan orders, not all priority permutations, plus specified five-vertex examples. Conditional crossing indicators are integrated for a uniform test variable; the Gaussian density and moment bounds are analytical, not sampled. No separate independent checker is included.
+
+In unrestricted graphs $P$ can be exponential. The result does not settle Laurent-expansion lexicographic iteration, Howard, RandomFacet, mean-payoff games, or value-iteration variants. This work has not been peer reviewed by a person. Full details are also in \texttt{../SOLUTION.md}.
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

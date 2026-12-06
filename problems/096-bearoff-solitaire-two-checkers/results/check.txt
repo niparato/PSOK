@@ -1,0 +1,1 @@
+Passed: optimal costs and policy on [0,40]^2 for four rule combinations; pooled and strip identities; exhaustive roll strings for totals 0..8.

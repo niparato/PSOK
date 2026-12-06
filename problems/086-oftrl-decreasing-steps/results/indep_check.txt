@@ -1,0 +1,4 @@
+Schedules: exact identities, bounds, and constants at every N=1..256; additional fourth-root boundaries through 1000^4+1.
+Games: 217 matrices (81 ternary 2x2, 4 paper-family, 128 binary rectangular, 4 dimension/boundary cases), both schedules through 24; extra terminal horizons 1,2,3,15,16,17,80,81,82 on three matrices.
+PASS: 11487 exact OFTRL rounds; 499215 checks, including all-face quadratic optima, pure deviations, potentials, excesses and final bounds.
+Scope: no floats or submitted-checker imports; entropy and uniform asymptotics are proved analytically, not certified by finite sampling (see REVIEW.md).

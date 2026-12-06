@@ -1,0 +1,1 @@
+OK: 82 games, both methods, 9 starts, 3 steps: 4428 exact updates; geometry, projections, descent and rates passed.
