@@ -1,6 +1,6 @@
 # Hazard-free formula size
 
-Source: arXiv:2411.09026v3, Section 7, Question 7.1.1.
+Source: arXiv:2411.09026v3, Section 7, Question 7.1.
 
 Every function has a hazard-free formula of size $o(3^n)$; the $2^{n+o(n)}$ question remains open.
 

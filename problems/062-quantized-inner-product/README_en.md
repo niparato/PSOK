@@ -1,6 +1,6 @@
 # Quantized inner-product estimation
 
-Source: arXiv:2610.24890v1, Section 7, Conjecture 7.1.1.
+Source: arXiv:2610.24890v1, Section 7, Conjecture 7.1.
 
 The conjectured coefficient $\pi/4$ holds for specified restricted readers; the unrestricted conjecture remains open.
 

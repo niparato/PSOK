@@ -1,6 +1,6 @@
 # KL-regularized bandits
 
-Source: arXiv:2603.02155v2, Section 5, after Remark 5.4.4 の後.
+Source: arXiv:2603.02155v2, Section 5, after Remark 5.4.
 
 Expected regret is at most $\eta K(19+26\log_2 T)$ in the stated range; the exact minimax regret remains open.
 

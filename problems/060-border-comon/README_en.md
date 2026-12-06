@@ -1,6 +1,6 @@
 # Border Comon conjecture
 
-Source: arXiv:2411.05721v2, Section 1, Conjecture 1.1.1.
+Source: arXiv:2411.05721v2, Section 1, Conjecture 1.1.
 
 The conjecture holds for $d\ge3$ and $n\le d+5$; the general case remains open.
 
