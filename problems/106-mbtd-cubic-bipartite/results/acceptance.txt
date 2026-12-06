@@ -1,0 +1,2 @@
+Command: py -3.12 psok_add_check.py
+ok

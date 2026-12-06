@@ -1,0 +1,7 @@
+6 1 graphs compared
+8 1 graphs compared
+10 2 graphs compared
+12 5 graphs compared
+14 13 graphs compared
+16 38 graphs compared
+mismatches 0

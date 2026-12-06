@@ -1,0 +1,11 @@
+Class source: harness_out/artifacts/claim/result.json, value
+Digit = min(tdom, 2); 2 means tdom >= 2, not tdom = 2.
+Theorem 1.6 proof, Section 2, p.23: read v_(i+i) as v_(i+1).
+m=3 (n=6): connected cubic bipartite True; class D2; graph6 EFz_
+m=4 (n=8): connected cubic bipartite True; class D2; graph6 G?zTb_
+m=5 (n=10): connected cubic bipartite True; class D2; graph6 I?Bcu`gM?
+m=6 (n=12): connected cubic bipartite True; class D2; graph6 K??FEagT@WB_
+m=7 (n=14): connected cubic bipartite True; class D2; graph6 M???FBOiAgDOD_B_?
+m=8 (n=16): connected cubic bipartite True; class D2; graph6 O????B_sDOI_I_DO@W?M?
+m=9 (n=18): connected cubic bipartite True; class D2; graph6 Q??????wE_T?T?I_Ag?T?@W?B_?
+m=10 (n=20): connected cubic bipartite True; class D2; graph6 S???????F?Y?i?T?DO?i?Ag?DO?D_?B_?

@@ -1,0 +1,67 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb}
+\usepackage{hyperref}
+\title{Counterexamples to two theorems on the Maker--Breaker total domination game}
+\author{PSOK contributors}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+A published claim that every cubic bipartite graph has outcome D is false. Among connected cubic bipartite graphs of orders 14, 16, 18 and 20, respectively 8 of 13, 17 of 38, 120 of 149 and 595 of 703 are not D. A second theorem on claw-factors also fails: 15 of 23 graphs with a claw-factor at order 16 are not S. The Heawood counterexample to the first claim and the necessary properties of an octagonal-prism counterexample to the second were already implicit in earlier work. The finite classification is independently verified by exhaustive computation.
+\end{abstract}
+\section{Introduction}
+Forcan and Mikalački \cite{forcan} state in Theorem 1.6 that a cubic bipartite graph is D. This is a published theorem, not a question posed as open. In the game Dominator and Staller alternately claim unclaimed vertices. Dominator wins when his vertices meet every open neighbourhood, and Staller wins when she owns an entire open neighbourhood. In the D-game Dominator starts; in the S-game Staller starts. A graph is D if Dominator wins both, S if Staller wins both, and N if the first player wins. The proof of the theorem in \cite{forcan}, Section 2, p.23 (published version and v4), prints $v_{i+i}$, which we read as a typo for $v_{i+1}$ in light of the subsequent argument. With this reading it assumes edges $u_i v_i,u_i v_{i+1},u_i v_{i+2}$ with indices modulo the size of a bipartition, and does not reduce general graphs to that family.
+
+Gledel et al. \cite{gledel}, Theorem 3.1 of v1, show that Staller wins the S-game when $\operatorname{tdom}=1$, and state that the Heawood graph has this property; hence it was already known not to be D. Here $\operatorname{tdom}$ is the maximum number of parts in a partition into total dominating sets. Their revised version of 4 September 2019 numbers the theorem 3.3; the journal numbering has not been checked. The remaining counterexamples in our range have $\operatorname{tdom}\ge2$. Galliot, Gravier and Sivignon \cite{galliot} give a general polynomial-time method for rank-three hypergraph games, explicitly applicable to cubic total domination games. We claim no new general decision method.
+\section{Main result}
+The D/N/S counts for connected cubic bipartite graphs, up to isomorphism, are:
+\begin{center}\begin{tabular}{r|rrr}
+vertices&D&N&S\\\hline
+6&1&0&0\\8&1&0&0\\10&2&0&0\\12&5&0&0\\14&5&1&7\\16&21&3&14\\18&29&16&104\\20&108&110&485
+\end{tabular}\end{center}
+The Heawood graph is S and uniquely has $\operatorname{tdom}=1$ in this range. The circulant family in the proof of \cite{forcan} has class D for each bipartition size 3 through 10. The general theorem is contradicted, not these instances of the restricted family.
+
+Theorem 1.7 of \cite{forcan} also asserts that a connected cubic graph with a claw-factor of $k\ge3$ claws is S. Of the 38 graphs at order 16, 23 have a claw-factor: 13 are D, 2 are N and 8 are S. All 23 make the two theorem statements incompatible, but 15 refute Theorem 1.7, 10 refute Theorem 1.6, and exactly the two N graphs refute both. Here S denotes Staller winning from both starting positions, not just the S-game. The proof of Theorem 1.7 is in Section 2, pp.24--25; its $k\ge4$ argument assumes three consecutive claws with corresponding leaves joined, which is not guaranteed by a claw-factor.
+
+A claw-factor is a spanning subgraph of $k$ disjoint claws, so $n=4k$. In a cubic graph it is equivalent to closed neighbourhoods of its centres partitioning the vertices: a centre uses all three incident edges within its claw, and conversely take just those three edges in each closed neighbourhood. The induced closed-neighbourhood graph need not itself be a claw in a general cubic graph, since leaves may be adjacent. In a bipartite graph there are no such leaf edges. If $a,b$ are the centre counts on the two sides, the side sizes are $a+3b$ and $3a+b$. Cubicity makes them equal, so $a=b$, $k=2a$ and $n=8a$. In the range 6--20, only order 16 can have $k\ge3$.
+
+\subsection{Known prism properties and an explicit witness}
+The ninth factor example in the recorded list, \texttt{O????B\_sDOI\_I\_DO@W?M?}, is the octagonal prism $C_8\square K_2$. Its two cyclic rows are
+\[
+(u_0,\ldots,u_7)=(0,9,3,13,7,14,4,10),\qquad
+(v_0,\ldots,v_7)=(8,1,11,5,15,6,12,2),
+\]
+with exactly the eight additional edges $u_i v_i$. Gledel et al.\ \cite{gledel}, Theorem 4.3 of v1, state that $P_{2a}\square C_m$ is D for $a\ge1,m\ge3$; $a=1,m=8$ gives this example. The 4 September 2019 revision also numbers this theorem 4.3; the journal numbering is unchecked. This is separate from their Heawood theorem. The target paper \cite{forcan} itself credits the prism D result in Claim 2.8, which also conflicts with its Theorem 1.7 on this graph.
+
+For prior work on efficient domination in prisms see Knor and Potočnik \cite{knor}, Lemma 2.1. We have not checked the full statement of that lemma, so we give the needed construction directly. On $C_{4r}\square K_2$, take centres $u_{4j},v_{4j+2}$ for $0\le j<r$. In the $u$ row the indices $4j-1,4j,4j+1$ are covered by $u_{4j}$, and $4j+2$ by $v_{4j+2}$; the $v$ row is covered analogously. These closed neighbourhoods therefore partition the vertices. Thus for $r\ge2$ these D prisms have $k=2r\ge4$ claws. This infinite counterexample family follows from known prism results, rather than being a new classification here.
+
+For the octagonal prism the centres $\{0,7,11,12\}=\{u_0,u_4,v_2,v_6\}$ have closed neighbourhoods
+\[
+\{0,8,9,10\},\quad\{7,13,14,15\},\quad
+\{1,3,5,11\},\quad\{2,4,6,12\}.
+\]
+These partition all 16 vertices. A direct D proof uses the four disjoint 4-cycles
+\[
+(0,8,1,9),\quad(2,10,4,12),\quad(3,11,5,13),\quad(6,14,7,15).
+\]
+Pairing opposite vertices gives
+\[
+\{0,1\},\{8,9\},\{2,4\},\{10,12\},
+\{3,5\},\{11,13\},\{6,7\},\{14,15\}.
+\]
+Every open neighbourhood contains a whole pair. Dominator responds to a Staller move by taking its mate if free; if the mate is already his, he takes any free vertex. After each Dominator move no pair with a Staller vertex has a free mate, and Staller owns no entire pair. The invariant starts from the empty board and is preserved, so Staller cannot complete a neighbourhood before a response. Dominator can also start with any vertex and then use these responses; extra Dominator vertices cannot spoil the invariant. If no free move remains, every neighbourhood meets Dominator. Hence this graph is D, giving a search-free refutation of Theorem 1.7 with $k=4$.
+
+We distinguish a prior explicit correction, previously known properties of a concrete graph, and the finite classification. The reported search found no explicit correction naming these theorems or prior publication of the full classification, but the octagonal prism's required properties were already known. The remaining 14 non-S factor examples (12 D and 2 N), and the non-Heawood counterexamples to Theorem 1.6, are established here computationally, without claiming that all their properties are new.
+\section{Proof}
+The list is the complete output of nauty 2.9.3 \texttt{geng -c -b -d3 -D3 n} at each even order 6 through 20, assuming the correctness of nauty's exhaustive generator. A second generation with \texttt{genbg} and canonicalization with \texttt{labelg} gives the same isomorphism classes and checks for duplicates. Each listed graph is also checked for connectivity, cubicity and bipartiteness. The counts agree with OEIS A006823, a consistency check only: matching totals alone do not exclude a missing class and a duplicate.
+
+For each graph and each starting player, the independent verifier computes minimax from the exact sets $d,s$ of claimed vertices. If all neighbourhoods meet $d$, Dominator wins; if one is contained in $s$, Staller wins. A live neighbourhood is one disjoint from $d$. On Staller's turn, a live neighbourhood with one free vertex gives her an immediate winning move. On Dominator's turn he must claim that vertex: another move cannot finish a total dominating set because the live neighbourhood remains unhit, and Staller wins next. Two distinct such vertices cannot both be blocked. Apart from these proved shortcuts, all free vertices are tried. The existential and universal minimax recurrences are therefore exact, by induction on the number of free vertices. At a full board an unhit neighbourhood belongs to Staller, so there are no draws. Memoization checks the full state and turn; collisions merely replace entries.
+
+To decide whether $\operatorname{tdom}\ge2$, the verifier exhausts all binary colourings, fixing one vertex by colour-complement symmetry, and tests that every neighbourhood contains both colours. This is equivalent to a partition into two total dominating sets; any partition into more parts yields one by merging parts. The full vertex set is a total dominating set, so failure means $\operatorname{tdom}=1$. In each two-character output the first character is the game class and the digit is $\min\{\operatorname{tdom},2\}$. In particular D2, N2 and S2 mean $\operatorname{tdom}\ge2$, not equality. For example $K_{3,3}$ has $\operatorname{tdom}=3$ (three pairs with one vertex on each side), but is encoded D2. For claw-factors, all sets of four centres are enumerated and their closed neighbourhoods tested for covering all 16 vertices disjointly.
+\section{Computational verification}
+The input list, certificate, code and output are in the parent directory. From there run \texttt{py -3.12 verifier/build.py}, then run the verification command given in \texttt{../README\_en.md}. This independent 64-bit verifier accepts the 912 entries; it validates graph6 inputs up to 62 vertices. The original search used 32-bit masks and is not included. The list cross-check is \texttt{tools/list\_check.py}, its stored output is \texttt{results/list\_check.txt}, and \texttt{tools/params\_identity.py} asserts that the run inputs and verifier parameters are the stored list in order. It also asserts equality of the run's \texttt{target.claim.value} and the accepted artifact's \texttt{value}. The factor and circulant checks read that artifact directly, connecting their class labels to the verified certificate, not merely the graph list. The list's fixed-form SHA-256 is recorded in \texttt{../SOLUTION.md}. Extra independent whole-graph and split-game searches agree through order 16. See \texttt{../README.md} for all commands and \texttt{../SOLUTION.md} for hashes.
+\section{Remarks}
+The calculations do not classify graphs beyond 20 vertices and do not prove a general characterization. The round-2 review independently recomputed the 23 factor examples and separate 14-vertex examples, not all 912 outcomes or the full-list hashes. Its assessment of the full classification rests on the verifier and generation records. It identified fixable provenance, data-linkage and wording gaps, addressed here. Its search found no prior explicit correction or full finite classification, but did identify the known prism example and did not cover all reviews and theses. This is not an exhaustive literature claim. The work has not been peer reviewed by a person.
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

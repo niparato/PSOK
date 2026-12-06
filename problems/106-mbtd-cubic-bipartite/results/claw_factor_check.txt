@@ -1,0 +1,28 @@
+Class source: harness_out/artifacts/claim/result.json, value
+Digit = min(tdom, 2); 2 means tdom >= 2, not tdom = 2.
+O????B_wCoI_E_IO?w?M? claw-factor centres (0, 6, 11, 13) (1 found) class D2
+O????B_wCoI_E_HO?w?U? claw-factor centres (1, 6, 10, 13) (1 found) class N2
+O????B_wCoI_CoI_@g?M? claw-factor centres (0, 7, 11, 13) (1 found) class D2
+O????B_sF?F?F?Ao?w?M? claw-factor centres (2, 5, 9, 13) (1 found) class D2
+O????B_sEOCoH_@oBG?q? claw-factor centres (2, 3, 10, 13) (2 found) class D2
+O????B_sDOM?F?Ao?w?M? claw-factor centres (0, 5, 11, 13) (2 found) class D2
+O????B_sDOM?D_BO@W?M? claw-factor centres (0, 5, 11, 14) (6 found) class D2
+O????B_sDOJ?J?@o?w?e? claw-factor centres (1, 5, 10, 15) (1 found) class D2
+O????B_sDOI_I_DO@W?M? claw-factor centres (0, 7, 11, 12) (4 found) class D2
+O????B_sCWM?J?AoAW?M? claw-factor centres (3, 4, 8, 15) (2 found) class N2
+O????B_sCWL?I_CoAg?M? claw-factor centres (0, 6, 11, 14) (2 found) class S2
+O????B_sCWL?E_DOCW?M? claw-factor centres (0, 6, 11, 13) (1 found) class S2
+O????B_sCWL?B_KOAW?M? claw-factor centres (1, 6, 10, 13) (2 found) class D2
+O????B_sCWL?AoK_Ag?M? claw-factor centres (0, 6, 11, 14) (4 found) class D2
+O????B_sCWH_Ao@oEO@a? claw-factor centres (0, 6, 11, 15) (8 found) class D2
+O????B_sCWKOAoB_EG?i? claw-factor centres (2, 5, 9, 12) (1 found) class D2
+O????B_sCWHOJ?@oAW@a? claw-factor centres (3, 4, 8, 13) (1 found) class S2
+O????B_sCWHOIOL?AW?M? claw-factor centres (0, 7, 11, 13) (2 found) class S2
+O????B_sCWHOBOL?CW?e? claw-factor centres (0, 7, 11, 13) (1 found) class S2
+O????B_sCWHOBO@oEG@c? claw-factor centres (1, 7, 10, 15) (3 found) class D2
+O????B_sCWGWI_E_Cg?i? claw-factor centres (2, 3, 10, 11) (1 found) class S2
+O????B_eCKIGL?R?CW?U? claw-factor centres (2, 4, 10, 11) (1 found) class S2
+O????B_eCKIGL?Q_@g@E? claw-factor centres (0, 7, 12, 13) (4 found) class S2
+graphs on 16 vertices with a claw-factor: 23 of 38
+Octagonal prism: two row cycles and matching are exactly all edges; closed-neighbourhood partition verified.
+Four disjoint 4-cycles and opposite-vertex pairs verified; every open neighbourhood contains a whole pair.

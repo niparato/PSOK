@@ -1,0 +1,11 @@
+n=6: stored 1, geng again identical True, pairwise non-isomorphic True, genbg classes 1 same set True, all connected cubic bipartite True
+n=8: stored 1, geng again identical True, pairwise non-isomorphic True, genbg classes 1 same set True, all connected cubic bipartite True
+n=10: stored 2, geng again identical True, pairwise non-isomorphic True, genbg classes 2 same set True, all connected cubic bipartite True
+n=12: stored 5, geng again identical True, pairwise non-isomorphic True, genbg classes 5 same set True, all connected cubic bipartite True
+n=14: stored 13, geng again identical True, pairwise non-isomorphic True, genbg classes 13 same set True, all connected cubic bipartite True
+n=16: stored 38, geng again identical True, pairwise non-isomorphic True, genbg classes 38 same set True, all connected cubic bipartite True
+n=18: stored 149, geng again identical True, pairwise non-isomorphic True, genbg classes 149 same set True, all connected cubic bipartite True
+n=20: stored 703, geng again identical True, pairwise non-isomorphic True, genbg classes 703 same set True, all connected cubic bipartite True
+nauty: Nauty&Traces version 2.8081 (32 bits)
+sha256 of the lists (json, keys sorted, no spaces): 7fb5262939c8433b78175e5d9336786b9962ea5a429b11cc63e52f9492973225
+ALL OK

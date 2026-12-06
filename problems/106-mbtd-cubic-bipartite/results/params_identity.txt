@@ -1,0 +1,6 @@
+graphs in the run: 912 sha256 of the newline-joined list b2d994c4b5c5be05711836fd57f3fa3ecd6ab1f14ecd4e841ac404d9a1d59432
+graphs in tools/geng_6_20.json (orders 6..20 joined): 912 sha256 b2d994c4b5c5be05711836fd57f3fa3ecd6ab1f14ecd4e841ac404d9a1d59432
+identical, same order: True
+verifier params equal the run inputs: True
+run target.claim.value equals verified artifact value: True
+artifact characters: 1824 sha256: a5eeed2ebd23afc2e4792ef73da052b5e374cb935cf47fe153d69aea85175165

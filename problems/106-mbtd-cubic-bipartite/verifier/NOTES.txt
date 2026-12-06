@@ -1,0 +1,70 @@
+Definitions and scope
+---------------------
+There is no ambiguity in the game rules in statement. In particular all
+neighbourhoods are OPEN. The cited theorem/title is not used as an oracle:
+the checker derives both starting-player outcomes from the game rules.
+Every supplied graph is checked, in its supplied order and labelling. No
+isomorphism or vertex-transitivity assumption is made. The graph6 decoder
+also checks length, alphabet, zero padding, degree, connectedness and
+bipartiteness. Orders through 62 are supported (larger orders are not in
+the stated single-character graph6 format). The exhaustive algorithms
+are intended for the target orders through 20.
+
+Total domination computation
+----------------------------
+A set T is a TDS exactly when T intersects every input neighbourhood mask.
+There is a partition into two TDS exactly when every neighbourhood contains
+both colours of a two-colouring. A partition into k>=2 TDS gives such a
+partition by retaining one part and merging all other parts: supersets
+of TDS are TDS. Conversely a two-part partition certifies tdom>=2.
+Thus it suffices to exhaust the binary colourings, not all set partitions.
+Complementing every colour preserves all constraints, so fixing vertex
+zero to colour zero is equivalent; the loop examines exactly these masks.
+In a cubic graph V itself is a TDS, so absence of a two-colouring means
+exactly tdom=1. A nonzero successful mask is returned as a certificate;
+the all-zero mask cannot succeed on these nonempty graphs.
+
+Game computation and pruning proof
+----------------------------------
+The search state consists of the exact sets d and s of claimed vertices
+and the player to move. Each neighbourhood is a hyperedge. Dominator wins
+exactly when all edges meet d; Staller wins exactly when an edge is a
+subset of s. An edge meeting d cannot ever be completed by Staller, so
+only unhit edges matter when testing her threats. For an unhit edge e,
+r=e minus s is precisely its set of free vertices (it contains no d).
+An empty r is already a Staller win. A singleton r is an immediate winning
+move for Staller. If it is Staller's turn she wins; if it is Dominator's
+turn he must claim that singleton, unless he wins immediately elsewhere.
+The latter cannot happen: the singleton's edge can be hit only by that
+same vertex, and a TDS must hit it. With two distinct singleton threats,
+no move can prevent Staller winning next turn or win for Dominator now.
+With one distinct singleton, every other Dominator move is losing, so
+recursing on just that forced move is equivalent to considering all moves.
+
+Otherwise every free vertex is considered as a legal move, including
+vertices absent from the remaining live edges. Ordering the moves by
+residual-edge incidence does not omit any move. The recursion returns
+Dominator-win if at least one child does on his turn, and if all children
+do on Staller's turn. Early return after finding a winning child for the
+player on turn is precisely this minimax recurrence, not a heuristic.
+Each move increases the claimed set, so induction on the number of free
+vertices proves correctness, starting with the explicit terminal tests.
+On a full board, either every edge meets d, or an unhit edge lies wholly
+in s; hence there is no nonterminal full board or draw.
+
+The bounded transposition table caches complete results only. Entries
+include both full masks and the turn; a hash collision causes replacement,
+never a cache hit without matching these exact keys. Replacing entries
+changes only speed, not the recurrence. A separate table is made for each
+graph. It is safe to reuse it across the two choices of starting player
+because the turn is included in the key.
+
+The two empty-board searches explicitly compute both outcomes. If
+Dominator wins both, the letter is D; if he loses both, it is S; if he wins
+only when starting, it is N. An outcome outside these three possibilities
+is treated as an internal failure, not silently accepted. The checker
+compares each independently computed letter and domination digit with
+the corresponding two characters of the claim. No supplied value, public
+answer table, external game theorem, or artifact is consulted by the
+search. Eight independent graph searches may run concurrently; all
+mathematical operations use integer masks and integer arithmetic.
