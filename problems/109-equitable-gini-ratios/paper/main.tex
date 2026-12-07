@@ -1,0 +1,46 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb}
+\usepackage{hyperref}
+\title{Corrected Gini Approximation Ratios for Facility-Location Mechanisms}
+\author{PSOK contributors}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We refute the published MIDORNEAREST ratio for every $n\ge4$, including the claimed worst case $6/5$, and the ENDPOINT$_{1/4}$ ratio $15/14$. At $n=4$ the ratios are at least $6/5>20/17$ and $14/13>15/14$, respectively; at $n=5$ the first is $35/29>6/5$. A 12-agent ENDPOINT example also refutes the $35/29$ bound in Theorem 6 and the global upper end of Theorem 7. We give exact ratios for every $n$ for all three mechanisms and their limits $(1+\sqrt2)/2$ and $(3+2\sqrt3)/6$.
+\end{abstract}
+\section{Introduction}
+Walsh \cite{walsh} studies $n$ agents on $[0,1]$, utility $u_i=1-d_i$ for distance to the nearest facility, and the complemented utility Gini index $I=1-\sum_{i,j}|u_i-u_j|/(2n\sum_i u_i)$. For this maximization objective the approximation ratio is optimal index divided by the mechanism's index. The paper claims in Theorem 4 the MIDORNEAREST ratio $(n^2+n)/(n^2+1)$ and a worst case $6/5$, and in Theorem 7 the ENDPOINT$_{1/4}$ ratio $15/14$. These claims are not open questions; we correct them. The cited paper also gives other mechanism and Nash welfare results, which we do not settle here.
+
+MIDORNEAREST chooses $x_n$ if $x_n<1/2$, $x_1$ if $x_1>1/2$, and otherwise $1/2$, with $x_1\le\cdots\le x_n$. ENDPOINT$_{1/4}$ places facilities at the extremes for $n\le2$; for $n\ge3$ it places them at $\min(\max(x_1,1/4),x_n)$ and $\max(x_1,\min(3/4,x_n))$.
+\section{Main result}
+For $n\ge2$, the exact worst ratio of MIDORNEAREST is
+\[R(n)=\max_{1\le k<n}\frac{n(2n-k)}{n(2n-k)-k(n-k)}.\]
+For $n\ge3$, ENDPOINT has exact worst ratio
+\[R_E(n)=\max_{1\le k\le n-2}\frac{n(2n-k)}{n(2n-k)-k(n-k)}.\]
+For $n\le2$ this ratio is 1. For $n=3,\ldots,16$ its values, in order, are
+\begin{gather*}
+15/13,\ 6/5,\ 35/29,\ 6/5,\ 35/29,\ 88/73,\ 117/97,\\
+35/29,\ 88/73,\ 204/169,\ 117/97,\ 35/29,\ 35/29,\ 368/305.
+\end{gather*}
+The first above $35/29$ is at 12. Its limit is $(1+\sqrt2)/2$.
+
+For $n\ge3$, the exact worst ratio of ENDPOINT$_{1/4}$ is
+\[R_q(n)=\max_{1\le k<n}\frac{n(4n-k)}{n(4n-k)-k(n-k)}.\]
+For one agent both ratios equal 1; for two agents the latter is 1. Thus $R(4)=6/5$, $R(5)=35/29$, and $R_q(4)=14/13$. The limits are $(1+\sqrt2)/2$ and $(3+2\sqrt3)/6$.
+\section{Proof}
+All MIDORNEAREST utilities lie in $[1/2,1]$: a profile straddling $1/2$ has facility there, and otherwise its diameter is less than $1/2$. ENDPOINT$_{1/4}$ utilities lie in $[3/4,1]$: its facilities are at most $1/2$ apart, while any agent outside them is at most $1/4$ from the nearer facility; a profile entirely to one side of $[1/4,3/4]$ has both facilities at the extreme closer to that interval and span less than $1/4$. For $n\le2$ the latter mechanism returns index 1.
+
+On $[a,1]^n$ the Gini index is quasi-convex: its numerator is convex and its denominator positive linear, so the value on a segment is bounded by the larger endpoint value. Every point is a convex combination of vertices. At a vertex with $k$ entries $a$ and $n-k$ entries 1, the Gini index is $k(n-k)(1-a)/(n(ka+n-k))$. Substituting $a=1/2$ or $3/4$ and using optimal index at most 1 proves the stated upper bounds. They are attained by $k$ agents at 0 and the rest at $1/2$ for MIDORNEAREST, or at $1/4$ for ENDPOINT$_{1/4}$: the mechanism's utilities are exactly those of the relevant vertex, while a facility at $1/4$, respectively facilities at 0 and $1/4$, give index 1.
+
+For ENDPOINT, all utilities are in $[1/2,1]$ because each agent is at most half the span from an extreme. The two extreme agents have utility 1. Applying the same vertex argument to the remaining coordinates gives $k\le n-2$ and the upper bound $R_E(n)$. It is attained by $k$ agents at $1/2$ and the rest split between 0 and 1 with at least one at each end. ENDPOINT yields $k$ utilities $1/2$ and the rest 1, whereas facilities $1/4,3/4$ equalize all utilities at $3/4$, attaining index 1. In particular one agent at 0, seven at $1/2$, and four at 1 give index $169/204$ and ratio $204/169>35/29$.
+
+For limits, write $t=k/n$ and maximize $t(1-t)/(2-t)$ or $t(1-t)/(4-t)$ on $[0,1]$. Their unique maxima occur at $2-\sqrt2$ and $4-2\sqrt3$. The grids $k/n$ approach these points, yielding the limits after taking $1/(1-G)$. The printed Theorem 4 bound is the $k=n-1$ term; $k=n-2$ strictly exceeds it for every $n\ge4$, since $n^2-3n-2>0$. The displayed $n=4,5$ values give the other contradictions.
+\section{Computational verification}
+From the parent directory run \texttt{py -3.12 verify.py --params params.json --artifacts target}, \texttt{py -3.12 equitable\_check.py 5}, and \texttt{py -3.12 ratios.py}. Outputs are in \texttt{../results/} relative to this paper. The first checker validates the witness and schema and searches profiles on the $1/12$ grid with comparison locations on the $1/24$ grid, using integer arithmetic. Sorted multisets exhaust profiles because relabeling agents changes neither mechanism nor index; sorted facility tuples exhaust comparisons, including coincident facilities. The verifier stops on finding a violation and does not count all violations. The other checker independently enumerates the same finite grids using exact fractions. The formula script independently enumerates the same finite grids and compares its exact values with those brute-force results. These finite checks do not replace the continuous proof.
+\section{Remarks}
+Theorem 3, the strategyproofness of Theorem 7, the lower bound in Theorem 5, and Nash welfare Theorems 11--14 are not refuted by these examples. Theorem 9 concerns LRM for the complemented Gini index; its proof repeats the incorrect extremal claim, but its stated bounds have not been found violated. Theorem 10 concerns a randomized lower bound. Theorem 7's proof also incorrectly claims that facilities $(3/8,5/8)$ equalize utilities for $(0,1/2,3/4)$: the utilities are $(5/8,7/8,7/8)$ and the index is $53/57$; $(1/8,5/8)$ does equalize them. For arbitrary $\gamma$, the exact supremum over all populations is $(1+1/\sqrt{a_\gamma})/2$, where $a_\gamma=\min\{1/2+\gamma,1-\gamma\}$, minimized at $\gamma=1/4$ and maximized at both endpoints. A proof and the distinction from fixed-$n$ formulas are given in the accompanying solution; other parameter values are not characterized for fixed $n$. This correction has not undergone human peer review. An independent mathematical check and public literature search on 7 December 2026 found no matching prior correction in the sources examined, without excluding inaccessible or unpublished material.
+\begin{thebibliography}{1}
+\bibitem{walsh} T. Walsh. Equitable Mechanism Design for Facility Location. \emph{Proceedings of IJCAI 2025}, 275--283. \url{https://doi.org/10.24963/ijcai.2025/32}. arXiv:2506.10460v1.
+\end{thebibliography}
+\end{document}

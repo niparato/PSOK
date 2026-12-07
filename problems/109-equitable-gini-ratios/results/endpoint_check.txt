@@ -1,0 +1,15 @@
+12 agents: ENDPOINT index 169/204 comparison index 1 ratio 204/169 > 35/29: True
+n=3: R_E = 15/13 (1.153846) at k=1; direct 15/13; exceeds 35/29: False
+n=4: R_E = 6/5 (1.200000) at k=2; direct 6/5; exceeds 35/29: False
+n=5: R_E = 35/29 (1.206897) at k=3; direct 35/29; exceeds 35/29: False
+n=6: R_E = 6/5 (1.200000) at k=4; direct 6/5; exceeds 35/29: False
+n=7: R_E = 35/29 (1.206897) at k=4; direct 35/29; exceeds 35/29: False
+n=8: R_E = 88/73 (1.205479) at k=5; direct 88/73; exceeds 35/29: False
+n=9: R_E = 117/97 (1.206186) at k=5; direct 117/97; exceeds 35/29: False
+n=10: R_E = 35/29 (1.206897) at k=6; direct 35/29; exceeds 35/29: False
+n=11: R_E = 88/73 (1.205479) at k=6; direct 88/73; exceeds 35/29: False
+n=12: R_E = 204/169 (1.207101) at k=7; direct 204/169; exceeds 35/29: True
+n=13: R_E = 117/97 (1.206186) at k=8; direct 117/97; exceeds 35/29: False
+n=14: R_E = 35/29 (1.206897) at k=8; direct 35/29; exceeds 35/29: False
+n=15: R_E = 35/29 (1.206897) at k=9; direct 35/29; exceeds 35/29: False
+n=16: R_E = 368/305 (1.206557) at k=9; direct 368/305; exceeds 35/29: False

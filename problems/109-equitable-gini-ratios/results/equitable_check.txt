@@ -1,0 +1,5 @@
+n=1: worst ratio MIDORNEAREST 1, ENDPOINT_1/4 1; violations {'mid printed': 0, 'mid 6/5': 0, 'end 15/14': 0}; first {}
+n=2: worst ratio MIDORNEAREST 6/5, ENDPOINT_1/4 1; violations {'mid printed': 0, 'mid 6/5': 0, 'end 15/14': 0}; first {}
+n=3: worst ratio MIDORNEAREST 6/5, ENDPOINT_1/4 15/14; violations {'mid printed': 0, 'mid 6/5': 0, 'end 15/14': 0}; first {}
+n=4: worst ratio MIDORNEAREST 6/5, ENDPOINT_1/4 14/13; violations {'mid printed': 2, 'mid 6/5': 0, 'end 15/14': 72}; first {'end 15/14': (('0', '0', '1/6', '1/4'), '164/153'), 'mid printed': (('0', '0', '1/2', '1/2'), '6/5')}
+n=5: worst ratio MIDORNEAREST 35/29, ENDPOINT_1/4 85/79; violations {'mid printed': 24, 'mid 6/5': 2, 'end 15/14': 117}; first {'end 15/14': (('0', '0', '0', '1/4', '1/4'), '85/79'), 'mid printed': (('0', '0', '0', '5/12', '1/2'), '18737/15903'), 'mid 6/5': (('0', '0', '0', '1/2', '1/2'), '35/29')}

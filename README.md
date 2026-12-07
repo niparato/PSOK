@@ -135,6 +135,7 @@
 | [106](problems/106-mbtd-cubic-bipartite/) | Maker–Breaker 全支配ゲームで、3 正則の二部グラフはどれも D（先手でも後手でも Dominator の勝ち）か（定理 1.6） | Forcan・Mikalački 2022（DMTCS 24:1 #20）、arXiv:2010.03448、定理 1.6 | いいえ。12 頂点以下は全部 D ですが、14 頂点では 13 個のうち 8 個が D でなく（Heawood グラフは S）、20 頂点では 703 個のうち 595 個が D ではありません。同じ論文の定理 1.7 も 16 頂点で成り立ちません |
 | [107](problems/107-eig-capacity-ties/) | 容量付き 2 施設の EIG は、いつも容量を守る割り当てを出すか（表 2・第 4.1 節） | Auricchio・Wang・Zhang, IJCAI 2024（AIJ 2025 に同じ規則）, arXiv:2404.13566, Mechanism 3 | いいえ。報告が重なると容量を越えます（5 人・容量 3 と 2・報告 (0,0,1,1,2)）。人の番号で数え直せば位置と費用は変わらず、定理 8・9 は残ります |
 | [108](problems/108-alpha-lr-strategyproof/) | 直線上の 2 施設の α-LR は、どの α でも耐戦略的か（定理 5.1） | Kanellopoulos・Voudouris・Zhang, SIAM J. Discrete Math. 2023（IJCAI 2022 の定理 6 と同じ）、[arXiv:2109.04234](https://arxiv.org/abs/2109.04234) | いいえ。3 節点・3 人・α=1 で、両施設の承認者が施設 2 の承認を隠すと費用が 2 から 1 に減ります。 |
+| [109](problems/109-equitable-gini-ratios/) | MIDORNEAREST と ENDPOINT_γ は、補った Gini 指数を定理 4・7 の比で近似するか | Walsh, IJCAI 2025、[arXiv:2506.10460](https://arxiv.org/abs/2506.10460) | いいえ。(0,0,1/2,1/2) で 6/5>20/17、γ=1/4 の (0,0,1/4,1/4) で 14/13>15/14 です。MIDORNEAREST と γ=1/4 の ENDPOINT_γ について、人数 n ごとの正確な最悪比を求めています。ENDPOINT の 35/29 も12人の例で破れ、正確な式を求めています。 |
 
 番号は載せた順です。解決した問いと反例が見つかった問いのほか、知られていた上界や下界を更新した結果と、問いの一部だけに答えた部分的な結果も載せています。
 
