@@ -1,0 +1,46 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{hyperref}
+\title{A counterexample to strategyproofness of the $\alpha$-Left-Right mechanism}
+\author{PSOK contributors}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+The claimed strategyproofness of $\alpha$-Left-Right for every $\alpha$ is false: on three nodes with $\alpha=1$, an agent reduces her cost from 2 to 1 by misreporting. Three nodes and three agents are minimal. A fixed-position criterion proves the balanced segment-median mechanism strategyproof on every span; the alternative median-agent implementation fails on six nodes.
+\end{abstract}
+\section{Introduction}
+Kanellopoulos, Voudouris and Zhang \cite{journal,ijcai,arxiv} study two distinct facilities on a line. Each agent has public position and private binary approvals; her cost is the sum of distances to approved facilities. The journal model excludes agents approving neither facility; the conference and preprint models permit them. Their Algorithm 5.1 and Theorem 5.1 in the journal version assert that $\alpha$-Left-Right ($\alpha$-LR) is strategyproof for every $\alpha$. The identical statement is Theorem 6 of \cite{ijcai} and Theorem 5.1 of \cite{arxiv}. The source also gives maximum-cost results for balanced $\alpha$; our counterexample does not refute those ratio estimates. This is a correction to a published theorem, not an open question from the source.
+
+\section{Main result}
+\textbf{Proposition.} In the journal model, $\alpha$-LR is not strategyproof for $m=3$ and $\alpha=1$. Three nodes and three agents are minimal: there is no counterexample on two nodes or with two agents on any span. This counterexample also applies to the conference and preprint models.
+
+For an occupied span $1,\ldots,m$, let $L=\{1,\ldots,\alpha\}$ and $R=\{\alpha+1,\ldots,m\}$; let $N(X)$ denote agents on side $X$ and $N_j$ agents approving facility $j$. Case 1 places each facility at a median of its side if $N_1=N(X)$ and $N_2=N(Y)$. Otherwise, when $N_\ell\subseteq N(X)$, Case 2 places facility $\ell$ at the median of the line defined by $N(X)$, and the other at the element of $\{\alpha,\alpha+1\}\setminus X$; if $N_\ell$ is empty the algorithm forces $X=L$. Otherwise Case 3 outputs $(\alpha,\alpha+1)$. Ties between median nodes favor the one farther from $\alpha$.
+
+\section{Proof}
+Put one agent at each of nodes 1, 2, 3 with respective types $(1,0),(1,1),(1,0)$, and take $\alpha=1$. Here $N_1=\{1,2,3\}$ and $N_2=\{2\}$. Case 1 fails and Case 2 applies with $\ell=2$, $X=R$. The median of nodes 2 and 3 is 3 by the tie rule, so the outcome is $(1,3)$. The middle agent pays $|2-1|+|2-3|=2$. If she reports $(1,0)$, then $N_2=\varnothing$, so Case 1 still fails and Case 2 forces $X=L$. The outcome is $(2,1)$ and her true cost is $|2-2|+|2-1|=1$. Thus the deviation is profitable. Both the segment-median implementation A and the alternative median-agent implementation B give these same outcomes. Implementation A is consistent with the source's midpoint bounds and maximum-cost optimality argument.
+
+The original Case 2 proof treats one orientation and asserts that the remaining cases are symmetric. But the empty-set rule chooses $L$ and is not invariant under exchanging left and right. For minimality, the finite computation below exhausts all nonzero types and reports on two nodes. The criterion below proves the stronger claim that two agents cannot benefit on any occupied span.
+
+\subsection{A fixed-position criterion}
+Fix positions and $\alpha=a$. Let $p,q$ be the left and right selected medians and $r$ the leftmost position on the right, so $p\le a<r\le q$. The outcome depends only on the unions $U_L,U_R$ of approved facilities on each side:
+\[
+\begin{array}{c|ccc}
+U_L\backslash U_R&\{1\}&\{2\}&\{1,2\}\\\hline
+\{1\}&(a+1,p)&(p,q)&(a,q)\\
+\{2\}&(q,p)&(p,a+1)&(q,a)\\
+\{1,2\}&(a+1,p)&(p,a+1)&(a,a+1)
+\end{array}
+\]
+Comparing entries for each nonzero true type and report, with the other agents' union fixed, shows that only a right-side exceptional approver can gain, by changing her report to make everyone approve the same single facility. For position $x$ the gain is $|x-q|+p-x$ for a single-approval true type, and $|x-q|+p+1-x$ for a double-approval type. Both are nonpositive for $x\ge q$; for $x<q$ they are $p+q-2x$ and $p+q+1-2x$. Thus strategyproofness for all nonzero types is equivalent to $p+q+1\le 2r$: sufficiency follows from $x\ge r$, and necessity follows by letting only the agent at $r$ approve both facilities and having her hide facility 2.
+
+For balanced A, $a=\lceil m/2\rceil$; if $\ell$ is the rightmost left position, then $p=\lfloor(1+\ell)/2\rfloor$ and $q=\lceil(r+m)/2\rceil$. Since $\ell\le a<r$ and $m\le2a$, we have $p\le\lfloor r/2\rfloor$, $q\le a+\lceil r/2\rceil$, and $p+q+1\le r+a+1\le2r$. With two agents, $p=1$ and $q=r=m$, so $p+q+1=m+2\le2m=2r$ for every $a$. The criterion is also checked against brute force through seven nodes by \texttt{alr\_criterion.py}.
+
+\section{Computational verification}
+From the problem folder, run \texttt{py -3.12 verify.py --params params.json --artifacts target}, \texttt{py -3.12 alr\_check.py 7}, \texttt{py -3.12 balanced\_b.py 7}, and \texttt{py -3.12 lr\_check.py 3}. Outputs are in \texttt{results/}. The first checker validates the witness under A and independently searches the target range, stopping at the first counterexample; acceptance of a witness does not certify a full traversal. The certificate-producing run's gate passed 21 checks, including 13 rejected wrong answers. The second enumerates all occupied endpoint spans, subsets of inner nodes, nonzero approval profiles, parameters, agents and alternative nonzero reports. This covers every instance of the stated journal model within the bound. It checks 774144 deviations for each median reading through seven nodes: 222 violations under the segment reading and 246 under the agent-position reading, of which respectively 0 and 4 have balanced $\alpha$. The third searches balanced parameters by increasing span and confirms the first agent-position violation at six nodes. The fourth independently enumerates all positions and all four types through three nodes, including empty nodes and zero types; it also finds the three-node nonzero example. These are finite checks, not an argument for unrestricted strategyproofness.
+
+\section{Remarks}
+Balanced $\alpha$ is $m/2$ for even $m$ and $(m+1)/2$ for odd $m$. Under the agent-position reading, positions $(1,2,3,4,6)$ and types $(1,0),(1,0),(1,0),(1,1),(1,0)$ with $\alpha=3$ give outcomes $(3,6)$ and $(4,2)$ when the agent at 4 reports $(1,0)$, lowering her cost from 3 to 2. Under the segment reading the truthful outcome is $(3,5)$ and her cost is 2 before and after. The balanced segment-median mechanism is strategyproof by the criterion above. Theorem 5.1's universal claim is refuted, but the maximum-cost approximation bounds in Theorems 5.3 and 5.4, the lower bound in Theorem 5.5, and the tight approximation ratio 2 are not refuted. The present work has not been peer reviewed. As of 7 December 2026, a search of public records including the SIAM article page, arXiv version history, author's publication list, Zhang's thesis, subsequent papers and public Q\&A found no matching counterexample or correction; this does not exclude unexamined or unindexed records. Zhang's thesis repeats the universal claim and empty-set rule; the non-strategyproofness remark of Lotfi and Voudouris (2024) concerns a different mechanism.
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

@@ -1,0 +1,4 @@
+reading A: deviations 36 violations 0 (balanced alpha 0) first None
+reading B: deviations 36 violations 0 (balanced alpha 0) first None
+reading A: position/alpha pairs 321, agree 321, disagree 0, pairs with a violation 75
+reading B: position/alpha pairs 321, agree 321, disagree 0, pairs with a violation 75

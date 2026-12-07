@@ -1,0 +1,2 @@
+﻿reading A: deviations 774144 violations 222 (balanced alpha 0) first (3, (1, 2, 3), (1, 3, 1), 1, 1, 1, (1, 3), (2, 1))
+reading B: deviations 774144 violations 246 (balanced alpha 4) first (3, (1, 2, 3), (1, 3, 1), 1, 1, 1, (1, 3), (2, 1))

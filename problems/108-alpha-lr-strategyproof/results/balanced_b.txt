@@ -1,0 +1,4 @@
+﻿reading A: deviations 36 violations 0 (balanced alpha 0) first None
+reading B: deviations 36 violations 0 (balanced alpha 0) first None
+reading A: first balanced violation up to 7 nodes: None
+reading B: first balanced violation up to 7 nodes: (6, 3, (1, 2, 3, 4, 6), (1, 1, 1, 3, 1), 3, 1, (3, 6), (4, 2), 3, 2)

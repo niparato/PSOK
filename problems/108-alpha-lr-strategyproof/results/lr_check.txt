@@ -1,0 +1,28 @@
+﻿m 3 seconds 0.004
+5.1 deviations nonzero 468
+5.1 deviations zero 1068
+5.1 printed infeasible deviations zero 168
+5.1 profiles nonzero 90
+5.1 profiles zero 102
+5.1 proof violation printed infeasible zero 16
+5.1 violations nonzero 2
+5.1 violations zero 115
+5.3 printed infeasible zero 4
+5.3 profiles nonzero 18
+5.3 profiles zero 14
+5.3 zero optimum nonzero 4
+5.3 zero optimum positive cost nonzero 0
+5.3 zero optimum positive cost zero 4
+5.3 zero optimum zero 10
+5.4 printed infeasible zero 4
+5.4 profiles nonzero 36
+5.4 profiles zero 44
+5.4 zero optimum nonzero 2
+5.4 zero optimum positive cost nonzero 0
+5.4 zero optimum positive cost zero 12
+5.4 zero optimum zero 18
+printed differs zero 12
+printed infeasible zero 12
+FIRST printed infeasible zero (3, (1, 2), (0, 3), 1, ((2, 2),))
+FIRST 5.1 zero (3, (1, 2), (1, 0), 1, 0, 0, ((1, 2), (2, 1)), ((1, 2), (2, 1)))
+FIRST 5.1 nonzero (3, (1, 2, 3), (1, 3, 1), 1, 1, 1, ((1, 3),), ((2, 1),))
