@@ -137,6 +137,7 @@
 | [108](problems/108-alpha-lr-strategyproof/) | 直線上の 2 施設の α-LR は、どの α でも耐戦略的か（定理 5.1） | Kanellopoulos・Voudouris・Zhang, SIAM J. Discrete Math. 2023（IJCAI 2022 の定理 6 と同じ）、[arXiv:2109.04234](https://arxiv.org/abs/2109.04234) | いいえ。3 節点・3 人・α=1 で、両施設の承認者が施設 2 の承認を隠すと費用が 2 から 1 に減ります。 |
 | [109](problems/109-equitable-gini-ratios/) | MIDORNEAREST と ENDPOINT_γ は、補った Gini 指数を定理 4・7 の比で近似するか | Walsh, IJCAI 2025、[arXiv:2506.10460](https://arxiv.org/abs/2506.10460) | いいえ。(0,0,1/2,1/2) で 6/5>20/17、γ=1/4 の (0,0,1/4,1/4) で 14/13>15/14 です。MIDORNEAREST と γ=1/4 の ENDPOINT_γ について、人数 n ごとの正確な最悪比を求めています。ENDPOINT の 35/29 も12人の例で破れ、正確な式を求めています。 |
 | [110](problems/110-leftmost-same-location/) | 候補地つき 2 施設で同じ場所を許す時、一般の入力で Leftmost の最大費用の比は 3 以下か（定理 5.5） | [Kanellopoulos・Voudouris・Zhang, Theoretical Computer Science 2025](https://repository.essex.ac.uk/39422/1/1-s2.0-S0304397524005309-main.pdf), [arXiv:2305.07525](https://arxiv.org/abs/2305.07525) | いいえ。同距離のない 3 人の例で比は 31/7 です。この仕組みの正しい上界は 5 で、5 に同距離なしで近づきます。 |
+| [111](problems/111-borda-sms-size/) | Borda の勝者の最小の支え (SMS) の大きさは定理 15 の式どおりか（勝者の点と一番弱い対戦だけで決まるか） | Contet・Grandi・Mengin, AAAI 2026、[arXiv:2509.09312](https://arxiv.org/abs/2509.09312) | いいえ。候補 3 人・投票者 3 人の例で式は 4、本当の値は 5 です。最初の場合の正しい式も求めています。 |
 
 番号は載せた順です。解決した問いと反例が見つかった問いのほか、知られていた上界や下界を更新した結果と、問いの一部だけに答えた部分的な結果も載せています。
 

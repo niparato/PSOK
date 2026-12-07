@@ -1,0 +1,58 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\title{A correction to the size of Borda smallest minimal supports}
+\author{PSOK contributors}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+The first case of Theorem 15 of Contet, Grandi and Mengin is false: a three-voter, three-candidate profile has smallest minimal support size 5, not 4. We give the exact formula for all complete weighted tournaments and show that the size need not be determined by the winner's score and worst pairwise result. The theorem's second case remains valid, including its boundary.
+\end{abstract}
+\section{Introduction}
+Contet, Grandi and Mengin~\cite{contet} study minimal supports for tournament solutions. Their Theorem 15 asserts a formula for Borda smallest minimal supports (SMSs), preceded by the claim that their size depends only on the winner's score and worst pairwise result. This is a published claim, not a problem posed as open. The proceedings version states the theorem for a partial tournament; the extended version arXiv:2509.09312v5 states it for a complete tournament. The conditions and formulas are otherwise the same; the theorem quoted below is the v5 text. We give complete counterexamples and an exact replacement.
+
+\begin{quote}
+Given n voters, a complete n-weighted tournament G = (C, $\mu$) with $|C| = m$, and a winning candidate w in BO(G) with a Borda score of $\sigma_w$, for all SMSs X for w in BO(G): if $\sigma_w \le n(m-1) - \min_{c\ne w} \mu(w,c)$ then $|X| = (m-1)(n(m-1) - \sigma_w)$; else $|X| = n(m-1) - \min(\lfloor n(1 - 1/m)\rfloor, \min_{c\ne w} \mu(w,c))$.
+\end{quote}
+
+For $n\ge1$, a partial $n$-weighted tournament on $m\ge2$ candidates has integer weights $0\le\mu(i,j)\le n$, diagonal zero, and $\mu(i,j)+\mu(j,i)\le n$; it is complete when equality holds. A completion is any complete $n$-weighted entrywise extension. A support is contained in the original input, but its completions need not be; nor must they be realizable by ranking profiles, even if the input is. Borda selects all candidates with maximum row sum. A necessary winner wins in every completion. A minimal support of a winner $w$ is an inclusion-minimal partial tournament contained in the given input in which $w$ is necessary; its size is the sum of its weights. An SMS has minimum size among these supports. A smallest support is automatically inclusion-minimal.
+\section{Main result}
+Let $G$ be complete and $w$ a Borda winner. Set $N=n(m-1)$, $s=\sum_c\mu(w,c)$, $u_c=\mu(w,c)$ and $l=\min_{c\ne w}u_c$. The SMS size is
+\[
+\begin{cases}
+s+\sum_{c\ne w}\max(0,N-s-u_c),&s\le N-l,\\
+N-\min(\lfloor N/m\rfloor,l),&s\ge N-l.
+\end{cases}
+\]
+At equality $s=N-l$, $s=\sum_{c\ne w}u_c\ge(m-1)l$ implies $l\le\lfloor N/m\rfloor$; since $u_c\ge l=N-s$, the positive parts vanish and both expressions are $s$. The printed first case is $(m-1)(N-s)$, too small by $\sum_c\max(0,s+u_c-N)$; it is correct exactly when all $u_c\le N-s$. The printed second case is correct. In particular the printed formula is always correct for $n=1$ or $m=2$.
+
+For a strict first-case counterexample, take candidates $w,a,b$, $n=3$, and rows $(0,3,1)$, $(0,0,1)$, $(2,2,0)$. The rankings $w>a>b$, $b>w>a$, $b>w>a$ produce these rows. Scores are $4,1,4$; $N=6$, $l=1$, and $4<5=N-l$. The printed value is 4 but the true value is 5.
+
+For a failure of dependence only on $s,l$, consider $n=5,m=4$, candidate set $\{0,1,2,3\}$, winner $w=3$, rows and columns indexed $0,1,2,3$, and the matrices with rows $(0,0,0,0),(5,0,1,2),(5,4,0,2),(5,3,3,0)$ and $(0,0,0,1),(5,0,0,2),(5,5,0,1),(4,3,4,0)$. Both have $s=11,l=3$; their SMS sizes are 13 and 12. Both are complete 5-weighted tournaments, but only the first is realizable by five strict rankings; the model does not require ranking realizability.
+\section{Proof}
+For a partial tournament $X$, write $x_c=\mu_X(w,c)$, $S=\sum_c x_c$ and $O_c=\sum_{d\notin\{w,c\}}\mu_X(d,c)$. The worst completion against $c$ independently sets $w$'s entries to their lower bounds and $c$'s entries to the upper bounds determined by their reverse entries. Thus $w$ is necessary exactly when
+\begin{equation}\label{eq:condition}S+x_c+O_c\ge N\quad(c\ne w).\end{equation}
+Other entries may be deleted. The available capacity for $O_c$ is $L_c=\sum_{d\notin\{w,c\}}\mu(d,c)=N-u_c-\sigma_c\ge N-u_c-s$, and the column choices use distinct entries.
+
+In the three-voter example the $b$ inequality is $x_a+2x_b+\mu_X(a,b)\ge6$, whose terms have upper bounds $3,2,1$. Hence every support has size at least 5. The entries $w\to a:3,w\to b:1,a\to b:1$ attain size 5 and also satisfy the $a$ inequality $4+3\ge6$.
+
+For the first case, choose $x_c=u_c$ and $O_c=\max(0,N-s-u_c)$; capacity suffices. Conversely write $x_c=u_c-\delta_c$, $\Delta=\sum\delta_c$, and $a_c=N-s-u_c$. The size is at least $s-\Delta+\sum_c\max(0,a_c+\Delta+\delta_c)$. For a candidate $c_0$ with $u_{c_0}=l$, $a_{c_0}\ge0$; its term absorbs $\Delta$, while all other terms are at least $\max(0,a_c)$. This proves optimality.
+
+In either case, the $c_0$ inequality gives size at least $N-l$. Summing all inequalities gives $mS+\sum O_c\ge(m-1)N$, which implies size at least $(m-1)N/m$: if $S$ is smaller, size is at least $(m-1)(N-S)$; otherwise it is at least $S$. By integrality the lower bound is $N-\min(l,\lfloor N/m\rfloor)$. For the second case put $T=\min(l,\lfloor N/m\rfloor)$ and choose integer $T\le x_c\le u_c$ with sum $N-T$. The lower endpoints fit since $mT\le N$, and the upper endpoints fit since $s\ge N-T$: if $T=l$ this is the case assumption; otherwise $s\ge(m-1)l\ge(m-1)(\lfloor N/m\rfloor+1)\ge N-\lfloor N/m\rfloor$. Set every $O_c=0$. Equation~\eqref{eq:condition} holds, attaining the bound.
+\section{Errors in the appendix}
+Lemma 27 incorrectly infers $\delta(c)=s-N+u_c\le0$ for every rival from $s\le N-\min_c u_c$; the former instead requires $s\le N-\max_c u_c$. In the three-voter example $\delta(a)=1$ and $\delta(b)=-1$. The printed count omits the excess $\sum_{c\ne w}\max(0,s+u_c-N)$. Replacing min by max in the branch condition alone leaves the intermediate region untreated.
+
+Lemma 31 is also false as stated when $X$ is a smallest minimal support. For $n=m=3$ and three rankings $w>a>b$, we have $N=s=6$ and $l=3$. The SMS $X=\{w\to a:2,w\to b:2\}$ has $\delta(c,X)=0$ for both rivals, yet the universal lower bound is $\lceil(m-1)N/m\rceil=4>N-l=3$. Thus no support of size at most $N-l$ exists. The theorem's second formula correctly gives $6-\min(2,3)=4$; the lemma's bound must be $N-\min(l,\lfloor N/m\rfloor)$.
+
+\section{Computational verification}
+From the parent directory run \texttt{py -3.12 verify.py --params params.json --artifacts target} and \texttt{py -3.12 borda\_sms\_check.py}; outputs are in \texttt{../results/}. The first verifier checks a separate witness, which is a valid weighted tournament but cannot arise from rankings. It enumerates every integer vector of recorded winner-row entries; the independent column deficits are then minimized exactly, so this is exhaustive for that witness. The second enumerates all complete tournaments, tied winners and supports for $m=2,n\le6$; $m=3,n\le6$; $m=4,n\le3$; and $m=5,n=1$. It enumerates completions for the smallest instances and otherwise uses the independent-pair worst completion. These finite checks support, but do not replace, the proof.
+\section{Remarks}
+The lower bound of Corollary 16 of~\cite{contet} follows from the universal bound above. Its upper bound remains true for $m\ge3$ (a proof is in \texttt{../SOLUTION.md}) but fails for $m=2$ and odd $n$, when the SMS size is $\lceil n/2\rceil$. Corollary 20 also fails for $n=1,m=2$: its upper bound is 0 while the size is 1. The original formula is correct for complete inputs at $n=1$, and Corollary 19 is unaffected.
+
+This note concerns the Borda necessary-winner condition, Theorem 15's size formula, and consequences for Corollaries 16, 19 and 20. The positive-deficit construction is prior work: it appears in the first part of Algorithm 2 (lines 1--7 of the box in the arXiv v5 appendix) and in \texttt{rules/borda.js} on the authors' public page \url{https://clemcnt.github.io/ms_tournaments}, which uses the same construction when $s<N-l$. We claim no novelty for the construction; our contribution is the discrepancy with the printed formula, the corrected formula and proof. We make no claim about the entire printed algorithm, Proposition 18, the weighted uncovered set definition or its path characterization, or results beyond those explicitly addressed.
+
+These results have not been reviewed by a person. A literature and source-code check on 7 December 2026 examined the AAAI PDF, arXiv v1--v5, the authors' interactive page and Borda code, and accessible related and subsequent literature. It found no explicit correction of Theorem 15, statement of the corrected formula, or presentation of the same counterexamples in the sources checked. This limited check does not establish the absence of all correction notices or citing work.
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

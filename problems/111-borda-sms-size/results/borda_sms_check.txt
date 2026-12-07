@@ -1,0 +1,28 @@
+m=2 n=1 full: cases 2, paper wrong 0 (strict first branch 0), corrected wrong 0
+m=2 n=2 full: cases 4, paper wrong 0 (strict first branch 0), corrected wrong 0
+m=2 n=3 full: cases 4, paper wrong 0 (strict first branch 0), corrected wrong 0
+m=2 n=4 full: cases 6, paper wrong 0 (strict first branch 0), corrected wrong 0
+m=2 n=5 full: cases 6, paper wrong 0 (strict first branch 0), corrected wrong 0
+m=2 n=6 full: cases 8, paper wrong 0 (strict first branch 0), corrected wrong 0
+m=3 n=1 full: cases 12, paper wrong 0 (strict first branch 0), corrected wrong 0
+m=3 n=2 full: cases 36, paper wrong 18 (strict first branch 0), corrected wrong 0
+   first paper failure: mu=[[0, 0, 0], [2, 0, 1], [2, 1, 0]] w=1 smallest support 3 vs Theorem 15 2
+m=3 n=3 full: cases 78, paper wrong 18 (strict first branch 18), corrected wrong 0
+   first paper failure: mu=[[0, 0, 1], [3, 0, 1], [2, 2, 0]] w=1 smallest support 5 vs Theorem 15 4
+   first strict paper failure: mu=[[0, 0, 1], [3, 0, 1], [2, 2, 0]] w=1 smallest support 5 vs Theorem 15 4
+m=3 n=4 pairwise: cases 147, paper wrong 48 (strict first branch 18), corrected wrong 0
+   first paper failure: mu=[[0, 0, 0], [4, 0, 2], [4, 2, 0]] w=1 smallest support 6 vs Theorem 15 4
+   first strict paper failure: mu=[[0, 0, 2], [4, 0, 1], [2, 3, 0]] w=1 smallest support 7 vs Theorem 15 6
+m=3 n=5 pairwise: cases 246, paper wrong 84 (strict first branch 48), corrected wrong 0
+   first paper failure: mu=[[0, 0, 1], [5, 0, 2], [4, 3, 0]] w=1 smallest support 8 vs Theorem 15 6
+   first strict paper failure: mu=[[0, 0, 1], [5, 0, 2], [4, 3, 0]] w=1 smallest support 8 vs Theorem 15 6
+m=3 n=6 pairwise: cases 384, paper wrong 126 (strict first branch 84), corrected wrong 0
+   first paper failure: mu=[[0, 0, 0], [6, 0, 3], [6, 3, 0]] w=1 smallest support 9 vs Theorem 15 6
+   first strict paper failure: mu=[[0, 0, 2], [6, 0, 2], [4, 4, 0]] w=1 smallest support 10 vs Theorem 15 8
+m=4 n=1 full: cases 104, paper wrong 0 (strict first branch 0), corrected wrong 0
+m=4 n=2 pairwise: cases 960, paper wrong 324 (strict first branch 0), corrected wrong 0
+   first paper failure: mu=[[0, 0, 0, 0], [2, 0, 0, 0], [2, 2, 0, 1], [2, 2, 1, 0]] w=2 smallest support 5 vs Theorem 15 3
+m=4 n=3 pairwise: cases 5072, paper wrong 1488 (strict first branch 720), corrected wrong 0
+   first paper failure: mu=[[0, 0, 0, 0], [3, 0, 0, 1], [3, 3, 0, 1], [3, 2, 2, 0]] w=2 smallest support 8 vs Theorem 15 6
+   first strict paper failure: mu=[[0, 0, 0, 0], [3, 0, 0, 1], [3, 3, 0, 1], [3, 2, 2, 0]] w=2 smallest support 8 vs Theorem 15 6
+m=5 n=1 pairwise: cases 1560, paper wrong 0 (strict first branch 0), corrected wrong 0
