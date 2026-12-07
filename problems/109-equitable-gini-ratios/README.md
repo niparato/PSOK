@@ -36,9 +36,9 @@ T. Walsh, “Equitable Mechanism Design for Facility Location”, IJCAI 2025, pp
 
 `params.json`： `{"mechanism":"midornearest","max_agents":5,"bound":"six_fifths"}`
 
-`target/result.json`： `{"exists":true}`
+`target/result.json`： `{"exists": true}`
 
-`target/witness.json`： `{"positions":["0","0","0","1/2","1/2"],"compare":["1/4"]}`
+`target/witness.json`： `{"positions": ["0/1", "0/1", "0/1", "1/2", "1/2"], "compare": ["1/4"]}`
 
 ```text
 py -3.12 equitable_check.py 5
