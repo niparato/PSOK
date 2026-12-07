@@ -1,0 +1,4 @@
+n= 5 positions= (0, 1) counts= (2, 2) capacities= (3, 2) loads= (2, 3)
+n= 8 positions= (0, 1) counts= (3, 3) capacities= (5, 4) loads= (3, 5)
+n= 7 positions= (0, 1) counts= (3, 2) capacities= (4, 3) loads= (3, 4)
+All three printed-rule assignments exceed capacity.

@@ -1,0 +1,13 @@
+Grid: sorted reports in {0,1,2,3,4}; ordered capacities in [floor(n/2), n-1], sum >= n.
+n instances agent_violations distinct_violations IC_cases agent_IC_diff distinct_IC_diff
+2 15 0 0 0 0 0
+3 105 0 20 35 0 10
+4 280 0 20 0 0 0
+5 1008 22 166 126 11 35
+6 1890 0 174 0 0 0
+7 4950 142 764 330 53 84
+8 7920 34 810 0 0 0
+9 17160 458 2556 715 125 165
+smallest agents (5, (0, 0, 1, 1, 2), (2, 3), ((Fraction(0, 1), Fraction(1, 1)), (3, 2), (0, 0, 1, 1, 1)))
+smallest positions (3, (0, 1, 1), (1, 2), ((Fraction(0, 1), Fraction(1, 1)), (2, 1), (0, 1, 1)))
+All repaired outputs feasible; all positions and agent costs agree with both literal readings; repaired equals IC in every IC case.
