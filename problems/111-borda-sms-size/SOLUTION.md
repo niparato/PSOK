@@ -42,6 +42,39 @@ The sentence preceding the theorem also fails. Let m=4, n=5, C={0,1,2,3}, and w=
 
 both have s=11 and l=3, but their SMS sizes are 13 and 12, respectively, whereas the printed formula gives 12 for both. Both matrices are complete 5-weighted tournaments in the paper’s model. The first is realizable by five strict rankings, but the second is not; the model does not require ranking-profile realizability.
 
+## Ranking-realizable comparison (9 December 2026)
+
+Both tournaments in the following comparison are realized by five strict rankings. These are distinct from the preceding examples A and B. A ballot such as `0123` lists candidates from most to least preferred. The weight $\mu(i,j)$ is the number of ballots ranking $i$ ahead of $j$. With row and column order $0,1,2,3$, the tallies are
+
+```text
+A_rank: (0123, 0123, 0123, 2031, 3210)   B_rank: (0123, 0123, 0123, 2103, 2103)
+        (0,4,3,4)                              (0,3,3,5)
+        (1,0,3,3)                              (2,0,3,5)
+        (2,2,0,4)                              (2,2,0,5)
+        (1,2,1,0)                              (0,0,0,0)
+```
+
+The scores are respectively $(11,7,8,4)$ and $(11,10,9,0)$. Thus $w=0$ is the unique Borda winner of each input, with $s=11$, $l=3$ and $N=15$. The inputs lie strictly in the first case ($s=11<12=N-l$), so Theorem 15 prints $3(15-11)=12$ for both. Only the input is asserted to come from rankings. In the support problem the completions are those of §3.2 of the paper, and $w$ need only belong to the Borda winner set of each completion.
+
+**Direct SMS certificates.** For any support $X$, take $x_c$, $S$, and $O_c$ as in (1). Condition (1) follows from the original completion definition: for each rival $c$ separately, one can simultaneously make the score of 0 equal to $S$ and that of $c$ equal to $15-x_c-O_c$, by giving all unrecorded comparisons away from 0 and all unrecorded comparisons involving $c$ to $c$. These choices agree on the pair $\{0,c\}$, and other pairs can be filled arbitrarily. This gives the following lower bounds without invoking either size formula.
+
+- **$A_{\rm rank}$.** The condition for rival 2 yields $|X|\ge S+O_2\ge15-x_2\ge12$ because $x_2\le3$. Retaining the full row $(4,3,4)$ and $\mu_X(1,2)=1$ attains 12. The three values $S+x_c+O_c$ are $(15,15,15)$.
+- **$B_{\rm rank}$.** Adding the conditions for rivals 1 and 2 gives $2S+x_1+x_2+O_1+O_2\ge30$. As $x_1+x_2\le6$ and $S\le11$, it follows that $|X|\ge S+O_1+O_2\ge24-S\ge13$. Retaining the full row $(3,3,5)$ and $\mu_X(2,1)=\mu_X(1,2)=1$ attains 13. The three values $S+x_c+O_c$ are $(15,15,16)$.
+
+Every specified weight is available in the input. Non-specified weights are zero. Since decreasing any positive retained weight decreases size, these global minima are also inclusion-minimal and hence are SMSs. The pair disproves the claimed dependence on $(s,l)$ even for strict ranking profiles with a unique Borda winner.
+
+**Minimality of the comparison.** Keep $m$ and $n$ fixed and compare complete tournaments with the same $s$ and $l$. By (2), the SMS size depends only on the multiset of $u_c$. If $m\le3$, there are at most two $u_c$, and their sum and minimum determine that multiset for every $n$. For a bound on the voter count independent of $m$, put $t=N-s$ and $v_c=n-u_c$. Then $\sum_c v_c=t$ and $\max_c v_c=n-l$. The second case of (2) already depends only on $(s,l)$. In the first case, (2) can be rewritten as
+
+$$|X|=(m-1)t+\sum_{c\ne w}\max(0,n-t-v_c).$$
+
+If $t\ge n$ the sum vanishes. If $n\le4$ and $t<n$, then $t\le3$. The multiset of positive losses $v_c$ is determined by their sum and maximum: a maximum of 1 forces all positives to be 1, and a maximum of at least 2 leaves at most 1 after its removal. If the maximum is zero there are no positive losses. The number of zeros is determined by $m-1$. Thus no comparison with different SMS sizes is possible for $n\le4$, irrespective of $m$. This argument does not require realizability or a unique winner. It establishes separate lower bounds of four candidates and five voters, both attained here. It is not a minimality claim for a single counterexample to the printed size formula.
+
+At $(m,n)=(4,5)$ the only remaining possibility is $t=4$ with maximum loss 2. Only then can the loss multisets differ: $(0,2,2)$ and $(1,1,2)$. They give $(s,l)=(11,3)$ and are precisely the multisets in $B_{\rm rank}$ and $A_{\rm rank}$, respectively.
+
+**Independent computation.** [borda_sms_rankings_check.py](borda_sms_rankings_check.py) first tallies the ballots and visits all 100 and 96 possible retained winner rows for $A_{\rm rank}$ and $B_{\rm rank}$ respectively. For a fixed row it minimizes each rival column separately, rejecting the row if a deficit exceeds the available capacity. In a second check that does not use (1) or (2), it enumerates all $6^6=46{,}656$ complete 5-weighted tournaments. A partial support restricts the weight for each pair to an interval. Intersecting these interval masks for completions where candidate 0 is strictly beaten directly determines necessity. The proposed supports admit no such completion. No support of size 11 for $A_{\rm rank}$ (104,889 candidates) or size 12 for $B_{\rm rank}$ (28,730 candidates) passes. Any still smaller support could be extended within the input to the checked size without losing necessity, so the checks exclude all smaller sizes.
+
+With `--minimality`, the same script scans all unordered multisets of strict ballots in $2\le m\le4$, $1\le n\le5$, grouping winners (including ties) by $(s,l)$ at fixed $(m,n)$. The only group with different SMS sizes is $(m,n,s,l)=(4,5,11,3)$. This finite scan complements the unrestricted argument above. See the [execution log](results/borda_sms_rankings_check.txt).
+
 ## Error in the proof of Lemma 27
 
 The error responsible for the first branch occurs at the beginning of the proof of Lemma 27. The assumption s≤N−min_{c≠w} u_c does not imply δ(c)=s−N+u_c≤0 for every rival c. The latter statement is equivalent to s≤N−max_{c≠w} u_c. In Example B, δ(a)=1 and δ(b)=−1.

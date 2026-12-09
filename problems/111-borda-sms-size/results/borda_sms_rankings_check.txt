@@ -1,0 +1,25 @@
+Literal completions: 46656, with candidate 0 beaten: 33240
+A: profile=('0123', '0123', '0123', '2031', '3210'), matrix=((0, 4, 3, 4), (1, 0, 3, 3), (2, 2, 0, 4), (1, 2, 1, 0)), Borda=(11, 7, 8, 4)
+  winner rows: 100 (11 feasible), SMS=12
+  support of size 12: no bad completions
+  supports of size 11: 104889; necessary-winner supports: 0
+B: profile=('0123', '0123', '0123', '2103', '2103'), matrix=((0, 3, 3, 5), (2, 0, 3, 5), (2, 2, 0, 5), (0, 0, 0, 0)), Borda=(11, 10, 9, 0)
+  winner rows: 96 (3 feasible), SMS=13
+  support of size 13: no bad completions
+  supports of size 12: 28730; necessary-winner supports: 0
+m=2, n=1: 2 ballot multisets, 2 distinct tallies, split groups={}
+m=2, n=2: 3 ballot multisets, 3 distinct tallies, split groups={}
+m=2, n=3: 4 ballot multisets, 4 distinct tallies, split groups={}
+m=2, n=4: 5 ballot multisets, 5 distinct tallies, split groups={}
+m=2, n=5: 6 ballot multisets, 6 distinct tallies, split groups={}
+m=3, n=1: 6 ballot multisets, 6 distinct tallies, split groups={}
+m=3, n=2: 21 ballot multisets, 19 distinct tallies, split groups={}
+m=3, n=3: 56 ballot multisets, 44 distinct tallies, split groups={}
+m=3, n=4: 126 ballot multisets, 85 distinct tallies, split groups={}
+m=3, n=5: 252 ballot multisets, 146 distinct tallies, split groups={}
+m=4, n=1: 24 ballot multisets, 24 distinct tallies, split groups={}
+m=4, n=2: 300 ballot multisets, 219 distinct tallies, split groups={}
+m=4, n=3: 2600 ballot multisets, 1136 distinct tallies, split groups={}
+m=4, n=4: 17550 ballot multisets, 4175 distinct tallies, split groups={}
+m=4, n=5: 98280 ballot multisets, 12216 distinct tallies, split groups={(11, 3): [12, 13]}
+PASS
