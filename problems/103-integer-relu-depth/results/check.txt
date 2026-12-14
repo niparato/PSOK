@@ -1,1 +1,2 @@
-Stopped after 30 minutes.
+Passed: cone grids, lattice parity samples, 450 exhaustive small candidates,
+tournaments at depths 1 through 5 with and without biases, and the off-promise probe limitation.

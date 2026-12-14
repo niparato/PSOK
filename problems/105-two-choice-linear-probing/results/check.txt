@@ -1,1 +1,3 @@
-Stopped after 30 minutes.
+Both fractional-moment drifts: all 131328 triangle cells certified.
+Tables n=2 through 9: all nonterminal merger laws matched exact history counts.
+Ordered tables n=2 through 5: scan and displacement checks passed for all reachable pre-merger states.

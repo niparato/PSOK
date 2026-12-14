@@ -1,1 +1,6 @@
-Stopped after 30 minutes.
+Near-root polynomial test: three separated sizes verified.
+Exhaustive small DMDPs: 456 graph/discount pairs, 1158 starts, max 3 tests.
+Paper P_1, g=1/2: all 2 starts checked, max 2 tests.
+Paper P_2, g=1/2: all 48 starts checked, max 4 tests.
+Paper P_3, g=1/2: all 2880 starts checked, max 5 tests.
+All exact checks passed.

@@ -10,7 +10,7 @@ In the regime $\epsilon^{-1}=n^{o(1)}$, the infimum of exponents admissible in t
 
 ## Reproduction and checks
 
-Run `py -3.12 check.py` from this folder. The recorded run was stopped at 30 minutes and did not complete: [results](results/check.txt). The outside review identified a fixable gap in the ambiguous-hash implementation and searched earlier work; the solution adds the effective-hash ordering and comparison. No independent checker was supplied.
+Run `py -3.12 check.py` from this folder. The rerun completed: both fractional-moment drift inequalities on all 131328 grid cells, the merger laws for tables with $n=2$ through $9$, and the ordered-table checks for $n=2$ through $5$. See [results/check.txt](results/check.txt). The ordered-table checks fix the chosen hashes and do not test the effective-hash correction. The outside review identified a fixable gap in the ambiguous-hash implementation and searched earlier work; the solution adds the effective-hash ordering and comparison. No independent checker was supplied.
 
 ## Limitations
 

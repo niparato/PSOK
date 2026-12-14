@@ -10,7 +10,7 @@ For the source problem with $n\ge3$ and $k\le\lfloor\log_2(n-1)\rfloor$, a unifo
 
 ## Reproduction and checks
 
-Run `py -3.12 check.py` from this folder. The recorded run was stopped at 30 minutes and did not complete: [results](results/check.txt). The outside review found no gap and searched earlier work. No independent checker was supplied.
+Run `py -3.12 check.py` from this folder. The rerun completed: cone grids, lattice parity samples, 450 exhaustive small candidates, tournaments at depths 1 through 5 with and without biases, and the off-promise probe limitation. See [results/check.txt](results/check.txt). The outside review found no gap and searched earlier work. No independent checker was supplied.
 
 ## Limitations
 
