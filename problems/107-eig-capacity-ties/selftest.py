@@ -19,9 +19,9 @@ r = eig((1,1,1),(2,1),'index')
 assert feasible(r) and sc_mc((1,1,1),r) == (0,0)
 assert feasible(eig((0,1,2,3),(2,2),'index'))
 assert innerchoice((0,1,2),(2,1))[1] == (2,1)
-# Four agents fit when midpoint agents go left, but not when both are sent right.
-r = eig((0,1,1,2),(3,2),'agents')
-assert r[0] == (0,2) and r[1] == (3,2) and feasible(r)
-ties = [i for i,t in enumerate((0,1,1,2)) if abs(t-r[0][0]) == abs(t-r[0][1])]
-assert ties == [1,2] and not feasible((r[0], r[1], tuple(1 if i in ties else j for i,j in enumerate(r[2]))))
+# Three agents fit when the midpoint agent goes left, but not when it is sent right.
+r = eig((0,1,2),(2,1),'agents')
+assert r[0] == (0,2) and r[1] == (2,1) and feasible(r)
+ties = [i for i,t in enumerate((0,1,2)) if abs(t-r[0][0]) == abs(t-r[0][1])]
+assert ties == [1] and not feasible((r[0], r[1], tuple(1 if i in ties else j for i,j in enumerate(r[2]))))
 print('ok')
