@@ -1,0 +1,15 @@
+n=1: representatives=1, starts at four discounts=4, labelled graphs=5, labelled starts per discount=5, max rounds=1, bounds(W=1)=[540, 1186, 3175, 48299]
+n=2: representatives=228, starts at four discounts=2972, labelled graphs=1225, labelled starts per discount=3600, max rounds=3, bounds(W=1)=[925, 1953, 5539, 79567]
+n=3: representatives=1298972, starts at four discounts=85130776, labelled graphs=9938375, labelled starts per discount=157464000, max rounds=7, bounds(W=1)=[1261, 2840, 7831, 114666]
+policy evaluations: 13920
+edge polynomial identities: 615600
+representative graph/discount pairs: 5196804
+representative initial policies: 85133752
+labelled graph/discount pairs covered: 39758420
+labelled initial policies covered: 629870420
+polynomial lists/discounts: 8393
+integer prefix divisions: 64699
+prefix gcd inequalities: 24702
+largest minimum cover: 6
+P_1--P_3: not specified in the supplied SOLUTION.md or paper/main.tex; not tested.
+PASS: all exact finite checks

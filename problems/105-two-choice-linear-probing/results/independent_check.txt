@@ -1,0 +1,7 @@
+L: certified 2833 adaptive cells, 951 splits, maximum depth 8
+(1): certified 426 adaptive cells, 154 splits, maximum depth 8
+constants: 11/10, 5/3, 28, 16, 6, 32, 2048, 8192, 32768, 36 recomputed exactly
+merger n=2..8: 466 weighted tables, 24606 pair transitions, 532 exact bag events, 247 cyclic orders, 4411948659287 terminal histories
+effective implementation n=2..6: 563623 paired tables, 2357389 transitions, 3363197 query starts, 2725366 present-key queries, 60860982 terminal histories
+ambiguity example n=8: fixed ordering misses key 1; effective ordering finds all 6 keys
+PASS: all independent checks

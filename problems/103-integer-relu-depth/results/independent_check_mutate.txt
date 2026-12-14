@@ -1,0 +1,30 @@
+Independent exact checks completed:
+  2D E1 sum and hull implications: 253
+  2D E2 sum implications: 8911
+  2D ambient parity pairs: 22791
+  4D E1 sum and hull implications: 17
+  4D E2 sum and hull implications: 19
+  4D E4 sum and hull implications: 26
+  4D ambient parity pairs: 35
+  4D face instances: 5876
+  4D full-dimensional sums: 25
+  4D nonvacuous hull E2 implications: 17
+  4D nonvacuous hull E4 implications: 15
+  4D polytope pairs: 35
+  cone decomposition cells: 20120
+  directional transfer gaps: 6610
+  distinct planar hulls: 213
+  exact volume anchors: 4
+  integer magnitude bounds: 14000
+  layer bias bounds: 3666
+  limitation network values: 13
+  planar input subsets: 511
+  probe-agreeing maximum circuits: 8
+  promised networks: 675
+  rational grid network points: 10880
+  rational inputs: 2025
+  refuter evaluations: 682
+CAUGHT no-constants: sum-positive-parts; mutant exhausted 6 probes without a witness; N(1, 1, 1)=3, M=1; baseline returned (65, 65, 65) in 1 evaluations
+CAUGHT scale-one: biased-tent-interpolation; mutant exhausted 8 probes without a witness; N(2, 2, 2)=0, M=2; baseline returned (1755626, 1755626, 1755626) in 1 evaluations
+CAUGHT no-negative-units: overcounted-maximum; mutant exhausted 5 probes without a witness; N(-1, 0, 0)=1, M=0; baseline returned (-101, 0, 0) in 4 evaluations
+MUTATION FAILURE: all 3 deliberately incorrect refuters were caught.

@@ -1,0 +1,10 @@
+CAUGHT small-radius: center coverage test: edge=3, coordinate=1, value=1, centers=(Fraction(-3, 2),), radius=9/4
+n=3, edges=((0, 0), (1, 0), (2, 0), (2, 1)), rewards=(Fraction(-3, 2), Fraction(1, 1), Fraction(0, 1), Fraction(0, 1)), gamma=0
+owners=(False, False, False), initial=(), order=(0, 1, 2, 3)
+CAUGHT omit-exits: local pair count including exits: component=(1,), expected 1, found 0
+n=3, edges=((0, 0), (1, 0), (2, 0)), rewards=(Fraction(-3, 2), Fraction(1, 1), Fraction(0, 1)), gamma=0
+owners=(False, False, False), initial=(), order=(0, 1, 2)
+CAUGHT last-improvement: first-improving-edge test: expected 3, found 4; policy=((2, 2),), order=(0, 2, 1, 3, 4)
+n=3, edges=((0, 0), (1, 0), (2, 0), (2, 1), (2, 2)), rewards=(Fraction(-3, 2), Fraction(1, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)), gamma=2/5
+owners=(False, False, True), initial=((2, 2),), order=(0, 2, 1, 3, 4)
+All 3 mutations caught; deliberate nonzero exit.

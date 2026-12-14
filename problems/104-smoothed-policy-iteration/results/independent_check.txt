@@ -1,0 +1,20 @@
+Independent exact deterministic verification: PASS
+SCC block checks: 242168
+conditional tests: 55408
+cycle center lists: 8793
+discounted games: 2166
+distinct trajectories: 113582
+enumerated Max optimality checks: 20496
+exact minimizing evaluations: 107800
+exceptional steps: 24
+exhaustive reward instances: 686
+linear systems: 49245
+listed cycle centers: 42627
+local pair tables: 22564
+ordinary steps: 11332
+random reward instances: 36
+reward independence replays: 19599
+runs: 355851
+sign table changes: 502
+switches: 359762
+Gaussian expectation: not tested or sampled; analytic density and moment bounds remain proof obligations.

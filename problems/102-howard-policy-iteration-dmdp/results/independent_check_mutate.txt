@@ -1,0 +1,6 @@
+n=1: representatives=1, starts at four discounts=4, labelled graphs=5, labelled starts per discount=5, max rounds=1, bounds(W=1)=[540, 1186, 3175, 48299]
+CAUGHT squared-contraction: contraction: n=2, g=1/3, rows=(((0, -2), (1, -2)), ((0, -2), (1, -1))), policy=(0, 0), next=(0, 6), E=3/2, next E=1/2, factor=1/9
+CAUGHT slack-without-reward: slack identity: n=1, g=1/3, policy=(0,), edge=(0,0,-2), expected=0, found=-2
+n=1: representatives=1, starts at four discounts=4, labelled graphs=5, labelled starts per discount=5, max rounds=1, bounds(W=1)=[540, 1186, 3175, 48299]
+CAUGHT switch-on-ties: termination iff zero error: n=2, g=1/3, rows=(0, 6), policy=(5, 0), next=(5, 5), E=0/24
+All 3 deliberately wrong variants caught; nonzero exit is intentional.

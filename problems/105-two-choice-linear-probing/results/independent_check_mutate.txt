@@ -1,0 +1,5 @@
+CAUGHT L constant 3/5: L: counterexample a=b=c=1; value <= 644078999565/1099511627776 < 3/5
+CAUGHT (1) constant 4/5: U: counterexample a=b=c=1; value >= 455432628211/549755813888 > 4/5
+CAUGHT merger probability s/t: merger n=3, depth=1, bag=(1, 2), (candidate sizes,winner,successor)=(1, 2, 1, 2): expected 18, found 27
+CAUGHT fixed ordering, query-only ambiguity: query-only ambiguity: n=8, pairs=[(0, 3), (1, 5), (7, 7), (7, 7), (7, 7), (7, 7)], key=1, expected found, found absent; actual table=[(7, 7, 7), (7, 7, 7), (7, 7, 7), (0, 3, 0), (1, 5, 1), None, None, (7, 7, 7)]
+all 4 mutations caught; deliberate nonzero exit
