@@ -13,3 +13,4 @@ n=13: R_E = 117/97 (1.206186) at k=8; direct 117/97; exceeds 35/29: False
 n=14: R_E = 35/29 (1.206897) at k=8; direct 35/29; exceeds 35/29: False
 n=15: R_E = 35/29 (1.206897) at k=9; direct 35/29; exceeds 35/29: False
 n=16: R_E = 368/305 (1.206557) at k=9; direct 368/305; exceeds 35/29: False
+n=3..100: R_E(n) > 35/29 exactly for n = 7a+5b (a,b>=1): 12, 17, 19, 22, 24, 26, 27, 29, 31, 32, 33, 34 and every n from 36 to 100; the largest n without exceedance is 35
