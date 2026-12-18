@@ -1,0 +1,8 @@
+certified rows: 436
+rows with maximum length <=8: 9
+merged components: 184
+total width on p>1/2: 0.076241589
+width outside prior PSOK bands and padded Appendix E-C printed windows: 0.066772838990
+longest component: 0.965735315 0.985186437
+longest length: 0.019451122; greedy witness rows: 136
+endpoint component incl. earlier PSOK theorem: [0.999497565,1)

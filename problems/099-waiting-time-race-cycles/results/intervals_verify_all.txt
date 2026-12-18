@@ -1,0 +1,4 @@
+verified rows: 436
+merged components: 184
+total width: 76241589/1000000000
+longest: (Fraction(193147063, 200000000), Fraction(985186437, 1000000000))

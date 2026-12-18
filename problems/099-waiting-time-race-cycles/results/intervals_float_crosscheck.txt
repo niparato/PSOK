@@ -1,0 +1,26 @@
+[automaton] words up to length 8: 510, mismatches 0
+[37] word lengths 37 24 22
+[37] p=0.969998  AB 0.500500723998285  BC 0.501830286065961  CA 0.502053117453411  (A-B diff 2.3e-15)
+[37] p=0.97  AB 0.500526926677531  BC 0.501831108106436  CA 0.502028662864451  (A-B diff 6.7e-16)
+[37] p=0.970002  AB 0.500553131113488  BC 0.501831930114519  CA 0.502004206652778  (A-B diff 1.7e-15)
+[37] p=0.969959755  AB 0.500000001217913  BC 0.501814560379128  CA 0.502520438215136  (A-B diff 7.8e-16)
+[37] p=0.970165452  AB 0.502700655395775  BC 0.501898999078490  CA 0.500000006766185  (A-B diff 4.4e-16)
+[37] p=0.969959754  AB 0.499999988133807  BC 0.501814559967791  CA 0.502520450426515  (A-B diff 1.2e-15)
+[37] p=0.970165453  AB 0.502700668570254  BC 0.501898999488143  CA 0.499999994471253  (A-B diff 6.1e-16)
+[37] max |method A - method B| = 2.33e-15
+[37] W(A,B)=1/2 at p = 0.969959754907  (stated: between 0.969959754 and 0.969959755)
+[37] W(C,A)=1/2 at p = 0.970165452550  (stated: between 0.970165452 and 0.970165453)
+[37] min over 201 points of J: AB 0.500000001217913  BC 0.501814560379128  CA 0.500000006766185
+[rows] 436 rows
+[rows] points with W<=1/2 (beyond 1e-12): 0
+[rows] points where W is below the stated lower bound by more than 1e-12: 0
+[rows] points with |W-1/2|<1e-12 (not decided in floating point): 0
+[rows] smallest margin W-1/2 over all sampled points: 3.305e-10 at ('0.998491169', '0.998506705', 2, 0.998506705)
+[rows] smallest stated lower-bound margin: 8.400e-11
+[union] components 184, total width 0.076241589, longest [0.965735315, 0.985186437] width 0.019451122
+[union] all intervals above 1/2: True
+[cover] rows 136, all in ledger True, covers the longest component without gaps True
+[endpoint] (9999/10000)^5 = 0.999500099990; rows containing it: [('0.999497565', '0.999502363', 'R:2283', 'S:0:1462', 'S:624:681')]
+[census] rows with maximum length <= 8: 9; not inside a padded published window: []
+[census] width outside the earlier PSOK bands and padded published windows: 0.066772838990
+[table] displayed rows found in the ledger: 6/6

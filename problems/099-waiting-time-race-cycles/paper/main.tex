@@ -14,7 +14,9 @@
 \begin{abstract}
 For \(q=\min(p,1-p)\) and \(0<q\le1-(9999/10000)^5\), the least maximum
 cycle-word length satisfies \(M(p)\le12221/(9999q)\); at \(q=1/100\),
-\(10\le M(p)\le120\).
+\(10\le M(p)\le120\). Interval certificates add strict cycles on 436
+closed bias intervals, whose union on \(p>1/2\) has width 0.076241589
+and longest component \([0.965735315,0.985186437]\).
 \end{abstract}
 \section{Introduction}\label{introduction}
 
@@ -23,6 +25,8 @@ The source \cite{source} is the starting point. The source studies races between
 \section{Main result}\label{main-result}
 
 Let $q=\min(p,1-p)$ and $M(p)$ be the minimum maximum word length of a strict directed three-cycle with random tie resolution. If $0<q\le1-(9999/10000)^5$, then $M(p)\le12221/(9999q)$. At $q=1/100$, $10\le M(p)\le120$. On $[7994/10000,7996/10000]$ and its reflection, $M(p)=9$.
+
+In addition, strict cycles exist at every bias of 436 certified closed intervals (Section~\ref{addendum-interval-certificates}). On $p>1/2$ their union has width 0.076241589 and longest component $[0.965735315,0.985186437]$; with the endpoint construction, cycles exist for every $p\in[0.999497565,1)$. Reflection gives the same for $p<1/2$.
 
 \section{Proof}\label{proof}
 
@@ -526,6 +530,163 @@ of the restricted minimum as \(p\) tends to one; complementing gives the
 version for pure tail runs near zero. It is not a lower bound of this
 order for the unrestricted minimum.
 
+\subsection{Addendum: interval certificates for additional common-bias
+cycles}\label{addendum-interval-certificates}
+
+This addendum uses the same independent-stream, random-tie race
+convention. It extends the existence results, not the minimality
+claims. All endpoints below are rational numbers written as finite
+decimals. The accompanying Python certificate uses integer and exact
+rational arithmetic; the C++ candidate searches are not certificates.
+
+\subsubsection{New 37-letter witness}
+
+In winning order take
+\[
+A=H^{37},\qquad B=HTH^{22},\qquad C=H^9TH^{12}.
+\]
+On the whole closed interval \([0.969998,0.970002]\), with \(L=1500\)
+and \(G=2^{96}\), the prefix-state computation below gives the lower
+bound 0.500356002 for \(A\to B\), 0.501629462 for \(B\to C\) and
+0.501822848 for \(C\to A\). The same words satisfy all three strict
+inequalities on the larger closed interval
+\[
+J=[0.969959755,0.970165452],
+\]
+with certified lower bounds 0.500000000840, 0.501814560001 and
+0.500000000584 from fourteen subintervals. At \(p=0.969959754\) the
+reverse edge \(B\to A\) has score at least 0.500000011866; at
+\(p=0.970165453\) the reverse edge \(A\to C\) has score at least
+0.500000005528. Thus the component of the strict-cycle set containing
+\(J\) has both boundaries enclosed in intervals of width \(10^{-9}\).
+This does not exclude other, disconnected cycle windows of the same
+triple.
+
+\subsubsection{Direct interval computation with prefix states}
+
+Write \(f_U(t)=\Pr_p(\tau_U=t)\) and \(S_U(t)=\Pr_p(\tau_U>t)\). Use the
+longest-prefix-suffix automaton of \(U\) with one absorbing state for a
+complete hit. On a closed bias interval \([a,b]\subset(0,1)\), start
+with integer mass \(G\) at the empty-prefix state. From each transient
+state of integer mass \(x\), send \(\lfloor ax\rfloor\) to its head
+successor and \(\lfloor(1-b)x\rfloor\) to its tail successor, then
+remove the mass at the absorbing state. If \(F_U(t)\) is the removed
+mass and \(Z_U(t)\) the sum of the remaining masses, then
+\(0\le F_U(t)/G\le f_U(t)\) and \(0\le Z_U(t)/G\le S_U(t)\) for every
+\(p\in[a,b]\), by induction on rounds: each true transition coefficient
+is at least the one used in the integer update. The survivor bound is
+the sum of transient masses, not one minus the lower hit masses.
+Independence and random ties give
+\[
+W(U,V)=\sum_{t\ge1} f_U(t)\bigl(S_V(t)+f_V(t)/2\bigr)
+\ge\frac{\sum_{t=1}^{L} F_U(t)(2Z_V(t)+F_V(t))}{2G^2},
+\]
+since all terms are nonnegative and all rounding is downward. Strict
+superiority is checked by comparing the integer numerator with \(G^2\).
+
+\subsubsection{A curvature bound for an entire bias interval}
+
+Fix \(U,V\), let \(T_L=\min(\tau_U,\tau_V,L)\), stop both streams after
+\(T_L\) rounds, and let the reward \(Y\) be \(1\) for a win of \(U\) by
+round \(L\), \(1/2\) for a tie by round \(L\) and \(0\) otherwise. Then
+\(W_L(p)=\mathbb E_pY\uparrow W(p)\). A stopped history with \(h\) heads
+and \(t\) tails has probability \(p^h(1-p)^t\), so with
+\(X=h/p-t/(1-p)\) and \(Z=h/p^2+t/(1-p)^2\),
+\[
+W_L''(p)=\mathbb E_p[Y(X^2-Z)].
+\]
+Each toss adds to \(X\) an increment of conditional mean zero and
+conditional second moment \(1/[p(1-p)]\), and the number of tosses
+\(2T_L\) is a bounded stopping time, so
+\(\mathbb E_pX^2=2\mathbb E_pT_L/[p(1-p)]=\mathbb E_pZ\). Since
+\(0\le Y\le 1\),
+\[
+|W_L''(p)|\le\frac{2\mathbb E_pT_L}{p(1-p)}
+\le\frac{2\min(\mu_U(p),\mu_V(p))}{p(1-p)}.
+\]
+With \(h_k\) the number of heads in the length-\(k\) prefix, the mean
+formula gives \(\mu_U(p)\le M_U(a,b)=\sum_k a^{-h_k}(1-b)^{-(k-h_k)}\)
+on \([a,b]\), the sum running over the nonempty borders of \(U\). Hence
+\(|W_L''|\le K=2\min(M_U(a,b),M_V(a,b))/[a(1-b)]\) on \([a,b]\),
+uniformly in \(L\). A function with \(|f''|\le K\) lies at most
+\(K(x-a)(b-x)/2\) below its chord, because \(f\) minus the chord plus
+\(K(x-a)(b-x)/2\) is concave and vanishes at \(a\) and \(b\). Its
+minimum on \([a,b]\) is therefore at least
+\(\min(f(a),f(b))-K(b-a)^2/8\). Letting \(L\to\infty\), rigorous point
+lower bounds \(\ell_a,\ell_b\) for \(W\) give
+\[
+W(U,V)\ge\min(\ell_a,\ell_b)-
+\frac{\min(M_U(a,b),M_V(a,b))(b-a)^2}{4a(1-b)}
+\quad\text{throughout }[a,b].
+\]
+The checker applies this to the three edges at once and bisects any
+inconclusive cell up to depth 20; a cell is accepted only when all three
+rational lower bounds exceed one half. A failure to certify is not an
+exclusion result.
+
+\subsubsection{Rigorous point bounds}
+
+For short arbitrary words the checker uses the integer determinant
+formula of the earlier sections, computing the determinants by integer
+Bareiss elimination and checking every exact division. For a pure run or
+a word with one tail it uses the recurrences of the long-word
+certificate with \(q=1-p\): for \(H^h\), \(f_h=p^h\) and
+\(f_t=qp^hS_{t-1-h}\) for \(t>h\); for \(H^iTH^j\) with \(h=i+j\),
+\(m=h+1\), \(k=\min(i,j)\), \(c=qp^h\) and \(v=qp^{h-k}\),
+\[
+E_t=pE_{t-1}+vf_{t-m+k}-cf_{t-m},\qquad f_t=cS_{t-m}-E_t.
+\]
+These are evaluated on the mesh \(1/R\), \(R=2^{384}\), at exact
+rational \(p\) with downward rounding. As in the long-word certificate,
+each step has residual at most \(\rho=(3L+2)/R\), and
+\(D_t=\sum_{j\le t}|\widehat f_j-f_j|\) satisfies
+\(D_t\le(1+2s)D_{t-1}+\rho\) and \(D_L\le L\rho\,3^{\lceil 2sL\rceil}\),
+where \(s\) bounds the window and survival coefficients (\(q\), or more
+tightly \(v\) for a marked word and \(qp^h\) for a run). The error of the
+finite score is at most \(D_L^U+D_L^V\). It is subtracted, and the
+omitted tail is nonnegative, so no tail estimate is needed.
+
+\subsubsection{Certified coverage}
+
+The file \texttt{intervals/certified\_intervals.csv} lists 436 rows. A
+row gives the words (\texttt{R:n} for \(H^n\), \texttt{S:i:j} for
+\(H^iTH^j\), or the word itself), rational endpoints, the three
+downward-rounded score bounds and the number of accepted cells, and
+proves a strict cycle at every bias of its closed interval. On
+\(p>1/2\) the union has 184 connected components and width 0.076241589;
+reflection gives the mirror union on \(p<1/2\). The longest component
+is \([0.965735315,0.985186437]\), covered by 136 rows. The row
+\([0.999497565,0.999502363]\) with \(H^{2283}\), \(TH^{1462}\) and
+\(H^{624}TH^{681}\) contains \((9999/10000)^5\), so together with the
+endpoint construction it gives existence on \([0.999497565,1)\).
+Examples away from the earlier intervals:
+
+\begin{center}
+\begin{tabular}{llll}
+\toprule
+Interval & \(A\) & \(B\) & \(C\) \\
+\midrule
+\([0.715981417, 0.716109827]\) & \(TH^{10}\) & THTHT & HTHHHTHH \\
+\([0.725964144, 0.726018195]\) & \(HTH^9\) & THTTH & HHTTHHHH \\
+\([0.763420780, 0.763945284]\) & \(H^3TH^5\) & THHTH & \(H^9\) \\
+\([0.805835933, 0.807072493]\) & \(TH^9\) & HTTH & \(H^{10}\) \\
+\([0.917872355, 0.918082160]\) & \(H^{32}\) & \(H^7TH^{23}\) & HTTHH \\
+\([0.969959755, 0.970165452]\) & \(H^{37}\) & \(HTH^{22}\) & \(H^9TH^{12}\) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Appendix E-C of the source already lists 16 windows for maximum length
+at most eight. The nine rows of maximum length at most eight lie in
+them and are rediscoveries. Removing those windows, padded outward by
+0.00002, and the earlier PSOK bands leaves width 0.066772838990 on the
+upper half. The candidates came from heuristic floating-point searches:
+word profiles of length at most 12 on 890 biases from 0.5005 to 0.9450,
+run and one-tail families with targeted gap filling, and mixed triples
+at 91 biases from 0.845 to 0.935. A candidate that was not found is not
+evidence of nonexistence, and large gaps remain, especially near
+fairness.
+
 \section{Computational verification}\label{computational-verification}
 
 The included checker exhausts precisely the finite cases described in
@@ -533,12 +694,35 @@ the proof, not the underlying infinite problem. Run
 \texttt{py\ -3.12\ check.py} from the parent directory. Output files are
 in \texttt{../results/}.
 
+The interval certificates are checked from \texttt{../intervals/} with
+the standard library:
+
+\begin{verbatim}
+py -3.12 verify_psok099.py
+py -3.12 make_results.py --verify certified_intervals.csv --jobs 8
+py -3.12 crosscheck.py
+py -3.12 merge_results.py certified_intervals.csv
+\end{verbatim}
+
+The first command reproduces the 37-letter witness and its interval,
+the second re-verifies every row in exact rational arithmetic, the third
+compares prefix-state brackets with the determinant formula on twelve
+edges, and the fourth rebuilds the union and the cover. The outputs are
+in \texttt{../results/}. A separately written floating-point
+cross-check, \texttt{float\_crosscheck.py} (it needs numpy), solves the
+joint absorbing chain for the 37-letter witness and evaluates every row
+at five points. It agrees with the certificate but is not part of the
+proof.
+
 \section{Remarks}\label{remarks}
 
-No separate independent checker file was supplied. No separate
+No separate independent checker file was supplied for the original
+results (\texttt{check.py}). No separate
 independent review was supplied. The outside review found no gap,
 classified the result as partial, and found no prior matching result
-within its search. Existence for every non-fair bias, and the exact minimum length in general, remain open.
+within its search. The added intervals were re-verified with the
+included programs and the floating-point cross-check, but have not had
+an outside review. Existence for every non-fair bias, and the exact minimum length in general, remain open.
 No person has peer reviewed this work.
 
 \bibliographystyle{plain}
